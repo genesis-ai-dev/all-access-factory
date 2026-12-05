@@ -1,0 +1,84 @@
+=== MRK 1:1 ===
+Translate faithfully and naturally from English and Hindi into Gujari (gju). Output only the Gujari verse inside <translation>...</translation>.
+GRAMMAR & DIALECT NOTES:
+# Linguistic Dossier: Gujari / Gojri (`gju`)
+## 1. Identity & AAG Metadata
+- **ISO 639-3:** `gju` | **Glottocode:** `guja1253` | **Autonyms:** Gojri, Gujari, گوجری, गोजरी
+- **Family:** Indo-Aryan (Central Group — closest linguistic relative is **Mewati Rajasthani**, per Grierson LSI Vol. IX Pt. IV)
+- **Primary Countries / Region:** India (Jammu & Kashmir, Himachal Pradesh, Uttarakhand, Rajasthan) and Pakistan (Azad Jammu & Kashmir, Hazara, Swat, Chitral), plus Afghanistan
+- **Estimated Speakers:** 1,282,000+ (ETEN AAG Target: Full Bible, Tier 2 Portions-Only Gap)
+- **OPSEC Tier:** `OPEN`
+- **Closest Sister / Trade Pivots:** `hin-hin2017`, `eng-engULB` (plus Urdu/Punjabi/Mewati Rajasthani structural parallels)
+## 2. Two Major Dialect Clusters (Observed Contrast)
+1. **Eastern Gojri** *(J&K, Himachal Pradesh, Uttarakhand/Rajaji)*:
+   - Observed in Wikimedia Commons OpenSpeaks (Taukeer Alam, Gaindikhata/Rajaji) & Grierson (1916) Kashmir specimen.
+   - Pronouns/dative: `mīnā` / `minā` (to me), `abā` (father), `jākat` / `gadrō` (boy/child), `jagtan nu` (to elders), `hū̃ / maī̃` (I), `baṭlō` (together).
+   - Characteristic Kashmir past-participle suffix `-vī` (`baithō-vī hai`, `liō-vī hai
+
+EN: Then Jesus said, “A certain man had two sons,
+HIN: फिर उसने कहा, “किसी मनुष्य के दो पुत्र थे।
+GJU: <translation>Ēkaṇ-janā-nā dō pūt thā.</translation>
+
+EN: Then Jesus said, “A certain man had two sons,
+HIN: फिर उसने कहा, “किसी मनुष्य के दो पुत्र थे।
+GJU: <translation>Ēkuṇ-ādmī-kā dō pūt thā.</translation>
+
+EN: For my son was dead, and now he is alive. He was lost, and now he is found.' Then they began to celebrate.
+HIN: क्योंकि मेरा यह पुत्र मर गया था, फिर जी गया है:खो गया था, अब मिल गया है।’ और वे आनन्द करने लगे।
+GJU: <translation>ki mērō yō pūt mar-gēō-thō, huṇ jī-gēō; tĕ gum-gēō-thō, huṇ thā-gēō.’ Tĕ wō khushī karun laggā.</translation>
+
+EN: and the younger of them said to his father, 'Father, give me the portion of the wealth that falls to me.' So he divided his property between them.
+HIN: उनमें से छोटे ने पिता से कहा ‘हे पिता, सम्पत्ति में से जो भाग मेरा हो, वह मुझे दे दीजिए।’ उसने उनको अपनी सम्पत्ति बाँट दी।
+GJU: <translation>Tĕ nikkā-nē apṇā-bāpp-na kĕhō, ‘ai bājī, tērā-māḷ-kō mērō hissō ōh mana dē.’ Tĕ us-nē apṇō māḷ unhā̃-bichch baṇḍ-dittō.</translation>
+
+GLOSSARY: son=pūt; god=Khudā
+EN: This is the beginning of the gospel of Jesus Christ, the Son of God.
+HIN: परमेश्वर के पुत्र यीशु मसीह के सुसमाचार का आरम्भ।
+GJU: <translation>
+
+=== LUK 15:1 ===
+Translate faithfully and naturally from English and Hindi into Gujari (gju). Output only the Gujari verse inside <translation>...</translation>.
+
+EN: Then Jesus said, “A certain man had two sons,
+HIN: फिर उसने कहा, “किसी मनुष्य के दो पुत्र थे।
+GJU: <translation>Ēkuṇ-ādmī-kā dō pūt thā.</translation>
+
+EN: Then Jesus said, “A certain man had two sons,
+HIN: फिर उसने कहा, “किसी मनुष्य के दो पुत्र थे।
+GJU: <translation>Ēkaṇ-janā-nā dō pūt thā.</translation>
+
+EN: Not many days later, the younger son gathered together all he owned and went to a country far away, and there he wasted all his wealth by living recklessly.
+HIN: और बहुत दिन न बीते थे कि छोटा पुत्र सब कुछ इकट्ठा करके एक दूर देश को चला गया और वहाँ कुकर्म में अपनी सम्पत्ति उड़ा दी।(नीति. 29:3)
+GJU: <translation>Tĕ thōṛā̃-dihāṛā̃-pichchhē nikkā-pūt-nē sab kaṭṭhō kar-dittō, tĕ dūr-milkh-bichch chalē-gēō, tĕ us-jā us-nē apṇō māḷ luchpuṇā̃-mā̃ kharāb kar-chhuṛĕō.</translation>
+
+EN: Not many days later, the younger son gathered together all he owned and went to a country far away, and there he wasted all his wealth by living recklessly.
+HIN: और बहुत दिन न बीते थे कि छोटा पुत्र सब कुछ इकट्ठा करके एक दूर देश को चला गया और वहाँ कुकर्म में अपनी सम्पत्ति उड़ा दी।(नीति. 29:3)
+GJU: <translation>Thōṛā-diyāṛā pichhhē nikṛā-gadrā-nē sārō-kuchh baṭlō kar-kē ēkaṇ-dūr-kā-mulk-mā jāṇ lagō, hōr ū̃gā apṇō māl pairā-kammā-nāḷ uṛāyō.</translation>
+
+EN: Now all the tax collectors and other sinners were coming to Jesus to listen to him.
+HIN: सब चुंगी लेनेवाले और पापी उसके पास आया करते थे ताकि उसकी सुनें।
+GJU: <translation>
+
+=== GEN 1:1 ===
+Translate faithfully and naturally from English and Hindi into Gujari (gju). Output only the Gujari verse inside <translation>...</translation>.
+
+EN: I will leave here and go to my father, and will say to him, “Father, I have sinned against heaven and against you.
+HIN: मैं अब उठकर अपने पिता के पास जाऊँगा और उससे कहूँगा कि पिता जी मैंने स्वर्ग के विरोध में और तेरी दृष्टि में पाप किया है।(भज. 51:4)
+GJU: <translation>Hū̃ uṭh-kē apṇā-abā-kōlē jāō̃gō, phir us-nā kahō̃gō ki, “Ō abā, maī̃ āsmān-kā hōtā̃ hōr tērā hōtā̃ gunāh kariā,</translation>
+
+EN: I will leave here and go to my father, and will say to him, “Father, I have sinned against heaven and against you.
+HIN: मैं अब उठकर अपने पिता के पास जाऊँगा और उससे कहूँगा कि पिता जी मैंने स्वर्ग के विरोध में और तेरी दृष्टि में पाप किया है।(भज. 51:4)
+GJU: <translation>Hū̃ uṭh-kē apṇā-bāpp-kōḷē chalū̃gō, tĕ us-na kahū̃gō, “bājī, mĕ̃ ghunāh kiō Khudā-kō tĕ tērō;</translation>
+
+EN: The son said to him, 'Father, I have sinned against heaven and against you. I am no longer worthy to be called your son.'
+HIN: पुत्र ने उससे कहा, ‘पिता जी, मैंने स्वर्ग के विरोध में और तेरी दृष्टि में पाप किया है; और अब इस योग्य नहीं रहा, कि तेरा पुत्र कहलाऊँ।’
+GJU: <translation>Pūt-nē bāpp-na kĕhō, ‘bājī, mĕ̃ ghunāh kiō Khudā-kō tĕ tērō; tērō pūt kĕhōṇ jōgō nī̃h rĕhō̃.’</translation>
+
+EN: Now when he had spent everything, a severe famine spread through that country, and he began to be in need.
+HIN: जब वह सब कुछ खर्च कर चुका, तो उस देश में बड़ा अकाल पड़ा, और वह कंगाल हो गया।
+GJU: <translation>Jis-bĕḷē sārō kharch kar-chhuṛĕō, us-milkh-bichch ḍāhḍō kaht pai-gēō, tĕ ōh tang hōṇ laggō,</translation>
+
+GLOSSARY: god=Khudā
+EN: In the beginning, God created the heavens and the earth.
+HIN: आदि में परमेश्वर ने आकाश और पृथ्वी की सृष्टि की। (इब्रा. 1:10, इब्रा. 11:3)
+GJU: <translation>

@@ -1,0 +1,86 @@
+[
+  {
+    "fileset_id": "MGHWBTN_ET",
+    "media_type": "text_plain",
+    "language": "Makhuwa-Meetto",
+    "licensor": "used with permission",
+    "bible_id": "MGHWBT",
+    "testament": "NT",
+    "is_drama": null,
+    "codec": "mp3",
+    "has_timestamps": 0,
+    "paired_text_fileset_id": null
+  },
+  {
+    "fileset_id": "MGHWBTN_ET-json",
+    "media_type": "text_json",
+    "language": "Makhuwa-Meetto",
+    "licensor": "used with permission",
+    "bible_id": "MGHWBT",
+    "testament": "NT",
+    "is_drama": null,
+    "codec": "json",
+    "has_timestamps": 0,
+    "paired_text_fileset_id": null
+  },
+  {
+    "fileset_id": "MGHWBTN_ET-usx",
+    "media_type": "text_usx",
+    "language": "Makhuwa-Meetto",
+    "licensor": "used with permission",
+    "bible_id": "MGHWBT",
+    "testament": "NT",
+    "is_drama": null,
+    "codec": "usx",
+    "has_timestamps": 0,
+    "paired_text_fileset_id": null
+  },
+  {
+    "fileset_id": "MGHWBTN1DA",
+    "media_type": "audio",
+    "language": "Makhuwa-Meetto",
+    "licensor": "Hosanna",
+    "bible_id": "MGHWBT",
+    "testament": "NT",
+    "is_drama": 0,
+    "codec": "mp3",
+    "has_timestamps": 0,
+    "paired_text_fileset_id": "MGHWBTN_ET"
+  },
+  {
+    "fileset_id": "MGHWBTN1DA-opus16",
+    "media_type": "audio",
+    "language": "Makhuwa-Meetto",
+    "licensor": "Hosanna",
+    "bible_id": "MGHWBT",
+    "testament": "NT",
+    "is_drama": 0,
+    "codec": "opus16",
+    "has_timestamps": 0,
+    "paired_text_fileset_id": "MGHWBTN_ET"
+  },
+  {
+    "fileset_id": "MGHWBTN2DA",
+    "media_type": "audio_drama",
+    "language": "Makhuwa-Meetto",
+    "licensor": "Hosanna",
+    "bible_id": "MGHWBT",
+    "testament": "NT",
+    "is_drama": 1,
+    "codec": "mp3",
+    "has_timestamps": 0,
+    "paired_text_fileset_id": "MGHWBTN_ET"
+  },
+  {
+    "fileset_id": "MGHWBTN2DA-opus16",
+    "media_type": "audio_drama",
+    "language": "Makhuwa-Meetto",
+    "licensor": "Hosanna",
+    "bible_id": "MGHWBT",
+    "testament": "NT",
+    "is_drama": 1,
+    "codec": "opus16",
+    "has_timestamps": 0,
+    "paired_text_fileset_id": "MGHWBTN_ET"
+  }
+]

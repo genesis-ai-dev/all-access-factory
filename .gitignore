@@ -1,0 +1,34 @@
+# Large raw media, downloaded corpora, checkpoints & build artifacts
+data/languages/*/raw/
+data/pivots/
+data/catalogs/*.csv
+
+# Large harvested/split bulk JSONLs for full-NT/OT pilots (manifests & dossiers stay tracked)
+data/languages/bjn/seed_*.jsonl
+data/languages/bjn/seed_monolingual.txt
+data/languages/bjn/splits/*.jsonl
+data/languages/mgh/seed_*.jsonl
+data/languages/mgh/seed_monolingual.txt
+data/languages/mgh/splits/*.jsonl
+
+# Run checkpoints, whole-Bible dumps & USFM exports
+runs/*/whole_bible*.jsonl
+runs/*/qa_audit*.jsonl
+runs/*/aquilla_qa_heatmap.jsonl
+runs/*/*_ckpt.jsonl
+runs/*/eval_test*.jsonl
+runs/*/usfm/
+runs/*/*.zip
+runs/*/*.txt
+!runs/*/mtob_prompt_preview.txt
+*.gguf
+
+# Plugin dependencies & build outputs
+plugin/*/node_modules/
+plugin/*/dist/
+plugin/*/.data/
+
+# Python / OS noise
+__pycache__/
+*.pyc
+.DS_Store

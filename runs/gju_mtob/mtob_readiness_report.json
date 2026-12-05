@@ -1,0 +1,35 @@
+{
+  "iso3": "gju",
+  "name": "Gujari",
+  "generated_at": "2026-12-05T02:38:39.012541+00:00",
+  "regime": "MTOB_BOOTSTRAP",
+  "pairs_needed_for_qlora": 458,
+  "train_count": 42,
+  "dev_count": 4,
+  "test_count": 9,
+  "zero_leakage_overlap": 0,
+  "lexicon_entries": 36,
+  "documented_loanwords": [
+    "khizamt",
+    "mainstream",
+    "migration",
+    "mulk",
+    "ngo",
+    "not",
+    "research"
+  ],
+  "observed_loanwords_in_corpus": [
+    "khizamt",
+    "mulk",
+    "ngo",
+    "research",
+    "mainstream"
+  ],
+  "test_metrics": {
+    "mean_retrieval_top1_sim": 0.2825,
+    "mean_ibm1_src_recall": 0.6222,
+    "mean_ibm1_tgt_precision": 0.9861,
+    "mean_unaligned_rate": 0.3507
+  },
+  "preview_path": "/Users/ryderwishart/frontierrnd/all-access-factory/runs/gju_mtob/mtob_prompt_preview.txt"
+}

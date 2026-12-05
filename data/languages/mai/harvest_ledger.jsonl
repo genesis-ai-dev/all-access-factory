@@ -1,0 +1,6 @@
+{"at": "2026-12-05T02:38:52.215211+00:00", "step": "creative_init", "status": "running", "message": "Creative harvest (discovery) for Maithili (mai) with aliases=['Maithili', 'Maithil', 'Tirhuti']", "agent": "creative-harvester"}
+{"at": "2026-12-05T02:39:00.293841+00:00", "step": "huggingface", "status": "ok", "message": "Hugging Face scan: 12 dataset(s) matched (2 open, 0 quarantined)", "agent": "creative-harvester", "delta": "+12 HF"}
+{"at": "2026-12-05T02:39:02.984784+00:00", "step": "commons", "status": "ok", "message": "Wikimedia Commons scan: 1 open media collection(s) found", "agent": "creative-harvester", "delta": "+10 clips"}
+{"at": "2026-12-05T02:39:04.512053+00:00", "step": "archive_org", "status": "ok", "message": "Archive.org pre-1928 Public Domain scan: 4 candidate volume(s)", "agent": "creative-harvester", "delta": "+4 PD"}
+{"at": "2026-12-05T02:39:04.961184+00:00", "step": "grn", "status": "warn", "message": "GRN returned HTTP 403 to automated client; check via browser/partner feed.", "agent": "creative-harvester"}
+{"at": "2026-12-05T02:39:04.963103+00:00", "step": "creative_complete", "status": "ok", "message": "Creative discovery complete for Maithili (mai): 18 total sources cataloged in sources_inventory.json", "agent": "creative-harvester", "delta": "18 sources"}

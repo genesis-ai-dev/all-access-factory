@@ -1,0 +1,11 @@
+{
+  "anchors_matched": 0,
+  "system_ranking": [],
+  "primary_convention": "unknown",
+  "secondary_convention": "unknown",
+  "phonotactics": {
+    "final_open_vowel_rate": 0.0,
+    "observed_noun_class_prefixes": []
+  },
+  "per_anchor": {}
+}

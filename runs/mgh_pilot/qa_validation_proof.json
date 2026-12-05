@@ -1,0 +1,75 @@
+{
+  "n_eval": 1028,
+  "fwd_chrf_all": 40.29,
+  "fwd_chrf_ot_gen": 32.43,
+  "fwd_chrf_nt": 41.21,
+  "bt_gold_chrf": 36.32,
+  "bt_gold_cos": 0.5768,
+  "bt_hyp_chrf": 36.48,
+  "bt_hyp_cos": 0.5889,
+  "qa_true_chrf_pearson": 0.5167,
+  "badge_true_chrf": {
+    "GREEN": {
+      "n": 600,
+      "mean_chrf": 44.5
+    },
+    "RED": {
+      "n": 290,
+      "mean_chrf": 32.59
+    },
+    "AMBER": {
+      "n": 138,
+      "mean_chrf": 38.17
+    }
+  },
+  "fault_injection_auroc": {
+    "omission": {
+      "FastIso": 0.7927,
+      "FastNat12": 0.6663,
+      "StatBT": 0.8464,
+      "BlindBT_Cos": 0.5929,
+      "7Layer_Fusion": 0.7563,
+      "flagged_rate": 0.8033
+    },
+    "graft_addition": {
+      "FastIso": 0.7585,
+      "FastNat12": 0.6148,
+      "StatBT": 0.4219,
+      "BlindBT_Cos": 0.5474,
+      "7Layer_Fusion": 0.6984,
+      "flagged_rate": 0.7867
+    },
+    "polarity_flip": {
+      "FastIso": 0.5,
+      "FastNat12": 0.5,
+      "StatBT": 0.5,
+      "BlindBT_Cos": 0.5385,
+      "7Layer_Fusion": 0.6989,
+      "flagged_rate": 0.8367
+    },
+    "swahili_leak": {
+      "FastIso": 0.658,
+      "FastNat12": 0.8543,
+      "StatBT": 0.498,
+      "BlindBT_Cos": 0.5,
+      "7Layer_Fusion": 0.9638,
+      "flagged_rate": 1.0
+    },
+    "loop_cliche": {
+      "FastIso": 0.8137,
+      "FastNat12": 0.9263,
+      "StatBT": 0.5,
+      "BlindBT_Cos": 0.5,
+      "7Layer_Fusion": 0.9876,
+      "flagged_rate": 1.0
+    },
+    "wrong_verse_swap": {
+      "FastIso": 0.9714,
+      "FastNat12": 0.5,
+      "StatBT": 0.8976,
+      "BlindBT_Cos": 0.9136,
+      "7Layer_Fusion": 0.911,
+      "flagged_rate": 0.9933
+    }
+  }
+}

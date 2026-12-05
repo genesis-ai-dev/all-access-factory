@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "project-rosetta-hub": {
+      "serverUrl": "https://ai.frontierrnd.com/mcp"
+    },
+    "rosetta-launcher": {
+      "command": "bash",
+      "args": [
+        "${PLUGIN_ROOT}/bin/rosetta-launcher-server",
+        "--data-dir=${PLUGIN_DATA}"
+      ]
+    }
+  }
+}

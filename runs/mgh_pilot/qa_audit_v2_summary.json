@@ -1,0 +1,396 @@
+{
+  "input": "whole_bible_v2_bt.jsonl",
+  "total_verses": 30952,
+  "human_baseline": {
+    "n": 9520,
+    "GREEN": 7497,
+    "AMBER": 1579,
+    "RED": 444,
+    "green_pct": 78.75,
+    "red_pct": 4.66,
+    "mean_composite": 0.3208,
+    "mean_bt_cos": 0.5888,
+    "mean_bt_chrf": 37.52,
+    "mean_fastiso_z": 0.0008,
+    "mean_fn12_tf": 0.5214,
+    "mean_stat_bt_recall": 0.9984,
+    "top_defects": [
+      [
+        "POLARITY_MISMATCH",
+        1458
+      ],
+      [
+        "LOW_BLIND_BT_SEMANTIC",
+        400
+      ],
+      [
+        "KEY_TERM_DRIFT",
+        187
+      ],
+      [
+        "LOW_FASTISO",
+        92
+      ],
+      [
+        "SEVERE_EXPANSION",
+        84
+      ],
+      [
+        "REPETITION_LOOP",
+        75
+      ],
+      [
+        "UNNATURAL_SYNTAX",
+        26
+      ],
+      [
+        "NUMBER_DROP",
+        8
+      ]
+    ]
+  },
+  "ai_ot_verses": {
+    "n": 21432,
+    "GREEN": 12192,
+    "AMBER": 5327,
+    "RED": 3913,
+    "green_pct": 56.89,
+    "red_pct": 18.26,
+    "mean_composite": -0.4212,
+    "mean_bt_cos": 0.4746,
+    "mean_bt_chrf": 27.16,
+    "mean_fastiso_z": -0.9521,
+    "mean_fn12_tf": -0.4677,
+    "mean_stat_bt_recall": 0.8354,
+    "top_defects": [
+      [
+        "LOW_BLIND_BT_SEMANTIC",
+        3546
+      ],
+      [
+        "POLARITY_MISMATCH",
+        3400
+      ],
+      [
+        "LOW_FASTISO",
+        1762
+      ],
+      [
+        "UNNATURAL_SYNTAX",
+        1676
+      ],
+      [
+        "KEY_TERM_DRIFT",
+        621
+      ],
+      [
+        "REPETITION_LOOP",
+        257
+      ],
+      [
+        "NUMBER_DROP",
+        126
+      ],
+      [
+        "SEVERE_EXPANSION",
+        62
+      ],
+      [
+        "FOREIGN_LEAK",
+        33
+      ],
+      [
+        "LOW_STAT_BT_RECALL",
+        25
+      ],
+      [
+        "SEVERE_TRUNCATION",
+        25
+      ]
+    ]
+  },
+  "whole_bible": {
+    "n": 30952,
+    "GREEN": 19689,
+    "AMBER": 6906,
+    "RED": 4357,
+    "green_pct": 63.61,
+    "red_pct": 14.08,
+    "mean_composite": -0.193,
+    "mean_bt_cos": 0.5097,
+    "mean_bt_chrf": 30.35,
+    "mean_fastiso_z": -0.659,
+    "mean_fn12_tf": -0.1635,
+    "mean_stat_bt_recall": 0.8856,
+    "top_defects": [
+      [
+        "POLARITY_MISMATCH",
+        4858
+      ],
+      [
+        "LOW_BLIND_BT_SEMANTIC",
+        3946
+      ],
+      [
+        "LOW_FASTISO",
+        1854
+      ],
+      [
+        "UNNATURAL_SYNTAX",
+        1702
+      ],
+      [
+        "KEY_TERM_DRIFT",
+        808
+      ],
+      [
+        "REPETITION_LOOP",
+        332
+      ],
+      [
+        "SEVERE_EXPANSION",
+        146
+      ],
+      [
+        "NUMBER_DROP",
+        134
+      ],
+      [
+        "FOREIGN_LEAK",
+        33
+      ],
+      [
+        "LOW_STAT_BT_RECALL",
+        25
+      ],
+      [
+        "SEVERE_TRUNCATION",
+        25
+      ]
+    ]
+  },
+  "ot_parallel_consistency": {
+    "pairs_checked": 23,
+    "mean_source_en_chrf": 81.77,
+    "mean_mgh_chrf": 53.2,
+    "samples": [
+      {
+        "vref_a": "2SA 22:2",
+        "vref_b": "PSA 18:2",
+        "source_en_chrf": 31.75,
+        "mgh_chrf": 28.27,
+        "mgh_a": "Nkayaalhepelha Nluku, “Mwaneene Nluku phi mwaakoni aka, phi nningomeni aka, phi oonelhiya.",
+        "mgh_b": "Mwaneene Nluku phi vamwalhani aka, phi ntu nooria wiira akhalheke, phi Mungu aka, phi vamwalhani aka. Kinawiiha kila itt"
+      },
+      {
+        "vref_a": "2SA 22:3",
+        "vref_b": "PSA 18:2",
+        "source_en_chrf": 67.58,
+        "mgh_chrf": 35.67,
+        "mgh_a": "Nlhuku phi vamwalhani aka! Nkivahiye nrima wo wiirimu ni ukhulhuvelha. Ni uyo phi moopolhi o noopo aka, phi mpakaani mwi",
+        "mgh_b": "Mwaneene Nluku phi vamwalhani aka, phi ntu nooria wiira akhalheke, phi Mungu aka, phi vamwalhani aka. Kinawiiha kila itt"
+      },
+      {
+        "vref_a": "2SA 22:7",
+        "vref_b": "PSA 18:6",
+        "source_en_chrf": 75.7,
+        "mgh_chrf": 61.15,
+        "mgh_a": "Kihokhuwa Nluku ni ahokhuwa Mwaneene Nluku. Ni aheewa ncu naka inupa awe, ni iswali caka coonelhiya wo maaru awe.",
+        "mgh_b": "Kihokhuwa, ni mii kihoopuwenlhe Mwaneene Nluku. Ni ayo yahoweelela ncu naka mmiholho cawe. Ni iswali caka coonelhiya wo "
+      },
+      {
+        "vref_a": "2SA 22:31",
+        "vref_b": "PSA 18:30",
+        "source_en_chrf": 92.49,
+        "mgh_chrf": 68.65,
+        "mgh_a": "Nlhove na Nlhuku phi o wiiraniha, nttenga wa Mwaneene Nluku phi o wiirimu. Ni hii phi mwaakihi a attu onkhaye anrumelhel",
+        "mgh_b": "Nlhuku phi o wiiraniha, nlhove naya phi o wiirimu, ni uyo phi mwaakihi a attu onkhaye anohalha ukhalha."
+      },
+      {
+        "vref_a": "2SA 22:32",
+        "vref_b": "PSA 18:31",
+        "source_en_chrf": 90.47,
+        "mgh_chrf": 57.17,
+        "mgh_a": "Nlhuku ahikhalhe Nluku o Nluku, ni vamwalhani ahikhalhe Nlhuku aya.",
+        "mgh_b": "Nlhuku phi nluku, ahikhalhe Nluku yahweh? Nlhuku phi vamwalhani, ahikhalhe Nlhuku hii?"
+      },
+      {
+        "vref_a": "2SA 22:47",
+        "vref_b": "PSA 18:46",
+        "source_en_chrf": 81.22,
+        "mgh_chrf": 53.14,
+        "mgh_a": "Mwaneene Nluku onkhaye! Mi kinawoopolha vamwalhani aka, Nlhuku noowelhiya, vamwalhani aka oopola aka.",
+        "mgh_b": "Mwaneene Nluku onkhaye, mi kinawelhiya woopola winyu! Nlhuku noopolha winyu kinowelhiya."
+      },
+      {
+        "vref_a": "2KI 19:15",
+        "vref_b": "ISA 37:16",
+        "source_en_chrf": 94.67,
+        "mgh_chrf": 51.84,
+        "mgh_a": "Vano Hezekiya aheesha Nluku mwamwene, “Nluku o iparisi, Nluku o Isirayeli, Nluku no ukhuma wiirimu, phi Nluku vekha wo u",
+        "mgh_b": "“Nluku o iparisi Nlhuku a Isirayeli, Nluku o uchulhu wo mapupha elhi, Nluku vekha ukhalheke opochera ishaani imwene ilha"
+      },
+      {
+        "vref_a": "2KI 19:16",
+        "vref_b": "ISA 37:17",
+        "source_en_chrf": 100.0,
+        "mgh_chrf": 44.97,
+        "mgh_a": "Nluku, nnyaru wooniyeke ni wiiva. Miitho wooniyeke ni wiiva malhove a Sennacheribi yahorumme awe ukhalha Nluku o nkumi.",
+        "mgh_b": "Nluku wiira nnyaru wiiwa ni miitho woona, mwiirwaa malhove a Sennaceribee akina arweeha awe ukhalha Nlhuku nothimicha."
+      },
+      {
+        "vref_a": "2KI 19:20",
+        "vref_b": "ISA 37:21",
+        "source_en_chrf": 97.65,
+        "mgh_chrf": 51.88,
+        "mgh_a": "Paahi Isaya mwanaa Amosi ahonlhelha Hezekiya wiira, “Nlhuku Nlhove o Israel aheera, ‘Kihochuwelha inyu mwaattiva wo nlha",
+        "mgh_b": "Paahi Isaya nkaahimeria Hezekiya wiira Nluku o Israel aheera, “Kihokolhia mwene o Asiria Saaneceribi,"
+      },
+      {
+        "vref_a": "2KI 19:32",
+        "vref_b": "ISA 37:33",
+        "source_en_chrf": 86.91,
+        "mgh_chrf": 47.65,
+        "mgh_a": "Paahi etu Nluku aheera wiira, “Mwene o Ashurio khawaakaviya vaa, mena khawoohiya mpaka vanohalha awe ukhuma. Khawoohiya ",
+        "mgh_b": "Paahi etu Nluku aheera wiira, “Mwene o Asiria khanoowa uwa vaa ni khanoowa ukhuma mmathathani mwaninyu. Khanoowa uwa mpa"
+      }
+    ]
+  },
+  "worst_ai_chapters": [
+    {
+      "chapter": "EZR 2",
+      "n_verses": 70,
+      "is_ai": true,
+      "mean_fn12_tf": -3.063,
+      "mean_fastiso_z": -2.87,
+      "mean_bt_cos": 0.6123,
+      "red_pct": 84.3
+    },
+    {
+      "chapter": "1CH 24",
+      "n_verses": 31,
+      "is_ai": true,
+      "mean_fn12_tf": -2.399,
+      "mean_fastiso_z": -1.225,
+      "mean_bt_cos": 0.5434,
+      "red_pct": 83.9
+    },
+    {
+      "chapter": "1CH 8",
+      "n_verses": 40,
+      "is_ai": true,
+      "mean_fn12_tf": -2.684,
+      "mean_fastiso_z": -1.183,
+      "mean_bt_cos": 0.5271,
+      "red_pct": 82.5
+    },
+    {
+      "chapter": "NEH 7",
+      "n_verses": 72,
+      "is_ai": true,
+      "mean_fn12_tf": -2.939,
+      "mean_fastiso_z": -3.315,
+      "mean_bt_cos": 0.6279,
+      "red_pct": 80.6
+    },
+    {
+      "chapter": "1CH 2",
+      "n_verses": 55,
+      "is_ai": true,
+      "mean_fn12_tf": -2.488,
+      "mean_fastiso_z": -1.048,
+      "mean_bt_cos": 0.6567,
+      "red_pct": 80.0
+    },
+    {
+      "chapter": "NEH 10",
+      "n_verses": 39,
+      "is_ai": true,
+      "mean_fn12_tf": -2.937,
+      "mean_fastiso_z": -1.657,
+      "mean_bt_cos": 0.6085,
+      "red_pct": 76.9
+    },
+    {
+      "chapter": "JOS 15",
+      "n_verses": 63,
+      "is_ai": true,
+      "mean_fn12_tf": -5.332,
+      "mean_fastiso_z": -1.851,
+      "mean_bt_cos": 0.5555,
+      "red_pct": 76.2
+    },
+    {
+      "chapter": "1CH 3",
+      "n_verses": 24,
+      "is_ai": true,
+      "mean_fn12_tf": -2.459,
+      "mean_fastiso_z": -0.193,
+      "mean_bt_cos": 0.6757,
+      "red_pct": 75.0
+    },
+    {
+      "chapter": "1CH 4",
+      "n_verses": 43,
+      "is_ai": true,
+      "mean_fn12_tf": -2.443,
+      "mean_fastiso_z": -1.057,
+      "mean_bt_cos": 0.6068,
+      "red_pct": 74.4
+    },
+    {
+      "chapter": "1CH 6",
+      "n_verses": 66,
+      "is_ai": true,
+      "mean_fn12_tf": -2.38,
+      "mean_fastiso_z": -1.066,
+      "mean_bt_cos": 0.6468,
+      "red_pct": 72.7
+    },
+    {
+      "chapter": "NEH 11",
+      "n_verses": 36,
+      "is_ai": true,
+      "mean_fn12_tf": -2.369,
+      "mean_fastiso_z": -1.023,
+      "mean_bt_cos": 0.5853,
+      "red_pct": 69.4
+    },
+    {
+      "chapter": "1CH 7",
+      "n_verses": 40,
+      "is_ai": true,
+      "mean_fn12_tf": -2.294,
+      "mean_fastiso_z": -0.269,
+      "mean_bt_cos": 0.6894,
+      "red_pct": 67.5
+    },
+    {
+      "chapter": "JOS 12",
+      "n_verses": 24,
+      "is_ai": true,
+      "mean_fn12_tf": -2.473,
+      "mean_fastiso_z": -0.727,
+      "mean_bt_cos": 0.5689,
+      "red_pct": 66.7
+    },
+    {
+      "chapter": "NEH 12",
+      "n_verses": 47,
+      "is_ai": true,
+      "mean_fn12_tf": -2.034,
+      "mean_fastiso_z": -1.27,
+      "mean_bt_cos": 0.5554,
+      "red_pct": 63.8
+    },
+    {
+      "chapter": "JOS 19",
+      "n_verses": 51,
+      "is_ai": true,
+      "mean_fn12_tf": -5.058,
+      "mean_fastiso_z": -1.79,
+      "mean_bt_cos": 0.5276,
+      "red_pct": 62.7
+    }
+  ]
+}

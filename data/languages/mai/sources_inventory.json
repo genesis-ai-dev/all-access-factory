@@ -1,0 +1,209 @@
+{
+  "iso3": "mai",
+  "aliases": [
+    "Maithili",
+    "Maithil",
+    "Tirhuti"
+  ],
+  "updated_at": "2026-12-05T02:39:04.961855+00:00",
+  "sources": [
+    {
+      "id": "hf_saillab_alpaca_maithili_taco",
+      "title": "saillab/alpaca_maithili_taco",
+      "channel": "Hugging Face",
+      "license": "unspecified",
+      "status": "queued",
+      "modality": "text",
+      "records": 0,
+      "url": "https://huggingface.co/datasets/saillab/alpaca_maithili_taco",
+      "notes": "License unverified (`license:other` or missing); queued for manual check."
+    },
+    {
+      "id": "hf_saillab_alpaca_maithili_cleaned",
+      "title": "saillab/alpaca-maithili-cleaned",
+      "channel": "Hugging Face",
+      "license": "unspecified",
+      "status": "queued",
+      "modality": "text",
+      "records": 0,
+      "url": "https://huggingface.co/datasets/saillab/alpaca-maithili-cleaned",
+      "notes": "License unverified (`license:other` or missing); queued for manual check."
+    },
+    {
+      "id": "hf_dataoceanai_india_maithili_speech_recognition_corpus",
+      "title": "DataoceanAI/India_Maithili_Speech_Recognition_Corpus",
+      "channel": "Hugging Face",
+      "license": "unspecified",
+      "status": "queued",
+      "modality": "dataset",
+      "records": 0,
+      "url": "https://huggingface.co/datasets/DataoceanAI/India_Maithili_Speech_Recognition_Corpus",
+      "notes": "License unverified (`license:other` or missing); queued for manual check."
+    },
+    {
+      "id": "hf_ankit0208_maithili_legal_dataset",
+      "title": "ankit0208/maithili_legal_dataset",
+      "channel": "Hugging Face",
+      "license": "unspecified",
+      "status": "queued",
+      "modality": "text",
+      "records": 0,
+      "url": "https://huggingface.co/datasets/ankit0208/maithili_legal_dataset",
+      "notes": "License unverified (`license:other` or missing); queued for manual check."
+    },
+    {
+      "id": "hf_ankit0208_maithili_forward_translation_dataset",
+      "title": "ankit0208/maithili-forward-translation-dataset",
+      "channel": "Hugging Face",
+      "license": "unspecified",
+      "status": "queued",
+      "modality": "text",
+      "records": 0,
+      "url": "https://huggingface.co/datasets/ankit0208/maithili-forward-translation-dataset",
+      "notes": "License unverified (`license:other` or missing); queued for manual check."
+    },
+    {
+      "id": "hf_syraxzzz_maithili_data",
+      "title": "syraxzzz/maithili_data",
+      "channel": "Hugging Face",
+      "license": "unspecified",
+      "status": "queued",
+      "modality": "audio",
+      "records": 0,
+      "url": "https://huggingface.co/datasets/syraxzzz/maithili_data",
+      "notes": "License unverified (`license:other` or missing); queued for manual check. (92127 audio files, 0 converted to MP3)."
+    },
+    {
+      "id": "hf_maibaabaa_prompt_injection_dataset",
+      "title": "maibaabaa/prompt-injection-dataset",
+      "channel": "Hugging Face",
+      "license": "CC-BY-4.0",
+      "status": "verified_open",
+      "modality": "text",
+      "records": 0,
+      "url": "https://huggingface.co/datasets/maibaabaa/prompt-injection-dataset",
+      "notes": "Open license verified via Hugging Face dataset metadata."
+    },
+    {
+      "id": "hf_samyuktha01_indian_railway_maintance",
+      "title": "samyuktha01/Indian_Railway_maintance",
+      "channel": "Hugging Face",
+      "license": "CC-BY-4.0",
+      "status": "verified_open",
+      "modality": "text",
+      "records": 0,
+      "url": "https://huggingface.co/datasets/samyuktha01/Indian_Railway_maintance",
+      "notes": "Open license verified via Hugging Face dataset metadata."
+    },
+    {
+      "id": "hf_lilvjosephtang_maia4all",
+      "title": "lilvjosephtang/maia4all",
+      "channel": "Hugging Face",
+      "license": "gpl-3.0",
+      "status": "queued",
+      "modality": "dataset",
+      "records": 0,
+      "url": "https://huggingface.co/datasets/lilvjosephtang/maia4all",
+      "notes": "License unverified (`license:other` or missing); queued for manual check."
+    },
+    {
+      "id": "hf_maindadwitiya_weather_dataset",
+      "title": "maindadwitiya/weather_dataset",
+      "channel": "Hugging Face",
+      "license": "unspecified",
+      "status": "queued",
+      "modality": "dataset",
+      "records": 0,
+      "url": "https://huggingface.co/datasets/maindadwitiya/weather_dataset",
+      "notes": "License unverified (`license:other` or missing); queued for manual check."
+    },
+    {
+      "id": "hf_attention_mailabs_fyw",
+      "title": "Attention/mailabs_fyw",
+      "channel": "Hugging Face",
+      "license": "unspecified",
+      "status": "queued",
+      "modality": "text",
+      "records": 0,
+      "url": "https://huggingface.co/datasets/Attention/mailabs_fyw",
+      "notes": "License unverified (`license:other` or missing); queued for manual check."
+    },
+    {
+      "id": "hf_merkalo_ziri_qa_main",
+      "title": "merkalo-ziri/qa_main",
+      "channel": "Hugging Face",
+      "license": "other",
+      "status": "queued",
+      "modality": "text",
+      "records": 0,
+      "url": "https://huggingface.co/datasets/merkalo-ziri/qa_main",
+      "notes": "License unverified (`license:other` or missing); queued for manual check."
+    },
+    {
+      "id": "commons_openspeaks",
+      "title": "Wikimedia Commons Open Media (10 clips)",
+      "channel": "Wikimedia Commons",
+      "license": "CC BY 4.0",
+      "status": "queued",
+      "modality": "video+audio",
+      "records": 10,
+      "url": "https://commons.wikimedia.org/w/index.php?search=Maithili",
+      "notes": "A-Fully-Automated-High-Throughput-Training-System-for-Rodents-pone.0083171.s001.ogv; Browse Maithili Wikipedia through Wikipedia portal.webm; How to create Sandbox on Maithili Wikipedia.webm; How to create an account on Maithili Wikipedia.webm; How to create userpage on Maithili Wikipedia.webm"
+    },
+    {
+      "id": "archive_rosettaproject_mai_morsyn_1",
+      "title": "Maithili Grammar (1927)",
+      "channel": "Archive.org",
+      "license": "Public Domain (1927)",
+      "status": "queued",
+      "modality": "page_scans + text",
+      "records": 1,
+      "url": "https://archive.org/details/rosettaproject_mai_morsyn-1",
+      "notes": "Pre-1928 Public Domain candidate; prefer /page/n<leaf>_w1000.jpg vision extraction over _djvu.txt OCR."
+    },
+    {
+      "id": "archive_dli_csl_7117",
+      "title": "Seven grammars of the dialects and sub-dialects of the Bihari language spoken in the Province of Bihar in the Eastern portion of the North-Western Provinces, and in the Northern portion of the Central Provinces (1884)",
+      "channel": "Archive.org",
+      "license": "Public Domain (1884)",
+      "status": "queued",
+      "modality": "page_scans + text",
+      "records": 1,
+      "url": "https://archive.org/details/dli.csl.7117",
+      "notes": "Pre-1928 Public Domain candidate; prefer /page/n<leaf>_w1000.jpg vision extraction over _djvu.txt OCR."
+    },
+    {
+      "id": "archive_dli_csl_7125",
+      "title": "Seven grammars of the dialects and sub-dialects of the Bihari language spoken in the Province of Bihar in the Eastern portion of the North-Western Provinces, and in the Northern portion of the Central Provinces (1886)",
+      "channel": "Archive.org",
+      "license": "Public Domain (1886)",
+      "status": "queued",
+      "modality": "page_scans + text",
+      "records": 1,
+      "url": "https://archive.org/details/dli.csl.7125",
+      "notes": "Pre-1928 Public Domain candidate; prefer /page/n<leaf>_w1000.jpg vision extraction over _djvu.txt OCR."
+    },
+    {
+      "id": "archive_hindustani_proverbs_dictionary_marwa",
+      "title": "A dictionary of Hindustani proverbs : including many Marwari, Panjabi, Maggah, Bhojpuri and Tirhuti proverbs, sayings, emblems, aphorisms, maxims and similes (1886)",
+      "channel": "Archive.org",
+      "license": "Public Domain (1886)",
+      "status": "queued",
+      "modality": "page_scans + text",
+      "records": 1,
+      "url": "https://archive.org/details/hindustani-proverbs-dictionary-marwari-punjabi-maggah-bhojpuri-tirhuti",
+      "notes": "Pre-1928 Public Domain candidate; prefer /page/n<leaf>_w1000.jpg vision extraction over _djvu.txt OCR."
+    },
+    {
+      "id": "grn_oral_programs",
+      "title": "Global Recordings Network (mai)",
+      "channel": "GRN",
+      "license": "GRN Oral Audio (Partner/Check)",
+      "status": "queued",
+      "modality": "audio",
+      "records": 0,
+      "url": "https://globalrecordings.net/en/iso/mai",
+      "notes": "GRN returned HTTP 403 to automated client; check via browser/partner feed."
+    }
+  ]
+}

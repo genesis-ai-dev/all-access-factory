@@ -1,0 +1,64 @@
+{
+  "iso3": "bjn",
+  "name": "Banjar",
+  "tier": 2,
+  "glottocode": "banj1239",
+  "sister_pivots_loaded": {
+    "ind-indayt": 30966,
+    "eng-engULB": 30942
+  },
+  "counts": {
+    "scripture_verses": 7952,
+    "opus_pairs": 25000,
+    "total_parallel_pairs": 32936,
+    "wiki_paragraphs": 98,
+    "door43_obs_chunks": 0,
+    "total_monolingual_lines": 8050,
+    "pmi_lexicon_entries": 5000,
+    "bible_brain_audio_filesets": 0
+  },
+  "door43_repos": [
+    {
+      "full_name": "bahtraku/PB-Banjar-Edisi-Percobaan",
+      "subject": "Bible",
+      "title": "Perjanjian Baru Banjar Edisi Percobaan",
+      "branch": "v1.1",
+      "zip_url": "https://git.door43.org/bahtraku/PB-Banjar-Edisi-Percobaan/archive/v1.1.zip"
+    }
+  ],
+  "opus_corpora_found": [
+    {
+      "corpus": "Tatoeba",
+      "alignment_pairs": 1,
+      "size_kb": 5,
+      "url": "https://object.pouta.csc.fi/OPUS-Tatoeba/v2026-07-08/moses/bjn-en.txt.zip"
+    },
+    {
+      "corpus": "wikimedia",
+      "alignment_pairs": 194,
+      "size_kb": 28,
+      "url": "https://object.pouta.csc.fi/OPUS-wikimedia/v20260327/moses/bjn-en.txt.zip"
+    },
+    {
+      "corpus": "translatewiki",
+      "alignment_pairs": 5086,
+      "size_kb": 139,
+      "url": "https://object.pouta.csc.fi/OPUS-translatewiki/v2026-07-01/moses/bjn-en.txt.zip"
+    },
+    {
+      "corpus": "NLLB",
+      "alignment_pairs": 766894,
+      "size_kb": 36774,
+      "url": "https://object.pouta.csc.fi/OPUS-NLLB/v1/moses/bjn-en.txt.zip"
+    }
+  ],
+  "files_sha256": {
+    "seed_scripture.jsonl": "de8351dfbac4532d03f5d77d9b7fcdce6333a98d83f7788e5344273d2bbd032d",
+    "seed_parallel.jsonl": "2a79f8d31207bce5fac7fd179fc3547c5cf98a6bede09aee4f1f0a6d52ecae1a",
+    "seed_monolingual.txt": "8cc8469706da5122be33e7a86544b840fc112696db756f5eec616de0c303bc10",
+    "lexicon.tsv": "60c32bb45bdf22d513dc301934e1b18447e0bbf27e47c9384b32442c35a8b37d",
+    "orthography_profile.json": "6f95b2c7277bc6e8e67809b4c0ff79c60035a0242f8968a208df7a611d0dae41",
+    "audio_inventory.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "grammar_dossier.md": "6f8dc204dbd329edae39f100be0b12c28778a879df927e4900505aad34c2b892"
+  }
+}

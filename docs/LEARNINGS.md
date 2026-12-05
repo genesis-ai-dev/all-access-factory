@@ -1,0 +1,20 @@
+# Project Rosetta Empirical Learnings (`all-access-factory`)
+
+Living engineering & linguistic log updated as we run new languages through the pipeline.
+
+## 1. Harvesting & Data Resourcing (`gju` Gujari/Gojri, `bjn` Banjar, `mgh` Makhuwa-Meetto)
+- **Autonym & Alias Expansion Is Mandatory:** ISO-639-3 lookups alone (`gju`) miss nearly everything on Hugging Face, Wikimedia Commons, and Archive.org because communities publish under autonyms and variant spellings (`Gojri`, `Gujri`, `Gujuri`, `گوجری`, `गोजरी`). Every language harvest must expand to Glottolog/community aliases.
+- **License & Dialect Quarantine Gate Must Be Visible:** Searching `Gojri` / `Gujari` immediately surfaces:
+  - Copyrighted / Non-Commercial print derivatives (`junaidaslam/gojri-devanagari-nastaliq-lexicon` from ISBN `978-81-19225-29-3`, `junaidaslam/gojri-english-dictionary` `CC BY-NC 4.0`).
+  - False-friend homonyms (`rupeez/khandeshi-gujari-*`, which is Maharashtra Khandeshi/Ahirani `khn`, *not* J&K/AJK Gojri `gju`; similarly `bjn` OPUS-NLLB contained Minangkabau contamination).
+  Both must be surfaced in `sources_inventory.json` and `ai.frontierrnd.com` as `quarantined_*` so nothing enters open training sets silently.
+- **Door43 `OBS-OBS4All` Repos Are Video Playlists, Not Empty Text:** `OBS-OBS4All/gju_obs` contains a 2-line `"Video only"` markdown stub pointing to a 50-video YouTube playlist (`CC BY-SA 4.0`) paired 1:1 with `unfoldingWord/en_obs`. Stubs must be filtered out of `seed_monolingual.txt` while indexing the playlist for multimodal alignment.
+- **Archive.org Per-Page Scans Beat Raw `_djvu.txt` OCR:** Two DLI Archive.org entries labeled `Vol Ix Part Iv` (`73066`, `73111`) were wrong books; the genuine Grierson *LSI* Vol. IX Pt. IV (`in.ernet.dli.2015.228373`) had diacritic-corrupted `_djvu.txt` OCR (`8` for `s`, `hB` for `hū̃`), whereas Archive.org's per-page scan endpoint (`/page/n<leaf>_w1000.jpg`) yielded clean, diacritic-exact Hazara (`LUK 15:11-32`) and Kashmir (`LUK 15:11-20`) Scripture specimens and full comparative grammar.
+- **Spoken Loanwords Must Be Documented, Not Penalized:** Live Eastern Gojri speech (Wikimedia Commons OpenSpeaks, `CC BY-SA 4.0`) naturally embeds English nouns like `"migration"` (*"ki ham kikkan apni maisan no le ke migration kara tha"*), `"research"`, `"NGO"`, and `"National Park"`, alongside nativized Persian/Urdu vocabulary (`mulk`, `khushī`, `gunāh`). Documenting observed loanwords in `grammar_dossier.md` prevents 7-layer QA from flagging natural register as `FOREIGN_LEAK`.
+- **Two-Dialect & Dual-Script Tracking:** `gju` spans Eastern Gojri (J&K, Himachal, Uttarakhand; `mīnā`, `abā`, `-vī`) and Western Gojri (AJK, Hazara, Swat; `mana`, `bājī`, `mhārō`, `-gā`) across Nastaliq and Devanagari scripts.
+
+## 2. Downstream Pipeline Generalization (Exposed by `gju` Audit)
+- **Low-Data Pericope Holdout Splits:** `build_benchmark_split.py` previously left `test.jsonl` completely empty whenever a language had `< 5` chapters (e.g., `gju` with 32 verses in `LUK 15`). Adding a contiguous `mtob_pericope_holdout` regime (grouping multi-dialect `vref`s together so zero verse/source leakage occurs) ensures every MTOB language gets a real held-out evaluation split.
+- **Language-Agnostic Prompts & `min_df=1` Retrieval:** `mgh_prompt_engine.py` hardcoded Makhuwa-Meetto + Swahili (`MGH`/`SWH`) and `TfidfVectorizer(min_df=2)`, which drops almost all signal on `< 200`-pair MTOB packs. `rosetta_prompt_engine.py` generalizes prompts, sister pivots, grammar notes, and adaptive `min_df` for all languages while keeping `mgh_prompt_engine.py` backward-compatible.
+- **South Asian Onomasticon Support:** Added `south_asian_hindustani` (`Yisu`, `Ibrahim`, `Musa`, `Daud`, `Mariyam`, `Yahya`, `Khuda`, `Misr`) to `rosetta_onomasticon.py`.
+- **Honest Hub Sync & Non-Regression:** Deterministic script runs must register as `Project Rosetta Launcher (Script)` (`python-deterministic`), mark empty harvests as `needs_corpus` (`12%`), and never downgrade a hub language whose stage is already higher (e.g. `mgh` at `aquilla_live`).

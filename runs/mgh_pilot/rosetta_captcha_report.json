@@ -1,0 +1,196 @@
+{
+  "iso3": "mgh",
+  "corpus": "/Users/ryderwishart/frontierrnd/all-access-factory/runs/mgh_pilot/qa_audit_v2.jsonl",
+  "human_spine": {
+    "slice": "human_open_ebible",
+    "n_tested": 2000,
+    "captcha1_fact_parity_pct": 85.1,
+    "captcha2_blind_4way_id_pct": 72.45,
+    "captcha2_mean_margin": 0.0152,
+    "captcha2_confusions": {
+      "DISTRACTOR_POLARITY": 425,
+      "DISTRACTOR_OMISSION": 101,
+      "DISTRACTOR_NEIGHBOR": 25
+    },
+    "captcha3_naturalness_pct": 98.85,
+    "all_3_captchas_pass_pct": 71.55
+  },
+  "ai_ot_v2": {
+    "slice": "ai_ot_v2",
+    "n_tested": 2000,
+    "captcha1_fact_parity_pct": 82.6,
+    "captcha2_blind_4way_id_pct": 62.1,
+    "captcha2_mean_margin": -0.0364,
+    "captcha2_confusions": {
+      "DISTRACTOR_OMISSION": 263,
+      "DISTRACTOR_POLARITY": 396,
+      "DISTRACTOR_NEIGHBOR": 99
+    },
+    "captcha3_naturalness_pct": 91.1,
+    "all_3_captchas_pass_pct": 54.7
+  },
+  "ai_ot_v2_green_only": {
+    "slice": "ai_ot_v2_GREEN",
+    "n_tested": 2000,
+    "captcha1_fact_parity_pct": 100.0,
+    "captcha2_blind_4way_id_pct": 74.6,
+    "captcha2_mean_margin": 0.0454,
+    "captcha2_confusions": {
+      "DISTRACTOR_OMISSION": 275,
+      "DISTRACTOR_NEIGHBOR": 90,
+      "DISTRACTOR_POLARITY": 143
+    },
+    "captcha3_naturalness_pct": 100.0,
+    "all_3_captchas_pass_pct": 74.6
+  },
+  "anti_cheat_proof": {
+    "sabotage_type": "50% clause omission",
+    "n_tested": 400,
+    "captcha2_rejection_rate_pct": 99.75
+  },
+  "captcha4_prosecutor": {
+    "spelling_fission_clusters": 40,
+    "top_10_indictments": [
+      {
+        "canonical_candidate": "Nluku",
+        "variants": [
+          [
+            "Nluku",
+            5687
+          ],
+          [
+            "Nlhuku",
+            5512
+          ]
+        ],
+        "total_occurrences": 11199
+      },
+      {
+        "canonical_candidate": "Mwaneene",
+        "variants": [
+          [
+            "Mwaneene",
+            1821
+          ],
+          [
+            "Mwanene",
+            37
+          ]
+        ],
+        "total_occurrences": 1858
+      },
+      {
+        "canonical_candidate": "Isirayeli",
+        "variants": [
+          [
+            "Isirayeli",
+            1359
+          ],
+          [
+            "Israeli",
+            122
+          ]
+        ],
+        "total_occurrences": 1481
+      },
+      {
+        "canonical_candidate": "Yesu",
+        "variants": [
+          [
+            "Yesu",
+            1244
+          ],
+          [
+            "Yehu",
+            45
+          ]
+        ],
+        "total_occurrences": 1289
+      },
+      {
+        "canonical_candidate": "Uyerusalemu",
+        "variants": [
+          [
+            "Uyerusalemu",
+            661
+          ],
+          [
+            "Ujerusalemu",
+            25
+          ]
+        ],
+        "total_occurrences": 686
+      },
+      {
+        "canonical_candidate": "Malhehero",
+        "variants": [
+          [
+            "Malhehero",
+            468
+          ],
+          [
+            "Malhehano",
+            86
+          ]
+        ],
+        "total_occurrences": 554
+      },
+      {
+        "canonical_candidate": "Mmweeke",
+        "variants": [
+          [
+            "Mmweeke",
+            240
+          ],
+          [
+            "Mmweheke",
+            27
+          ]
+        ],
+        "total_occurrences": 267
+      },
+      {
+        "canonical_candidate": "Aparahamu",
+        "variants": [
+          [
+            "Aparahamu",
+            138
+          ],
+          [
+            "Aparamu",
+            43
+          ]
+        ],
+        "total_occurrences": 181
+      },
+      {
+        "canonical_candidate": "Uyudea",
+        "variants": [
+          [
+            "Uyudea",
+            118
+          ],
+          [
+            "Uyuda",
+            62
+          ]
+        ],
+        "total_occurrences": 180
+      },
+      {
+        "canonical_candidate": "Mwaattiva",
+        "variants": [
+          [
+            "Mwaattiva",
+            133
+          ],
+          [
+            "Mwaatti",
+            46
+          ]
+        ],
+        "total_occurrences": 179
+      }
+    ]
+  }
+}

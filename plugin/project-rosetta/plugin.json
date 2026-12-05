@@ -1,0 +1,17 @@
+{
+  "name": "project-rosetta",
+  "displayName": "Project Rosetta",
+  "version": "1.1.0",
+  "description": "Interactive Antigravity Launcher UI, autonomous 66-book Bible translation pipeline, 12-source World Rosetta harvester, 7-layer QA & CAPTCHA suite, and MCP-native observability on ai.frontierrnd.com.",
+  "author": {
+    "name": "Frontier R&D",
+    "url": "https://frontierrnd.com"
+  },
+  "homepage": "https://ai.frontierrnd.com",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Open the Project Rosetta Launcher to fire off a new language",
+    "Search Tier 1 unmet-AAG languages and launch Phase 1 harvest for Makonde (kde)",
+    "Check live launch jobs and Project Rosetta observatory metrics on ai.frontierrnd.com"
+  ]
+}

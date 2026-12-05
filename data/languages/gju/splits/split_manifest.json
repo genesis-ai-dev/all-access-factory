@@ -1,0 +1,27 @@
+{
+  "iso3": "gju",
+  "split_policy": "mtob_pericope_holdout",
+  "dev_scripture_chapters": [
+    "pericope:LUK 15:27..LUK 15:28"
+  ],
+  "test_scripture_chapters": [
+    "pericope:LUK 15:29..LUK 15:32"
+  ],
+  "counts": {
+    "train": {
+      "total": 42,
+      "scripture": 26,
+      "general": 16
+    },
+    "dev": {
+      "total": 4,
+      "scripture": 2,
+      "general": 2
+    },
+    "test": {
+      "total": 9,
+      "scripture": 4,
+      "general": 5
+    }
+  }
+}

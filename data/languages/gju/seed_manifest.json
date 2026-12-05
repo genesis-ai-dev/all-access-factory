@@ -1,0 +1,60 @@
+{
+  "iso3": "gju",
+  "name": "Gujari",
+  "tier": 2,
+  "glottocode": "guja1253",
+  "sister_pivots_loaded": {
+    "hin-hin2017": 30968,
+    "eng-engULB": 30942
+  },
+  "counts": {
+    "scripture_verses": 32,
+    "opus_pairs": 0,
+    "total_parallel_pairs": 55,
+    "wiki_paragraphs": 0,
+    "door43_obs_chunks": 0,
+    "total_monolingual_lines": 55,
+    "pmi_lexicon_entries": 36,
+    "bible_brain_audio_filesets": 0,
+    "creative_open_media_clips": 9,
+    "obs_playlist_videos_indexed": 50
+  },
+  "door43_repos": [
+    {
+      "full_name": "OBS-OBS4All/gju_obs",
+      "subject": "Open Bible Stories",
+      "title": "Open Bible Stories",
+      "branch": "v1",
+      "zip_url": "https://git.door43.org/OBS-OBS4All/gju_obs/archive/v1.zip"
+    }
+  ],
+  "opus_corpora_found": [],
+  "files_sha256": {
+    "seed_scripture.jsonl": "29065014ccee7db7e6eb526bbaa0cb27592ca5328700865977eacdf39add0b43",
+    "seed_parallel.jsonl": "f2e0f8f4c840b1c94ce6661c500b54a5b9a2427465f1481ec3297e8f03e05899",
+    "seed_monolingual.txt": "74de314a68c3d49b96fcafa77f5ee078d6c2d4ecfc0f22024731ba920aade06b",
+    "lexicon.tsv": "16de073ea867c78d16f3a3c539002a09ab1f3adb5f88df499d0560c64005d1b4",
+    "orthography_profile.json": "3d27b1bfdb2252ef5d02aca9dbe7076d39c26df87faba7bd795e04088f02b66a",
+    "audio_inventory.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "grammar_dossier.md": "59a0248f178295f7fd6f48e1084a1cfb86e8ec9e1b25c393820dc0bc74c9ee5c"
+  },
+  "creative_sources": {
+    "verified_open": [
+      "grierson_lsi_1916_pd",
+      "commons_openspeaks_cc_by_sa",
+      "hf_jhanzebkam_mit"
+    ],
+    "queued_multimodal": [
+      "obs4all_playlist_50_videos",
+      "grn_oral_programs"
+    ],
+    "quarantined_license": [
+      "junaidaslam/gojri-devanagari-nastaliq-lexicon",
+      "junaidaslam/gojri-english-dictionary"
+    ],
+    "quarantined_dialect": [
+      "rupeez/khandeshi-gujari-dataset",
+      "rupeez/khandeshi-gujari-asr"
+    ]
+  }
+}

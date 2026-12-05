@@ -1,0 +1,107 @@
+{
+  "iso3": "gju",
+  "updated_at": "2026-12-05T02:22:00.375364+00:00",
+  "sources": [
+    {
+      "id": "hf_junaidaslam_lexicon",
+      "title": "junaidaslam/gojri-devanagari-nastaliq-lexicon",
+      "channel": "Hugging Face",
+      "license": "Copyrighted Source (ISBN 978-81-19225-29-3)",
+      "status": "quarantined_license",
+      "dialect": "Eastern Gojri (J&K)",
+      "script": "Devanagari + Nastaliq",
+      "modality": "lexicon",
+      "url": "https://huggingface.co/datasets/junaidaslam/gojri-devanagari-nastaliq-lexicon",
+      "notes": "Derived from Prof. Rafique Anjum's Concise Gojri-English-Hindi Dictionary; quarantined under Zero Copyrighted Cloning rule."
+    },
+    {
+      "id": "hf_junaidaslam_dict",
+      "title": "junaidaslam/gojri-english-dictionary",
+      "channel": "Hugging Face",
+      "license": "CC BY-NC 4.0",
+      "status": "quarantined_license",
+      "dialect": "Eastern Gojri (J&K)",
+      "script": "Nastaliq + English",
+      "modality": "dictionary",
+      "url": "https://huggingface.co/datasets/junaidaslam/gojri-english-dictionary",
+      "notes": "Non-Commercial (NC) license incompatible with open CC BY-SA 4.0 training corpus; quarantined."
+    },
+    {
+      "id": "hf_rupeez_khandeshi",
+      "title": "rupeez/khandeshi-gujari-dataset & asr",
+      "channel": "Hugging Face",
+      "license": "Unspecified / Wrong ISO",
+      "status": "quarantined_dialect",
+      "dialect": "Khandeshi / Ahirani (khn), NOT gju",
+      "script": "Devanagari",
+      "modality": "text + audio",
+      "url": "https://huggingface.co/datasets/rupeez/khandeshi-gujari-dataset",
+      "notes": "Maharashtra Khandeshi variety mislabeled as Gujari; distinct from J&K/AJK Gojri (gju)."
+    },
+    {
+      "id": "commons_openspeaks",
+      "title": "Wikimedia Commons OpenSpeaks Gojri (Taukeer Alam)",
+      "channel": "Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "status": "verified_open",
+      "dialect": "Eastern Gojri (J&K/Rajouri)",
+      "script": "Spoken Audio/Video",
+      "modality": "video+audio",
+      "records": 12,
+      "url": "https://en.wikipedia.org/wiki/Gujari",
+      "notes": "Transcribed 3 CC BY-SA 4.0 clips -> 12 aligned Eastern Gojri pairs (documents 'migration' loanword & Rajaji resettlement)."
+    },
+    {
+      "id": "obs4all_playlist",
+      "title": "Door43 OBS4All Gojiri (50 Open Bible Stories)",
+      "channel": "Door43 / YouTube",
+      "license": "CC BY-SA 4.0",
+      "status": "queued",
+      "dialect": "Gojiri (India)",
+      "script": "Spoken Audio + English OBS Frame",
+      "modality": "video->audio",
+      "records": 50,
+      "url": "https://www.youtube.com/playlist?list=PLcaGjtXr4D9mcOTAqECXO3nCTC7j6StoU",
+      "notes": "50-story playlist indexed (0 stories downloaded to MP3 for multimodal alignment)."
+    },
+    {
+      "id": "hf_jhanzebkam_audio",
+      "title": "jhanzebkam/Gojri-Audio-Dataset",
+      "channel": "Hugging Face",
+      "license": "MIT",
+      "status": "verified_open",
+      "dialect": "Western Gojri (Pakistan/AJK)",
+      "script": "Spoken Audio",
+      "modality": "audio",
+      "records": 6,
+      "url": "https://huggingface.co/datasets/jhanzebkam/Gojri-Audio-Dataset",
+      "notes": "Transcribed all 6 MIT clips -> 6 aligned Western Gojri (AJK/Pakistan) spoken sentences."
+    },
+    {
+      "id": "archive_grierson_1916",
+      "title": "Grierson LSI Vol. IX Pt. IV (1916) — in.ernet.dli.2015.14610",
+      "channel": "Archive.org",
+      "license": "Public Domain (1916)",
+      "status": "verified_open",
+      "dialect": "Hazara & Kashmir Gujari (Eastern + Western)",
+      "script": "Roman + Devanagari/Nastaliq",
+      "modality": "historical grammar + Luke 15",
+      "records": 37,
+      "url": "https://archive.org/details/in.ernet.dli.2015.14610",
+      "notes": "Extracted from in.ernet.dli.2015.228373 scans: Hazara Luke 15:11-32 (22v) + Kashmir Luke 15:11-20 (10v) + Yusufzai specimen (5 pairs) + grammar."
+    },
+    {
+      "id": "grn_oral_programs",
+      "title": "Global Recordings Network (gju)",
+      "channel": "GRN",
+      "license": "GRN Oral Audio (Partner/Check)",
+      "status": "queued",
+      "dialect": "Gujari / Gojri",
+      "script": "Spoken Audio",
+      "modality": "audio",
+      "records": 0,
+      "url": "https://globalrecordings.net/en/iso/gju",
+      "notes": "GRN ISO page indexed for oral story alignment"
+    }
+  ]
+}

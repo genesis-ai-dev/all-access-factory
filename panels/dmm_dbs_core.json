@@ -1,0 +1,47 @@
+{
+  "kit_id": "dmm-creation-to-christ-v1",
+  "description": "Stage A Curriculum & DMM Discovery Bible Study (DBS) Starter Kit: 30 chronological Creation-to-Christ passages (~780 verses) covering OT narrative, OT prophecy/psalms, and Gospel core. Translated and validated FIRST so DMM facilitators can immediately use and field-test the language in live discipleship groups.",
+  "dbs_questions": [
+    "What does this story tell us about God?",
+    "What does this story tell us about people?",
+    "If this is God's word, how will I obey it this week?",
+    "Who is one person I will share this story with this week?"
+  ],
+  "validation_prompts": [
+    "Naturalness (1-5): Did this sound like our own elders/people speaking, or like a translated foreigner?",
+    "Comprehension: Ask a listener to retell the passage in their own words — were any key facts missing or confusing?",
+    "Key Terms: Flag any strange, borrowed, or culturally awkward words for God, Spirit, sin, sacrifice, covenant, or Messiah."
+  ],
+  "stories": [
+    {"id": "01_creation", "title": "God Creates the World", "ref": "GEN 1:1-25", "genre": "ot_narrative"},
+    {"id": "02_humanity", "title": "God Creates Man and Woman", "ref": "GEN 2:4-25", "genre": "ot_narrative"},
+    {"id": "03_fall", "title": "Disobedience Enters the World", "ref": "GEN 3:1-24", "genre": "ot_narrative"},
+    {"id": "04_flood", "title": "Noah and the Flood", "ref": "GEN 6:5-22", "genre": "ot_narrative"},
+    {"id": "05_covenant_abram", "title": "God's Promise to Abraham", "ref": "GEN 12:1-9", "genre": "ot_narrative"},
+    {"id": "06_isaac_sacrifice", "title": "God Provides a Ram", "ref": "GEN 22:1-19", "genre": "ot_narrative"},
+    {"id": "07_passover", "title": "The Passover Lamb", "ref": "EXO 12:1-28", "genre": "ot_narrative"},
+    {"id": "08_ten_commandments", "title": "God's Commands at Sinai", "ref": "EXO 20:1-21", "genre": "ot_law"},
+    {"id": "09_shepherd_psalm", "title": "The Lord Is My Shepherd", "ref": "PSA 23:1-6", "genre": "ot_poetry"},
+    {"id": "10_david_repentance", "title": "A Clean Heart (Psalm 51)", "ref": "PSA 51:1-17", "genre": "ot_poetry"},
+    {"id": "11_suffering_servant", "title": "The Suffering Servant", "ref": "ISA 53:1-12", "genre": "ot_prophecy"},
+    {"id": "12_new_covenant", "title": "Promise of a New Covenant", "ref": "JER 31:31-34", "genre": "ot_prophecy"},
+    {"id": "13_birth_of_jesus", "title": "The Birth of Jesus", "ref": "LUK 2:1-20", "genre": "nt_gospel"},
+    {"id": "14_baptism", "title": "Jesus Is Baptized", "ref": "MAT 3:13-17", "genre": "nt_gospel"},
+    {"id": "15_temptation", "title": "Jesus Resists Temptation", "ref": "LUK 4:1-13", "genre": "nt_gospel"},
+    {"id": "16_first_disciples", "title": "Jesus Calls His First Followers", "ref": "MRK 1:14-20", "genre": "nt_gospel"},
+    {"id": "17_paralytic_healed", "title": "Jesus Forgives and Heals", "ref": "MRK 2:1-12", "genre": "nt_gospel"},
+    {"id": "18_calming_storm", "title": "Jesus Calms the Storm", "ref": "MRK 4:35-41", "genre": "nt_gospel"},
+    {"id": "19_gerasene_demoniac", "title": "Jesus Frees a Man from Evil Spirits", "ref": "MRK 5:1-20", "genre": "nt_gospel"},
+    {"id": "20_samaritan_woman", "title": "Living Water for the Samaritan Woman", "ref": "JHN 4:4-30", "genre": "nt_gospel"},
+    {"id": "21_good_samaritan", "title": "The Good Samaritan", "ref": "LUK 10:25-37", "genre": "nt_gospel"},
+    {"id": "22_prodigal_son", "title": "The Loving Father and Lost Son", "ref": "LUK 15:11-32", "genre": "nt_gospel"},
+    {"id": "23_zacchaeus", "title": "Jesus Transforms Zacchaeus", "ref": "LUK 19:1-10", "genre": "nt_gospel"},
+    {"id": "24_last_supper", "title": "The New Covenant Meal", "ref": "LUK 22:7-23", "genre": "nt_gospel"},
+    {"id": "25_betrayal_trial", "title": "Jesus Arrested and Tried", "ref": "MRK 14:43-65", "genre": "nt_gospel"},
+    {"id": "26_crucifixion", "title": "Jesus Dies on the Cross", "ref": "LUK 23:32-49", "genre": "nt_gospel"},
+    {"id": "27_resurrection", "title": "Jesus Rises from the Dead", "ref": "LUK 24:1-35", "genre": "nt_gospel"},
+    {"id": "28_great_commission", "title": "Go and Make Disciples", "ref": "MAT 28:16-20", "genre": "nt_gospel"},
+    {"id": "29_pentecost", "title": "The Holy Spirit Comes", "ref": "ACT 2:1-47", "genre": "nt_narrative"},
+    {"id": "30_new_creation", "title": "No More Tears — All Things New", "ref": "REV 21:1-8", "genre": "nt_prophecy"}
+  ]
+}

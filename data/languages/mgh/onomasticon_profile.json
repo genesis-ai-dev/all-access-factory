@@ -1,0 +1,1490 @@
+{
+  "anchors_matched": 28,
+  "system_ranking": [
+    {
+      "system": "swahili_bantu",
+      "mean_similarity": 0.8082,
+      "n": 28
+    },
+    {
+      "system": "lusophone_latin",
+      "mean_similarity": 0.5082,
+      "n": 28
+    },
+    {
+      "system": "anglicized",
+      "mean_similarity": 0.4958,
+      "n": 28
+    },
+    {
+      "system": "semitic_hebraic",
+      "mean_similarity": 0.4948,
+      "n": 28
+    },
+    {
+      "system": "islamic_arabic",
+      "mean_similarity": 0.4895,
+      "n": 28
+    },
+    {
+      "system": "francophone",
+      "mean_similarity": 0.4796,
+      "n": 28
+    }
+  ],
+  "primary_convention": "swahili_bantu",
+  "secondary_convention": "lusophone_latin",
+  "phonotactics": {
+    "final_open_vowel_rate": 1.0,
+    "observed_noun_class_prefixes": [
+      [
+        "n-",
+        10
+      ],
+      [
+        "u-",
+        8
+      ],
+      [
+        "a-",
+        6
+      ],
+      [
+        "i-",
+        1
+      ]
+    ]
+  },
+  "per_anchor": {
+    "adam": {
+      "observed_top": "adamu",
+      "count": 7,
+      "variants": [
+        [
+          "adamu",
+          7
+        ],
+        [
+          "atamu",
+          6
+        ],
+        [
+          "aya",
+          3
+        ],
+        [
+          "attu",
+          4
+        ]
+      ],
+      "best_donor": "swahili_bantu",
+      "donor_sims": {
+        "anglicized": 0.8,
+        "islamic_arabic": 0.8,
+        "semitic_hebraic": 0.8,
+        "lusophone_latin": 0.6,
+        "swahili_bantu": 1.0,
+        "francophone": 0.8
+      }
+    },
+    "noah": {
+      "observed_top": "nowee",
+      "count": 32,
+      "variants": [
+        [
+          "nowee",
+          32
+        ],
+        [
+          "nluku",
+          14
+        ],
+        [
+          "anuhu",
+          8
+        ],
+        [
+          "nihuku",
+          6
+        ]
+      ],
+      "best_donor": "lusophone_latin",
+      "donor_sims": {
+        "anglicized": 0.4,
+        "islamic_arabic": 0.2,
+        "semitic_hebraic": 0.4,
+        "lusophone_latin": 0.6,
+        "swahili_bantu": 0.2,
+        "francophone": 0.6
+      }
+    },
+    "egypt": {
+      "observed_top": "umisri",
+      "count": 25,
+      "variants": [
+        [
+          "umisri",
+          25
+        ],
+        [
+          "wiira",
+          18
+        ],
+        [
+          "yaari",
+          4
+        ],
+        [
+          "etu",
+          4
+        ]
+      ],
+      "best_donor": "swahili_bantu",
+      "donor_sims": {
+        "anglicized": 0.0,
+        "islamic_arabic": 0.768,
+        "semitic_hebraic": 0.427,
+        "lusophone_latin": 0.167,
+        "swahili_bantu": 0.96,
+        "francophone": 0.0
+      }
+    },
+    "pharaoh": {
+      "observed_top": "farawoo",
+      "count": 65,
+      "variants": [
+        [
+          "farawoo",
+          65
+        ],
+        [
+          "vano",
+          14
+        ],
+        [
+          "nanso",
+          10
+        ],
+        [
+          "farao",
+          2
+        ]
+      ],
+      "best_donor": "lusophone_latin",
+      "donor_sims": {
+        "anglicized": 0.429,
+        "islamic_arabic": 0.429,
+        "semitic_hebraic": 0.429,
+        "lusophone_latin": 0.714,
+        "swahili_bantu": 0.714,
+        "francophone": 0.429
+      }
+    },
+    "jordan": {
+      "observed_top": "uyorodani",
+      "count": 13,
+      "variants": [
+        [
+          "uyorodani",
+          13
+        ],
+        [
+          "yortani",
+          4
+        ],
+        [
+          "yorodani",
+          2
+        ]
+      ],
+      "best_donor": "swahili_bantu",
+      "donor_sims": {
+        "anglicized": 0.6,
+        "islamic_arabic": 0.444,
+        "semitic_hebraic": 0.48,
+        "lusophone_latin": 0.48,
+        "swahili_bantu": 0.84,
+        "francophone": 0.36
+      }
+    },
+    "abraham": {
+      "observed_top": "aparahamu",
+      "count": 110,
+      "variants": [
+        [
+          "aparahamu",
+          110
+        ],
+        [
+          "aburahimu",
+          81
+        ],
+        [
+          "isaki",
+          26
+        ],
+        [
+          "iyari",
+          18
+        ]
+      ],
+      "best_donor": "anglicized",
+      "donor_sims": {
+        "anglicized": 0.667,
+        "islamic_arabic": 0.48,
+        "semitic_hebraic": 0.667,
+        "lusophone_latin": 0.444,
+        "swahili_bantu": 0.6,
+        "francophone": 0.667
+      }
+    },
+    "isaac": {
+      "observed_top": "isaki",
+      "count": 75,
+      "variants": [
+        [
+          "isaki",
+          75
+        ],
+        [
+          "naisaka",
+          15
+        ],
+        [
+          "isawu",
+          14
+        ],
+        [
+          "isaka",
+          5
+        ]
+      ],
+      "best_donor": "swahili_bantu",
+      "donor_sims": {
+        "anglicized": 0.6,
+        "islamic_arabic": 0.4,
+        "semitic_hebraic": 0.25,
+        "lusophone_latin": 0.5,
+        "swahili_bantu": 0.8,
+        "francophone": 0.6
+      }
+    },
+    "jacob": {
+      "observed_top": "yakopi",
+      "count": 166,
+      "variants": [
+        [
+          "yakopi",
+          166
+        ],
+        [
+          "vano",
+          52
+        ],
+        [
+          "nayakhobo",
+          24
+        ],
+        [
+          "ayo",
+          17
+        ]
+      ],
+      "best_donor": "swahili_bantu",
+      "donor_sims": {
+        "anglicized": 0.333,
+        "islamic_arabic": 0.333,
+        "semitic_hebraic": 0.5,
+        "lusophone_latin": 0.333,
+        "swahili_bantu": 0.667,
+        "francophone": 0.333
+      }
+    },
+    "judah": {
+      "observed_top": "yutta",
+      "count": 25,
+      "variants": [
+        [
+          "yutta",
+          25
+        ],
+        [
+          "nayuda",
+          6
+        ],
+        [
+          "yuda",
+          2
+        ],
+        [
+          "inupa",
+          3
+        ]
+      ],
+      "best_donor": "swahili_bantu",
+      "donor_sims": {
+        "anglicized": 0.2,
+        "islamic_arabic": 0.333,
+        "semitic_hebraic": 0.286,
+        "lusophone_latin": 0.4,
+        "swahili_bantu": 0.6,
+        "francophone": 0.4
+      }
+    },
+    "joseph": {
+      "observed_top": "yusufu",
+      "count": 139,
+      "variants": [
+        [
+          "yusufu",
+          139
+        ],
+        [
+          "nayusufu",
+          35
+        ],
+        [
+          "yesu",
+          10
+        ],
+        [
+          "yothene",
+          9
+        ]
+      ],
+      "best_donor": "swahili_bantu",
+      "donor_sims": {
+        "anglicized": 0.167,
+        "islamic_arabic": 0.833,
+        "semitic_hebraic": 0.5,
+        "lusophone_latin": 0.167,
+        "swahili_bantu": 1.0,
+        "francophone": 0.167
+      }
+    },
+    "israel": {
+      "observed_top": "israeli",
+      "count": 29,
+      "variants": [
+        [
+          "israeli",
+          29
+        ],
+        [
+          "uisraeli",
+          31
+        ],
+        [
+          "isirayeli",
+          30
+        ],
+        [
+          "wiira",
+          28
+        ]
+      ],
+      "best_donor": "swahili_bantu",
+      "donor_sims": {
+        "anglicized": 0.857,
+        "islamic_arabic": 0.714,
+        "semitic_hebraic": 0.714,
+        "lusophone_latin": 0.857,
+        "swahili_bantu": 1.0,
+        "francophone": 0.857
+      }
+    },
+    "jonah": {
+      "observed_top": "yona",
+      "count": 14,
+      "variants": [
+        [
+          "yona",
+          14
+        ],
+        [
+          "nayona",
+          7
+        ],
+        [
+          "woona",
+          4
+        ],
+        [
+          "wayona",
+          3
+        ]
+      ],
+      "best_donor": "swahili_bantu",
+      "donor_sims": {
+        "anglicized": 0.6,
+        "islamic_arabic": 0.4,
+        "semitic_hebraic": 0.8,
+        "lusophone_latin": 0.6,
+        "swahili_bantu": 1.0,
+        "francophone": 0.6
+      }
+    },
+    "david": {
+      "observed_top": "adaudi",
+      "count": 54,
+      "variants": [
+        [
+          "adaudi",
+          54
+        ],
+        [
+          "awe",
+          10
+        ],
+        [
+          "iyari",
+          9
+        ],
+        [
+          "chani",
+          8
+        ]
+      ],
+      "best_donor": "swahili_bantu",
+      "donor_sims": {
+        "anglicized": 0.384,
+        "islamic_arabic": 0.576,
+        "semitic_hebraic": 0.384,
+        "lusophone_latin": 0.576,
+        "swahili_bantu": 0.96,
+        "francophone": 0.384
+      }
+    },
+    "jesus": {
+      "observed_top": "yesu",
+      "count": 1142,
+      "variants": [
+        [
+          "yesu",
+          1142
+        ],
+        [
+          "wiira",
+          300
+        ],
+        [
+          "etu",
+          114
+        ],
+        [
+          "nrima",
+          74
+        ]
+      ],
+      "best_donor": "swahili_bantu",
+      "donor_sims": {
+        "anglicized": 0.6,
+        "islamic_arabic": 0.25,
+        "semitic_hebraic": 0.667,
+        "lusophone_latin": 0.6,
+        "swahili_bantu": 1.0,
+        "francophone": 0.6
+      }
+    },
+    "solomon": {
+      "observed_top": "naselemani",
+      "count": 10,
+      "variants": [
+        [
+          "naselemani",
+          10
+        ],
+        [
+          "thoko",
+          2
+        ],
+        [
+          "anowa",
+          2
+        ]
+      ],
+      "best_donor": "swahili_bantu",
+      "donor_sims": {
+        "anglicized": 0.427,
+        "islamic_arabic": 0.427,
+        "semitic_hebraic": 0.32,
+        "lusophone_latin": 0.427,
+        "swahili_bantu": 0.747,
+        "francophone": 0.427
+      }
+    },
+    "babylon": {
+      "observed_top": "babeli",
+      "count": 5,
+      "variants": [
+        [
+          "babeli",
+          5
+        ],
+        [
+          "ubabeli",
+          6
+        ],
+        [
+          "nayekoniya",
+          2
+        ],
+        [
+          "awe",
+          2
+        ]
+      ],
+      "best_donor": "swahili_bantu",
+      "donor_sims": {
+        "anglicized": 0.571,
+        "islamic_arabic": 0.667,
+        "semitic_hebraic": 0.667,
+        "lusophone_latin": 0.556,
+        "swahili_bantu": 1.0,
+        "francophone": 0.5
+      }
+    },
+    "mary": {
+      "observed_top": "amariamu",
+      "count": 46,
+      "variants": [
+        [
+          "amariamu",
+          46
+        ],
+        [
+          "aya",
+          17
+        ],
+        [
+          "magidalena",
+          12
+        ],
+        [
+          "mwaana",
+          8
+        ]
+      ],
+      "best_donor": "swahili_bantu",
+      "donor_sims": {
+        "anglicized": 0.411,
+        "islamic_arabic": 0.686,
+        "semitic_hebraic": 0.549,
+        "lusophone_latin": 0.686,
+        "swahili_bantu": 0.96,
+        "francophone": 0.549
+      }
+    },
+    "jerusalem": {
+      "observed_top": "uyerusalemu",
+      "count": 126,
+      "variants": [
+        [
+          "uyerusalemu",
+          126
+        ],
+        [
+          "yerusalemu",
+          13
+        ],
+        [
+          "yesu",
+          38
+        ],
+        [
+          "ayahudi",
+          21
+        ]
+      ],
+      "best_donor": "swahili_bantu",
+      "donor_sims": {
+        "anglicized": 0.768,
+        "islamic_arabic": 0.096,
+        "semitic_hebraic": 0.56,
+        "lusophone_latin": 0.768,
+        "swahili_bantu": 0.96,
+        "francophone": 0.768
+      }
+    },
+    "jeremiah": {
+      "observed_top": "nayeremiya",
+      "count": 3,
+      "variants": [
+        [
+          "nayeremiya",
+          3
+        ],
+        [
+          "aya",
+          2
+        ]
+      ],
+      "best_donor": "swahili_bantu",
+      "donor_sims": {
+        "anglicized": 0.533,
+        "islamic_arabic": 0.64,
+        "semitic_hebraic": 0.32,
+        "lusophone_latin": 0.533,
+        "swahili_bantu": 0.747,
+        "francophone": 0.533
+      }
+    },
+    "galilee": {
+      "observed_top": "ugalilaya",
+      "count": 63,
+      "variants": [
+        [
+          "ugalilaya",
+          63
+        ],
+        [
+          "aari",
+          9
+        ],
+        [
+          "malhove",
+          7
+        ],
+        [
+          "arwee",
+          4
+        ]
+      ],
+      "best_donor": "swahili_bantu",
+      "donor_sims": {
+        "anglicized": 0.6,
+        "islamic_arabic": 0.48,
+        "semitic_hebraic": 0.6,
+        "lusophone_latin": 0.72,
+        "swahili_bantu": 0.96,
+        "francophone": 0.6
+      }
+    },
+    "john": {
+      "observed_top": "nayohana",
+      "count": 136,
+      "variants": [
+        [
+          "nayohana",
+          136
+        ],
+        [
+          "aya",
+          48
+        ],
+        [
+          "yohana",
+          10
+        ],
+        [
+          "ayo",
+          24
+        ]
+      ],
+      "best_donor": "swahili_bantu",
+      "donor_sims": {
+        "anglicized": 0.411,
+        "islamic_arabic": 0.411,
+        "semitic_hebraic": 0.6,
+        "lusophone_latin": 0.274,
+        "swahili_bantu": 0.823,
+        "francophone": 0.274
+      }
+    },
+    "isaiah": {
+      "observed_top": "isaya",
+      "count": 22,
+      "variants": [
+        [
+          "isaya",
+          22
+        ],
+        [
+          "ashinna",
+          22
+        ],
+        [
+          "aya",
+          11
+        ],
+        [
+          "chaya",
+          2
+        ]
+      ],
+      "best_donor": "swahili_bantu",
+      "donor_sims": {
+        "anglicized": 0.667,
+        "islamic_arabic": 0.768,
+        "semitic_hebraic": 0.444,
+        "lusophone_latin": 0.667,
+        "swahili_bantu": 1.0,
+        "francophone": 0.4
+      }
+    },
+    "satan": {
+      "observed_top": "aya",
+      "count": 5,
+      "variants": [
+        [
+          "aya",
+          5
+        ],
+        [
+          "chani",
+          3
+        ],
+        [
+          "attu",
+          5
+        ],
+        [
+          "akina",
+          4
+        ]
+      ],
+      "best_donor": "islamic_arabic",
+      "donor_sims": {
+        "anglicized": 0.4,
+        "islamic_arabic": 0.429,
+        "semitic_hebraic": 0.4,
+        "lusophone_latin": 0.286,
+        "swahili_bantu": 0.143,
+        "francophone": 0.4
+      }
+    },
+    "peter": {
+      "observed_top": "napeturo",
+      "count": 144,
+      "variants": [
+        [
+          "napeturo",
+          144
+        ],
+        [
+          "peturo",
+          26
+        ],
+        [
+          "etu",
+          14
+        ],
+        [
+          "akina",
+          11
+        ]
+      ],
+      "best_donor": "swahili_bantu",
+      "donor_sims": {
+        "anglicized": 0.549,
+        "islamic_arabic": 0.137,
+        "semitic_hebraic": 0.137,
+        "lusophone_latin": 0.549,
+        "swahili_bantu": 0.686,
+        "francophone": 0.274
+      }
+    },
+    "moses": {
+      "observed_top": "musa",
+      "count": 79,
+      "variants": [
+        [
+          "musa",
+          79
+        ],
+        [
+          "malhove",
+          10
+        ],
+        [
+          "ulhe",
+          6
+        ],
+        [
+          "mpaka",
+          6
+        ]
+      ],
+      "best_donor": "islamic_arabic",
+      "donor_sims": {
+        "anglicized": 0.4,
+        "islamic_arabic": 1.0,
+        "semitic_hebraic": 0.4,
+        "lusophone_latin": 0.333,
+        "swahili_bantu": 1.0,
+        "francophone": 0.4
+      }
+    },
+    "elijah": {
+      "observed_top": "naeliya",
+      "count": 29,
+      "variants": [
+        [
+          "naeliya",
+          29
+        ],
+        [
+          "wiira",
+          9
+        ],
+        [
+          "aya",
+          7
+        ],
+        [
+          "akina",
+          7
+        ]
+      ],
+      "best_donor": "swahili_bantu",
+      "donor_sims": {
+        "anglicized": 0.48,
+        "islamic_arabic": 0.32,
+        "semitic_hebraic": 0.549,
+        "lusophone_latin": 0.48,
+        "swahili_bantu": 0.8,
+        "francophone": 0.48
+      }
+    },
+    "aaron": {
+      "observed_top": "naharuni",
+      "count": 5,
+      "variants": [
+        [
+          "naharuni",
+          5
+        ],
+        [
+          "ishaani",
+          4
+        ],
+        [
+          "aya",
+          3
+        ]
+      ],
+      "best_donor": "swahili_bantu",
+      "donor_sims": {
+        "anglicized": 0.549,
+        "islamic_arabic": 0.686,
+        "semitic_hebraic": 0.686,
+        "lusophone_latin": 0.274,
+        "swahili_bantu": 0.823,
+        "francophone": 0.549
+      }
+    },
+    "paul": {
+      "observed_top": "napaolo",
+      "count": 166,
+      "variants": [
+        [
+          "napaolo",
+          166
+        ],
+        [
+          "paolo",
+          23
+        ],
+        [
+          "paahi",
+          27
+        ],
+        [
+          "ayo",
+          19
+        ]
+      ],
+      "best_donor": "lusophone_latin",
+      "donor_sims": {
+        "anglicized": 0.48,
+        "islamic_arabic": 0.0,
+        "semitic_hebraic": 0.32,
+        "lusophone_latin": 0.64,
+        "swahili_bantu": 0.64,
+        "francophone": 0.48
+      }
+    }
+  },
+  "spelling_fissions": [
+    {
+      "canonical_candidate": "Nluku",
+      "variants": [
+        [
+          "Nluku",
+          5687
+        ],
+        [
+          "Nlhuku",
+          5512
+        ]
+      ],
+      "total_occurrences": 11199
+    },
+    {
+      "canonical_candidate": "Mwaneene",
+      "variants": [
+        [
+          "Mwaneene",
+          1821
+        ],
+        [
+          "Mwanene",
+          37
+        ]
+      ],
+      "total_occurrences": 1858
+    },
+    {
+      "canonical_candidate": "Isirayeli",
+      "variants": [
+        [
+          "Isirayeli",
+          1359
+        ],
+        [
+          "Israeli",
+          122
+        ]
+      ],
+      "total_occurrences": 1481
+    },
+    {
+      "canonical_candidate": "Yesu",
+      "variants": [
+        [
+          "Yesu",
+          1244
+        ],
+        [
+          "Yehu",
+          45
+        ]
+      ],
+      "total_occurrences": 1289
+    },
+    {
+      "canonical_candidate": "Uyerusalemu",
+      "variants": [
+        [
+          "Uyerusalemu",
+          661
+        ],
+        [
+          "Ujerusalemu",
+          25
+        ]
+      ],
+      "total_occurrences": 686
+    },
+    {
+      "canonical_candidate": "Malhehero",
+      "variants": [
+        [
+          "Malhehero",
+          468
+        ],
+        [
+          "Malhehano",
+          86
+        ]
+      ],
+      "total_occurrences": 554
+    },
+    {
+      "canonical_candidate": "Mmweeke",
+      "variants": [
+        [
+          "Mmweeke",
+          240
+        ],
+        [
+          "Mmweheke",
+          27
+        ]
+      ],
+      "total_occurrences": 267
+    },
+    {
+      "canonical_candidate": "Aparahamu",
+      "variants": [
+        [
+          "Aparahamu",
+          138
+        ],
+        [
+          "Aparamu",
+          43
+        ]
+      ],
+      "total_occurrences": 181
+    },
+    {
+      "canonical_candidate": "Uyudea",
+      "variants": [
+        [
+          "Uyudea",
+          118
+        ],
+        [
+          "Uyuda",
+          62
+        ]
+      ],
+      "total_occurrences": 180
+    },
+    {
+      "canonical_candidate": "Mwaattiva",
+      "variants": [
+        [
+          "Mwaattiva",
+          133
+        ],
+        [
+          "Mwaatti",
+          46
+        ]
+      ],
+      "total_occurrences": 179
+    },
+    {
+      "canonical_candidate": "Yeyo",
+      "variants": [
+        [
+          "Yeyo",
+          55
+        ],
+        [
+          "Yoyo",
+          52
+        ],
+        [
+          "Yayo",
+          49
+        ]
+      ],
+      "total_occurrences": 156
+    },
+    {
+      "canonical_candidate": "Naeliya",
+      "variants": [
+        [
+          "Naeliya",
+          87
+        ],
+        [
+          "Naabiya",
+          20
+        ],
+        [
+          "Nauriya",
+          13
+        ],
+        [
+          "Naelisha",
+          13
+        ],
+        [
+          "Nauziya",
+          12
+        ]
+      ],
+      "total_occurrences": 145
+    },
+    {
+      "canonical_candidate": "Amoni",
+      "variants": [
+        [
+          "Amoni",
+          93
+        ],
+        [
+          "Ammoni",
+          19
+        ],
+        [
+          "Amosi",
+          18
+        ]
+      ],
+      "total_occurrences": 130
+    },
+    {
+      "canonical_candidate": "Apwiya",
+      "variants": [
+        [
+          "Apwiya",
+          102
+        ],
+        [
+          "Apwiiya",
+          15
+        ]
+      ],
+      "total_occurrences": 117
+    },
+    {
+      "canonical_candidate": "Nayoshua",
+      "variants": [
+        [
+          "Nayoshua",
+          94
+        ],
+        [
+          "Nayosiya",
+          17
+        ]
+      ],
+      "total_occurrences": 111
+    },
+    {
+      "canonical_candidate": "Yonathani",
+      "variants": [
+        [
+          "Yonathani",
+          48
+        ],
+        [
+          "Yonathan",
+          28
+        ]
+      ],
+      "total_occurrences": 76
+    },
+    {
+      "canonical_candidate": "Moabu",
+      "variants": [
+        [
+          "Moabu",
+          57
+        ],
+        [
+          "Moabi",
+          16
+        ]
+      ],
+      "total_occurrences": 73
+    },
+    {
+      "canonical_candidate": "Nasimoni",
+      "variants": [
+        [
+          "Nasimoni",
+          46
+        ],
+        [
+          "Nasimeoni",
+          12
+        ]
+      ],
+      "total_occurrences": 58
+    },
+    {
+      "canonical_candidate": "Nowee",
+      "variants": [
+        [
+          "Nowee",
+          38
+        ],
+        [
+          "Nrwee",
+          19
+        ]
+      ],
+      "total_occurrences": 57
+    },
+    {
+      "canonical_candidate": "Ahabu",
+      "variants": [
+        [
+          "Ahabu",
+          44
+        ],
+        [
+          "Ahaba",
+          12
+        ]
+      ],
+      "total_occurrences": 56
+    },
+    {
+      "canonical_candidate": "Gibeoni",
+      "variants": [
+        [
+          "Gibeoni",
+          29
+        ],
+        [
+          "Gideoni",
+          26
+        ]
+      ],
+      "total_occurrences": 55
+    },
+    {
+      "canonical_candidate": "Athumwanihu",
+      "variants": [
+        [
+          "Athumwanihu",
+          40
+        ],
+        [
+          "Athumwaninyu",
+          14
+        ]
+      ],
+      "total_occurrences": 54
+    },
+    {
+      "canonical_candidate": "Hezekiya",
+      "variants": [
+        [
+          "Hezekiya",
+          37
+        ],
+        [
+          "Hezekia",
+          13
+        ]
+      ],
+      "total_occurrences": 50
+    },
+    {
+      "canonical_candidate": "Mwaamwanaka",
+      "variants": [
+        [
+          "Mwaamwanaka",
+          24
+        ],
+        [
+          "Mwaamwanawe",
+          24
+        ]
+      ],
+      "total_occurrences": 48
+    },
+    {
+      "canonical_candidate": "Samu",
+      "variants": [
+        [
+          "Samu",
+          24
+        ],
+        [
+          "Shamu",
+          20
+        ]
+      ],
+      "total_occurrences": 44
+    },
+    {
+      "canonical_candidate": "Hanani",
+      "variants": [
+        [
+          "Hanani",
+          23
+        ],
+        [
+          "Hamani",
+          21
+        ]
+      ],
+      "total_occurrences": 44
+    },
+    {
+      "canonical_candidate": "Nkoonani",
+      "variants": [
+        [
+          "Nkoonani",
+          23
+        ],
+        [
+          "Nkoonaka",
+          19
+        ]
+      ],
+      "total_occurrences": 42
+    },
+    {
+      "canonical_candidate": "Mwanaa",
+      "variants": [
+        [
+          "Mwanaa",
+          21
+        ],
+        [
+          "Mwanaka",
+          20
+        ]
+      ],
+      "total_occurrences": 41
+    },
+    {
+      "canonical_candidate": "Sihoni",
+      "variants": [
+        [
+          "Sihoni",
+          25
+        ],
+        [
+          "Simoni",
+          15
+        ]
+      ],
+      "total_occurrences": 40
+    },
+    {
+      "canonical_candidate": "Yona",
+      "variants": [
+        [
+          "Yona",
+          22
+        ],
+        [
+          "Yoba",
+          16
+        ]
+      ],
+      "total_occurrences": 38
+    },
+    {
+      "canonical_candidate": "Asiriya",
+      "variants": [
+        [
+          "Asiriya",
+          19
+        ],
+        [
+          "Asiria",
+          19
+        ]
+      ],
+      "total_occurrences": 38
+    },
+    {
+      "canonical_candidate": "Aramu",
+      "variants": [
+        [
+          "Aramu",
+          21
+        ],
+        [
+          "Adamu",
+          15
+        ]
+      ],
+      "total_occurrences": 36
+    },
+    {
+      "canonical_candidate": "Amalekita",
+      "variants": [
+        [
+          "Amalekita",
+          19
+        ],
+        [
+          "Amaleki",
+          17
+        ]
+      ],
+      "total_occurrences": 36
+    },
+    {
+      "canonical_candidate": "Mordecai",
+      "variants": [
+        [
+          "Mordecai",
+          21
+        ],
+        [
+          "Modekai",
+          13
+        ]
+      ],
+      "total_occurrences": 34
+    },
+    {
+      "canonical_candidate": "Nkayaakhulha",
+      "variants": [
+        [
+          "Nkayaakhulha",
+          20
+        ],
+        [
+          "Nkaakhulha",
+          13
+        ]
+      ],
+      "total_occurrences": 33
+    },
+    {
+      "canonical_candidate": "Abisalomu",
+      "variants": [
+        [
+          "Abisalomu",
+          19
+        ],
+        [
+          "Absalomu",
+          14
+        ]
+      ],
+      "total_occurrences": 33
+    },
+    {
+      "canonical_candidate": "Seraa",
+      "variants": [
+        [
+          "Seraa",
+          20
+        ],
+        [
+          "Sera",
+          12
+        ]
+      ],
+      "total_occurrences": 32
+    },
+    {
+      "canonical_candidate": "Nhothapana",
+      "variants": [
+        [
+          "Nhothapana",
+          19
+        ],
+        [
+          "Nnothanana",
+          13
+        ]
+      ],
+      "total_occurrences": 32
+    },
+    {
+      "canonical_candidate": "Beti",
+      "variants": [
+        [
+          "Beti",
+          19
+        ],
+        [
+          "Beni",
+          13
+        ]
+      ],
+      "total_occurrences": 32
+    },
+    {
+      "canonical_candidate": "Kinoona",
+      "variants": [
+        [
+          "Kinoona",
+          19
+        ],
+        [
+          "Kinawoona",
+          11
+        ]
+      ],
+      "total_occurrences": 30
+    }
+  ]
+}

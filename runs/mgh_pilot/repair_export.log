@@ -1,0 +1,48 @@
+
+=== Layer 6 Closed-Loop Monotonic Repair: 2,500 targets (5,196 RED + 0 worst AMBER) ===
+  Resumed repair_gen_ckpt: 0 verses already have candidates.
+  [OK] llama-server ready on :18081 with mgh_fwd.gguf (1.0s)
+  [repair-gen] 250/2,500 verses (3.7 c/s)
+  [repair-gen] 500/2,500 verses (3.7 c/s)
+  [repair-gen] 750/2,500 verses (3.7 c/s)
+  [repair-gen] 1,000/2,500 verses (3.7 c/s)
+  [repair-gen] 1,250/2,500 verses (3.8 c/s)
+  [repair-gen] 1,500/2,500 verses (3.8 c/s)
+  [repair-gen] 1,750/2,500 verses (3.9 c/s)
+  [repair-gen] 2,000/2,500 verses (3.9 c/s)
+  [repair-gen] 2,250/2,500 verses (4.0 c/s)
+  [repair-gen] 2,500/2,500 verses (4.0 c/s)
+  [OK] llama-server ready on :18081 with mgh_rev.gguf (1.0s)
+  [repair-bt]  500/7,483 cands (6.4 c/s)
+  [repair-bt]  1,000/7,483 cands (6.3 c/s)
+  [repair-bt]  1,500/7,483 cands (6.3 c/s)
+  [repair-bt]  2,000/7,483 cands (6.3 c/s)
+  [repair-bt]  2,500/7,483 cands (6.3 c/s)
+  [repair-bt]  3,000/7,483 cands (6.3 c/s)
+  [repair-bt]  3,500/7,483 cands (6.4 c/s)
+  [repair-bt]  4,000/7,483 cands (6.4 c/s)
+  [repair-bt]  4,500/7,483 cands (6.5 c/s)
+  [repair-bt]  5,000/7,483 cands (6.5 c/s)
+  [repair-bt]  5,500/7,483 cands (6.5 c/s)
+  [repair-bt]  6,000/7,483 cands (6.6 c/s)
+  [repair-bt]  6,500/7,483 cands (6.6 c/s)
+  [repair-bt]  7,000/7,483 cands (6.6 c/s)
+  [repair-bt]  7,483/7,483 cands (6.6 c/s)
+Fitting 7-Layer QA Engine strictly on 9,535 human mgh verses...
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 9540.68it/s]
+  [OK] 7-Layer QA Engine fitted in 81.3s | leak_markers=960 | ratified_key_terms=83
+
+  [REPAIR RESULT] Monotonically improved 1,715 / 2,500 flagged verses (68.6%) | RED resolved -> GREEN/AMBER: 1,283 | mean composite lift: +2.202
+Fitting 7-Layer QA Engine strictly on 9,535 human mgh verses...
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 8421.28it/s]
+  [OK] 7-Layer QA Engine fitted in 79.0s | leak_markers=960 | ratified_key_terms=83
+
+=== Running 7-Layer Beyond-Consultant QA across ALL 30,952 verses (whole_bible_v2_bt.jsonl) ===
+  Scored 30,952 verses in 460.1s
+
+=== 7-LAYER AUDIT SUMMARY ===
+  Human Open Baseline: {"n": 9520, "GREEN": 7497, "AMBER": 1579, "RED": 444, "green_pct": 78.75, "red_pct": 4.66, "mean_composite": 0.3208, "mean_bt_cos": 0.5888, "mean_bt_chrf": 37.52, "mean_fastiso_z": 0.0008, "mean_fn12_tf": 0.5214, "mean_stat_bt_recall": 0.9984, "top_defects": [["POLARITY_MISMATCH", 1458], ["LOW_BLIND_BT_SEMANTIC", 400], ["KEY_TERM_DRIFT", 187], ["LOW_FASTISO", 92], ["SEVERE_EXPANSION", 84], ["REPETITION_LOOP", 75], ["UNNATURAL_SYNTAX", 26], ["NUMBER_DROP", 8]]}
+  AI OT Verses:        {"n": 21432, "GREEN": 12192, "AMBER": 5327, "RED": 3913, "green_pct": 56.89, "red_pct": 18.26, "mean_composite": -0.4212, "mean_bt_cos": 0.4746, "mean_bt_chrf": 27.16, "mean_fastiso_z": -0.9521, "mean_fn12_tf": -0.4677, "mean_stat_bt_recall": 0.8354, "top_defects": [["LOW_BLIND_BT_SEMANTIC", 3546], ["POLARITY_MISMATCH", 3400], ["LOW_FASTISO", 1762], ["UNNATURAL_SYNTAX", 1676], ["KEY_TERM_DRIFT", 621], ["REPETITION_LOOP", 257], ["NUMBER_DROP", 126], ["SEVERE_EXPANSION", 62], ["FOREIGN_LEAK", 33], ["LOW_STAT_BT_RECALL", 25], ["SEVERE_TRUNCATION", 25]]}
+  Whole Bible (66 bk): {"n": 30952, "GREEN": 19689, "AMBER": 6906, "RED": 4357, "green_pct": 63.61, "red_pct": 14.08, "mean_composite": -0.193, "mean_bt_cos": 0.5097, "mean_bt_chrf": 30.35, "mean_fastiso_z": -0.659, "mean_fn12_tf": -0.1635, "mean_stat_bt_recall": 0.8856, "top_defects": [["POLARITY_MISMATCH", 4858], ["LOW_BLIND_BT_SEMANTIC", 3946], ["LOW_FASTISO", 1854], ["UNNATURAL_SYNTAX", 1702], ["KEY_TERM_DRIFT", 808], ["REPETITION_LOOP", 332], ["SEVERE_EXPANSION", 146], ["NUMBER_DROP", 134], ["FOREIGN_LEAK", 33], ["LOW_STAT_BT_RECALL", 25], ["SEVERE_TRUNCATION", 25]]}
+Saved /home/clear/frontierrnd/all-access-factory/runs/mgh_pilot/qa_audit_v2.jsonl and /home/clear/frontierrnd/all-access-factory/runs/mgh_pilot/qa_audit_v2_summary.json
+Exported deliverables: mgh_whole_bible_v2.txt, 66 USFM books, aquilla_qa_heatmap.jsonl, dmm_dbs_kit_mgh.md

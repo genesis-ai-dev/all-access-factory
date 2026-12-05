@@ -1,0 +1,31 @@
+{
+  "iso3": "mgh",
+  "name": "Makhuwa-Meetto",
+  "tier": 1,
+  "glottocode": "makh1261",
+  "sister_pivots_loaded": {
+    "swh-swhulb": 30966,
+    "eng-engULB": 30942
+  },
+  "counts": {
+    "scripture_verses": 9535,
+    "opus_pairs": 0,
+    "total_parallel_pairs": 9520,
+    "wiki_paragraphs": 0,
+    "door43_obs_chunks": 0,
+    "total_monolingual_lines": 9535,
+    "pmi_lexicon_entries": 4915,
+    "bible_brain_audio_filesets": 7
+  },
+  "door43_repos": [],
+  "opus_corpora_found": [],
+  "files_sha256": {
+    "seed_scripture.jsonl": "0629460b98b99f8b2d17b2b6a37f882a5f9c9d9b939664815d93d914c70f882a",
+    "seed_parallel.jsonl": "2013729dbe77442d8246d8ee53f422941636a175364199cc8c4193514fe0d3b4",
+    "seed_monolingual.txt": "5c6706d8ccb0b87f88542eb4d6584814ca2952ec3fd85c78acc92c560da6508b",
+    "lexicon.tsv": "e20017ec297ab527915b9104e4891aade7bf2ae0e64472043ced22ed9b6e9c77",
+    "orthography_profile.json": "2baf196f11582ef8ae2187be7e61a5368b8db79bea466fdb014a5d75fa7d25ae",
+    "audio_inventory.json": "56bb05b8d04c666cc757f8c1d1743a42f36d6c047db7f35fc802c872e654f0c2",
+    "grammar_dossier.md": "fc2ee43ab2909576aa5997a9cd56a104a1282338d4b2336816a35314a5b8f717"
+  }
+}
