@@ -195,6 +195,86 @@ def ensure_data_exhausted(iso: str, args: argparse.Namespace, sync_hub: bool) ->
             )
 
 
+def _maybe_run_shunt_audit(
+    iso: str,
+    args: argparse.Namespace,
+    sync_hub: bool,
+    draft_path: Path,
+) -> None:
+    """Run Macro Shunting audit by default unless `--skip-shunt-audit` is set; non-fatal on missing Node/WASM."""
+    if getattr(args, "skip_shunt_audit", False):
+        return
+    if not draft_path.exists():
+        return
+    run_dir = ROOT / "runs" / f"{iso}_pilot"
+    plan_path = run_dir / "shunt_plan.json"
+    brief_path = run_dir / "shunt_brief.md"
+    if (
+        plan_path.exists()
+        and brief_path.exists()
+        and plan_path.stat().st_mtime >= draft_path.stat().st_mtime
+    ):
+        return
+    shunt_cmd = [
+        args.python_bin,
+        str(SCRIPTS_DIR / "rosetta_shunt_controller.py"),
+        "--iso", iso,
+        "--mode", "audit-shunt",
+    ]
+    if sync_hub:
+        shunt_cmd.append("--sync-hub")
+    try:
+        run_step(shunt_cmd, f"shunt-audit-{iso}")
+    except Exception as exc:
+        print(f"[shunt-audit-warn] {iso}: non-fatal shunt audit error ({exc})", flush=True)
+
+
+def maybe_sync_to_aquilla(iso: str, args: argparse.Namespace) -> None:
+    """Push completed drafts into Aquilla if an Aquilla token + project exist (human-edit-safe)."""
+    cred_dir = Path.home() / ".config" / "project-rosetta"
+    has_org = (cred_dir / "aquilla_org_token.json").exists()
+    has_tok = has_org or (cred_dir / "aquilla_token.json").exists()
+    if not has_tok:
+        return
+    reg_path = ROOT / "data" / "aquilla_projects.json"
+    pid = None
+    if reg_path.exists():
+        try:
+            reg = json.loads(reg_path.read_text(encoding="utf-8"))
+            pid = (reg.get("projects") or {}).get(iso, {}).get("project_id")
+        except Exception:
+            pid = None
+    if not pid and has_org:
+        try:
+            run_step(
+                [args.python_bin, str(SCRIPTS_DIR / "aquilla_mcp_push.py"), "--ensure-project", "--iso", iso],
+                f"aquilla-ensure-{iso}",
+            )
+            if reg_path.exists():
+                reg = json.loads(reg_path.read_text(encoding="utf-8"))
+                pid = (reg.get("projects") or {}).get(iso, {}).get("project_id")
+        except Exception as exc:
+            print(f"[aquilla-warn] ensure-project({iso}): {exc}", flush=True)
+            return
+    if not pid:
+        return
+    try:
+        run_step(
+            [
+                args.python_bin,
+                str(SCRIPTS_DIR / "aquilla_mcp_push.py"),
+                "--push-translations",
+                "--project-id",
+                pid,
+                "--iso",
+                iso,
+            ],
+            f"aquilla-push-{iso}",
+        )
+    except Exception as exc:
+        print(f"[aquilla-warn] push({iso}->{pid}): {exc}", flush=True)
+
+
 def process_language(iso: str, args: argparse.Namespace, state: dict[str, Any]) -> str:
     iso = iso.strip().lower()
     meta = resolve_lang_meta(iso)
@@ -218,9 +298,12 @@ def process_language(iso: str, args: argparse.Namespace, state: dict[str, Any]) 
 
     # Regime A: Low-resource MTOB Bootstrap (< 500 parallel pairs)
     if train_count < 500:
+        wb_path = run_dir / "whole_bible_v1.jsonl"
         ckpt_count = count_lines(run_dir / "mtob_draft_ckpt.jsonl")
-        if ckpt_count >= args.mtob_max_verses and (run_dir / "whole_bible_v1.jsonl").exists():
+        if ckpt_count >= args.mtob_max_verses and wb_path.exists():
             print(f"[done] {iso}: MTOB starter already has {ckpt_count} AI verses; skipping GPU re-run.", flush=True)
+            _maybe_run_shunt_audit(iso, args, sync_hub, wb_path)
+            maybe_sync_to_aquilla(iso, args)
             return "mtob_complete"
 
         gpu = wait_for_gpu(
@@ -239,9 +322,13 @@ def process_language(iso: str, args: argparse.Namespace, state: dict[str, Any]) 
             "--parallel", str(args.parallel),
             "--gpu", gpu,
         ]
+        if getattr(args, "skip_shunt_audit", False):
+            cmd.append("--skip-shunt-audit")
         if sync_hub:
             cmd.append("--sync-hub")
         run_step(cmd, f"mtob-{iso}")
+        _maybe_run_shunt_audit(iso, args, sync_hub, wb_path)
+        maybe_sync_to_aquilla(iso, args)
         return "mtob_complete"
 
     # Regime B: Full Dual QLoRA + Held-Out Eval + Whole-Bible Draft + Blind BT (>= 500 pairs)
@@ -352,6 +439,8 @@ def process_language(iso: str, args: argparse.Namespace, state: dict[str, Any]) 
             summary=f"Whole Bible + Blind BT finished for {meta['name']} ({iso})",
             payload={"human_verses": human_count, "ai_verses": ai_count, "total_verses": total_lines},
         )
+    _maybe_run_shunt_audit(iso, args, sync_hub, wb_path)
+    maybe_sync_to_aquilla(iso, args)
     return "whole_bible_complete"
 
 
@@ -381,6 +470,16 @@ def main() -> None:
     ap.add_argument("--python-bin", default=sys.executable)
     ap.add_argument("--once", action="store_true", help="Run one full pass over queue and exit")
     ap.add_argument("--no-sync", action="store_true", help="Disable hub syncing")
+    ap.add_argument(
+        "--skip-shunt-audit",
+        action="store_true",
+        help="Disable automatic Macro Shunting audit (rosetta_shunt_controller.py --mode audit-shunt)",
+    )
+    ap.add_argument(
+        "--enable-shunt-audit",
+        action="store_true",
+        help=argparse.SUPPRESS,
+    )
     args = ap.parse_args()
 
     base_queue = [q.strip().lower() for q in args.queue.split(",") if q.strip()]
