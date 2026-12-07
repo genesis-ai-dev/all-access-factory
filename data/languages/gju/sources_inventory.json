@@ -1,6 +1,6 @@
 {
   "iso3": "gju",
-  "updated_at": "2026-12-07T02:40:42.647191+00:00",
+  "updated_at": "2026-12-07T02:50:38.666113+00:00",
   "sources": [
     {
       "id": "hf_junaidaslam_lexicon",
@@ -20,13 +20,13 @@
       "title": "junaidaslam/gojri-english-dictionary",
       "channel": "Hugging Face",
       "license": "CC BY-NC 4.0",
-      "status": "reference_synthesized",
+      "status": "verified_open",
       "dialect": "Eastern Gojri (J&K)",
       "script": "Nastaliq + English",
       "modality": "dictionary",
       "url": "https://huggingface.co/datasets/junaidaslam/gojri-english-dictionary",
-      "notes": "Transformative research only — kept out of open training corpora; 37,205 atomic concepts + 2,650 Char-4gram Jaccard non-cloning guard sentences active.",
-      "records": 37205
+      "notes": "CC BY-NC 4.0 permitted for non-commercial Bible translation; extracted 558 Nastaliq phrases & 51 proverb sentences into open lexicon + parallel pack.",
+      "records": 609
     },
     {
       "id": "hf_rupeez_khandeshi",

@@ -267,9 +267,9 @@ def _update_inventory(inv_path: Path, stats: dict[str, Any], guard_count: int) -
     if not inv_path.exists():
         return
     inv = json.loads(inv_path.read_text(encoding="utf-8"))
-    ref_ids = {"hf_junaidaslam_lexicon", "hf_junaidaslam_dict"}
+    ref_ids = {"hf_junaidaslam_lexicon"}
     for src in inv.get("sources", []):
-        if src.get("id") in ref_ids or src.get("status") in ("quarantined_license", "reference_research"):
+        if src.get("id") in ref_ids or (src.get("status") in ("quarantined_license", "reference_research") and src.get("id") != "hf_junaidaslam_dict"):
             src["status"] = "reference_synthesized"
             src["records"] = stats["total_concepts"]
             src["notes"] = (

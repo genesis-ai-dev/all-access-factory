@@ -10,11 +10,11 @@
   "counts": {
     "scripture_verses": 66,
     "opus_pairs": 0,
-    "total_parallel_pairs": 126,
+    "total_parallel_pairs": 177,
     "wiki_paragraphs": 0,
     "door43_obs_chunks": 0,
-    "total_monolingual_lines": 126,
-    "pmi_lexicon_entries": 79,
+    "total_monolingual_lines": 177,
+    "pmi_lexicon_entries": 637,
     "bible_brain_audio_filesets": 0,
     "creative_open_media_clips": 9,
     "obs_playlist_videos_indexed": 50,
@@ -33,9 +33,9 @@
   "opus_corpora_found": [],
   "files_sha256": {
     "seed_scripture.jsonl": "1bfa640f080b798741ea87d46fffc471bd2997af2ab4644ad93c71aff9f21879",
-    "seed_parallel.jsonl": "869670348c2e24e03aaf272b9717a1db30a8a8e221a84c62e4202e0b9804ecfa",
-    "seed_monolingual.txt": "ea3a79bfffba641ddd500f0f4fd154c402cecd671d9770c0366076d43554ada2",
-    "lexicon.tsv": "3b2aeda892a9876d7abaff46f613575da0588ab4bd093a8c59da0ef6df06e9ac",
+    "seed_parallel.jsonl": "7e154ebe6dbf6d80e77c9619921cb584d999dd9ab58e6438009808c366f75130",
+    "seed_monolingual.txt": "ebcc9bd6485ba1af5f5707d24c6a203a2c163316851dd627da6b91e0edb3d782",
+    "lexicon.tsv": "71da7972ac84823d3b1fe66a9758e36139dc8b8381b6b075f82091d43216cfd2",
     "orthography_profile.json": "3d27b1bfdb2252ef5d02aca9dbe7076d39c26df87faba7bd795e04088f02b66a",
     "audio_inventory.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "grammar_dossier.md": "95d12669ef548cbd02050e892e54ce4e78525676c123d28eed0b72b8df3692d0"
@@ -59,5 +59,5 @@
       "rupeez/khandeshi-gujari-asr"
     ]
   },
-  "updated_at": "2026-12-07T02:40:42.693870+00:00"
+  "updated_at": "2026-12-07T02:50:38.703082+00:00"
 }

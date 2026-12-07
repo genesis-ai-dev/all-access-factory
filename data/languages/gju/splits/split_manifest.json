@@ -9,9 +9,9 @@
   ],
   "counts": {
     "train": {
-      "total": 94,
+      "total": 151,
       "scripture": 48,
-      "general": 46
+      "general": 103
     },
     "dev": {
       "total": 10,
@@ -19,9 +19,9 @@
       "general": 4
     },
     "test": {
-      "total": 22,
+      "total": 16,
       "scripture": 12,
-      "general": 10
+      "general": 4
     }
   }
 }

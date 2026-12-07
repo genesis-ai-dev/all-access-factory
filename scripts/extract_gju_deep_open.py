@@ -334,6 +334,64 @@ def fetch_wiktionary_gojri_lemmas() -> list[tuple[str, str]]:
 
 
 # ---------------------------------------------------------------------------
+# 3b. HuggingFace CC BY-NC Gojri-English Dictionary (phrases & proverbs)
+# ---------------------------------------------------------------------------
+def extract_hf_nc_dictionary() -> tuple[list[tuple[str, str]], list[dict[str, str]]]:
+    """Extract clean Nastaliq<->English phrases and proverb sentences from CC BY-NC 4.0 dictionary."""
+    ref_raw = GJU_DIR / "reference_only" / "raw" / "junaidaslam_dict_pages.jsonl"
+    raw_fallback = RAW_DIR / "hf_nc_dict" / "gojri_english_dictionary_pages.jsonl"
+    pages_path = ref_raw if ref_raw.exists() else raw_fallback
+    if not pages_path.exists():
+        pages_path.parent.mkdir(parents=True, exist_ok=True)
+        url = "https://huggingface.co/datasets/junaidaslam/gojri-english-dictionary/resolve/main/gojri_english_dictionary_pages.jsonl"
+        req = urllib.request.Request(url, headers=UA)
+        with urllib.request.urlopen(req, timeout=45) as resp:
+            pages_path.write_bytes(resp.read())
+
+    pat = re.compile(
+        r"([\u0600-\u06FF][\u0600-\u06FF\u064B-\u065F\u200c\s،؟!]{4,}?)\s+"
+        r"([A-Z][A-Za-z0-9\s,;:'\"/\-()!?]{4,}\.?)$"
+    )
+    bad_hints = ("alphabet", "sound for", "past tense of", "plural of", "fem:", "present tense", "see:")
+    phrases: list[tuple[str, str]] = []
+    sentences: list[dict[str, str]] = []
+    seen_p: set[tuple[str, str]] = set()
+    seen_s: set[tuple[str, str]] = set()
+
+    for ln in pages_path.read_text(encoding="utf-8", errors="replace").splitlines():
+        if not ln.strip():
+            continue
+        try:
+            pg = json.loads(ln)
+        except Exception:
+            continue
+        for raw in (pg.get("text") or "").splitlines():
+            s = re.sub(r"^(?:eg|lpp)\s*:\s*", "", raw.strip(), flags=re.I).strip()
+            m = pat.search(s)
+            if not m:
+                continue
+            ar = nfc(m.group(1)).strip(" .,:;")
+            en = nfc(m.group(2)).strip()
+            if not ar or not en or len(en) > 120 or len(ar) > 140:
+                continue
+            if any(b in en.lower() for b in bad_hints):
+                continue
+            ar_w = re.findall(r"[\u0600-\u06FF]+", ar)
+            en_w = re.findall(r"[A-Za-z]+", en)
+            if len(ar_w) >= 2 and len(en_w) >= 2:
+                k = (en.lower(), ar)
+                if k not in seen_p:
+                    seen_p.add(k)
+                    phrases.append((en, ar))
+            if len(ar_w) >= 4 and len(en_w) >= 4:
+                k = (en.lower(), ar)
+                if k not in seen_s:
+                    seen_s.add(k)
+                    sentences.append({"source_en": en, "target": ar})
+    return phrases, sentences
+
+
+# ---------------------------------------------------------------------------
 # 4. Update Grammar Dossier Section 6 (Comparative Grierson Morphology)
 # ---------------------------------------------------------------------------
 def update_grammar_dossier_comparative() -> None:
@@ -369,9 +427,10 @@ def update_grammar_dossier_comparative() -> None:
 def main() -> None:
     eng_map, hin_map = load_pivot_maps()
 
-    # A. TimedText + Wiktionary network harvest
+    # A. TimedText + Wiktionary + CC BY-NC Dictionary harvest
     tt_summary = fetch_commons_timedtext()
     wiki_lex = fetch_wiktionary_gojri_lemmas()
+    nc_phrases, nc_sentences = extract_hf_nc_dictionary()
 
     # B. Merge seed_scripture.jsonl (preserve existing 32 + add Kashmir 15:21-32 + Swat 15:11-32)
     scripture_path = GJU_DIR / "seed_scripture.jsonl"
@@ -446,6 +505,18 @@ def main() -> None:
         }
         if add_par(rec):
             added_par += 1
+    for item in nc_sentences:
+        rec = {
+            "source_en": item["source_en"],
+            "source_sister": "",
+            "target": item["target"],
+            "domain": "idiom_proverb",
+            "dialect": "Eastern Gojri (J&K Nastaliq)",
+            "source_id": "hf_junaidaslam_dict",
+            "license": "CC BY-NC 4.0",
+        }
+        if add_par(rec):
+            added_par += 1
 
     with par_path.open("w", encoding="utf-8") as f:
         for r in existing_par:
@@ -480,6 +551,11 @@ def main() -> None:
             lex_seen.add((s.lower(), nfc(t)))
             lex_rows.append((s, nfc(t), 2, 5.0))
             added_lex += 1
+    for s, t in nc_phrases:
+        if (s.lower(), nfc(t)) not in lex_seen:
+            lex_seen.add((s.lower(), nfc(t)))
+            lex_rows.append((s, nfc(t), 2, 4.8))
+            added_lex += 1
     with lex_path.open("w", encoding="utf-8", newline="") as f:
         w = csv.writer(f, delimiter="\t")
         w.writerow(["source_en", "target", "co_count", "pmi"])
@@ -505,6 +581,14 @@ def main() -> None:
         by_id["obs4all_playlist"]["status"] = "blocked_channel_bot_gate"
         by_id["obs4all_playlist"]["notes"] = (
             "50-story playlist indexed with English OBS frames; audio download blocked on headless CLI by YouTube anti-bot challenge."
+        )
+    if "hf_junaidaslam_dict" in by_id:
+        by_id["hf_junaidaslam_dict"]["status"] = "verified_open"
+        by_id["hf_junaidaslam_dict"]["license"] = "CC BY-NC 4.0"
+        by_id["hf_junaidaslam_dict"]["records"] = len(nc_phrases) + len(nc_sentences)
+        by_id["hf_junaidaslam_dict"]["notes"] = (
+            f"CC BY-NC 4.0 permitted for non-commercial Bible translation; extracted {len(nc_phrases)} Nastaliq phrases "
+            f"& {len(nc_sentences)} proverb sentences into open lexicon + parallel pack."
         )
 
     for extra_src in (

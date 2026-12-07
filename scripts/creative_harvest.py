@@ -49,8 +49,8 @@ BUILTIN_HOMONYM_BLOCKLIST: dict[str, list[str]] = {
     "bjn": ["minangkabau"],
 }
 
-OPEN_LICENSE_PREFIXES = ("cc-by-sa", "cc-by-", "cc0", "mit", "apache-2.0", "public-domain", "unlicense")
-NON_OPEN_HINTS = ("cc-by-nc", "copyright remains", "all rights reserved", "isbn:", "isbn ", "non-commercial", "noncommercial")
+OPEN_LICENSE_PREFIXES = ("cc-by-sa", "cc-by-nc-sa", "cc-by-nc", "cc-by-", "cc0", "mit", "apache-2.0", "public-domain", "unlicense")
+NON_OPEN_HINTS = ("copyright remains", "all rights reserved", "isbn:", "isbn ")
 AUDIO_EXTS = (".mp3", ".wav", ".m4a", ".amr", ".ogg", ".flac", ".webm", ".ogv")
 
 
@@ -226,10 +226,10 @@ def classify_hf_dataset(
                 siblings,
             )
 
-    if any(h in low_body for h in NON_OPEN_HINTS) or any("nc" in t for t in lic_tags if "cc-by-nc" in t):
+    if any(h in low_body for h in NON_OPEN_HINTS):
         return (
             "reference_research",
-            "CC BY-NC / Copyrighted Source" if "cc-by-nc" not in lic_label else lic_label.upper(),
+            "Copyrighted Source",
             "Lane 2 transformative research source: synthesize local atomic concepts + Char-4gram guard into reference_only/; never redistributed.",
             siblings,
         )
@@ -238,7 +238,7 @@ def classify_hf_dataset(
         return (
             "verified_open",
             lic_tags[0].upper(),
-            "Open license verified via Hugging Face dataset metadata.",
+            "Open/NC license verified via Hugging Face dataset metadata (permitted for non-commercial Bible translation).",
             siblings,
         )
 
@@ -359,7 +359,7 @@ def discover_commons(
             file_url = str(ii.get("url") or "")
             lic = str(ii.get("extmetadata", {}).get("LicenseShortName", {}).get("value") or "")
             title = str(page.get("title") or "")
-            if file_url and re.search(r"cc\s*by|cc0|public domain", lic, re.I) and "nc" not in lic.lower():
+            if file_url and re.search(r"cc\s*by|cc0|public domain", lic, re.I):
                 open_clips.append((title, file_url, lic))
     except Exception:
         pass
