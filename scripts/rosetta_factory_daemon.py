@@ -32,6 +32,7 @@ from rosetta_hub_client import (
     DEFAULT_AGENT_ID,
     heartbeat_agent,
     log_trace,
+    publish_grammar_dossier,
     push_language_progress,
     resolve_lang_meta,
 )
@@ -138,6 +139,62 @@ def ensure_language_prepared(iso: str, args: argparse.Namespace) -> int:
     return count_lines(train_path)
 
 
+def ensure_data_exhausted(iso: str, args: argparse.Namespace, sync_hub: bool) -> None:
+    """Pre-Draft Data-Exhaustion Gate: audit open & reference utilization before training/drafting."""
+    audit_cmd = [args.python_bin, str(SCRIPTS_DIR / "audit_data_utilization.py"), "--iso", iso]
+    try:
+        run_step(audit_cmd, f"audit-{iso}")
+    except Exception as exc:
+        print(f"[audit-warn] {iso}: {exc}", flush=True)
+        return
+
+    report_path = ROOT / "data" / "languages" / iso / "data_utilization_report.json"
+    if not report_path.exists():
+        return
+    report = json.loads(report_path.read_text(encoding="utf-8"))
+    if not report.get("needs_enrichment"):
+        return
+
+    meta = resolve_lang_meta(iso)
+    print(
+        f"[enrichment-gate] {iso}: needs_enrichment=True (pending={report.get('pending_source_ids')}); "
+        "running creative_harvest + synthesize_reference_knowledge before drafting...",
+        flush=True,
+    )
+    if sync_hub:
+        heartbeat_agent(current_iso3=iso, current_task=f"Enriching open+reference sources for {meta['name']}", status="active")
+    if (SCRIPTS_DIR / "creative_harvest.py").exists():
+        try:
+            run_step([args.python_bin, str(SCRIPTS_DIR / "creative_harvest.py"), "--iso", iso], f"creative-{iso}")
+        except Exception as exc:
+            print(f"[enrichment-warn] creative_harvest({iso}): {exc}", flush=True)
+    if (SCRIPTS_DIR / "synthesize_reference_knowledge.py").exists() and report.get("reference_sources_pending", 0) > 0:
+        try:
+            run_step([args.python_bin, str(SCRIPTS_DIR / "synthesize_reference_knowledge.py"), "--iso", iso], f"synth-{iso}")
+        except Exception as exc:
+            print(f"[enrichment-warn] synthesize({iso}): {exc}", flush=True)
+    try:
+        run_step(audit_cmd, f"reaudit-{iso}")
+    except Exception:
+        pass
+    if sync_hub:
+        publish_grammar_dossier(iso, ROOT / "data" / "languages" / iso)
+        if report_path.exists():
+            rep2 = json.loads(report_path.read_text(encoding="utf-8"))
+            log_trace(
+                stage="harvest",
+                action="data_exhaustion_gate",
+                iso3=iso,
+                status="ok",
+                summary=(
+                    f"Data exhaustion gate for {meta['name']} ({iso}): utilization={rep2.get('utilization_pct')}%, "
+                    f"open_parallel={rep2.get('counts', {}).get('open_parallel_pairs', 0)}, "
+                    f"research_concepts={rep2.get('counts', {}).get('research_glossary_entries', 0)}"
+                ),
+                payload=rep2,
+            )
+
+
 def process_language(iso: str, args: argparse.Namespace, state: dict[str, Any]) -> str:
     iso = iso.strip().lower()
     meta = resolve_lang_meta(iso)
@@ -149,6 +206,8 @@ def process_language(iso: str, args: argparse.Namespace, state: dict[str, Any]) 
     save_state(state)
 
     train_count = ensure_language_prepared(iso, args)
+    ensure_data_exhausted(iso, args, sync_hub)
+    train_count = count_lines(ROOT / "data" / "languages" / iso / "splits" / "train.jsonl")
     if train_count == 0:
         msg = f"No zero-leakage parallel pairs found yet for {meta['name']} ({iso}); needs corpus harvest."
         print(f"[skip] {msg}", flush=True)

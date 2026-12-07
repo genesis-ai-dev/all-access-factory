@@ -392,3 +392,156 @@ def build_reverse_prompt(
     lines.append(f"{tgt_tag}: {norm_nfc(tgt_text)}")
     lines.append("EN: <english>")
     return "\n".join(lines)
+
+
+class ResearchGlossaryIndex:
+    """O(1)-token-indexed lookup across open lexicon.tsv and local reference_only/research_glossary.tsv."""
+
+    def __init__(
+        self,
+        open_lex_path: Path | None = None,
+        research_glossary_path: Path | None = None,
+    ) -> None:
+        self.token_to_pairs: dict[str, list[tuple[str, str]]] = defaultdict(list)
+        self.open_entries = 0
+        self.research_entries = 0
+        seen_keys: set[tuple[str, str]] = set()
+
+        def _index_pair(concept: str, target_val: str) -> None:
+            c_clean = norm_nfc(concept)
+            t_clean = norm_nfc(target_val)
+            if not c_clean or not t_clean:
+                return
+            key = (c_clean.lower(), t_clean)
+            if key in seen_keys:
+                return
+            seen_keys.add(key)
+            toks = [w.lower() for w in WORD_RE.findall(c_clean) if len(w) >= 3 and w.lower() not in EN_STOPWORDS]
+            if not toks:
+                toks = [w.lower() for w in WORD_RE.findall(c_clean) if len(w) >= 2]
+            for tok in toks[:4]:
+                bucket = self.token_to_pairs[tok]
+                if len(bucket) < 3:
+                    bucket.append((c_clean, t_clean))
+
+        # Index open lexicon first so verified open entries take priority
+        if open_lex_path and open_lex_path.exists():
+            with open_lex_path.open("r", encoding="utf-8", errors="replace", newline="") as f:
+                for row in csv.DictReader(f, delimiter="\t"):
+                    s = norm_nfc(row.get("source_en") or "")
+                    t = norm_nfc(row.get("target") or "")
+                    if s and t:
+                        _index_pair(s, t)
+                        self.open_entries += 1
+
+        # Index atomic reference concepts (roman preferred, plus Nastaliq if present)
+        if research_glossary_path and research_glossary_path.exists():
+            with research_glossary_path.open("r", encoding="utf-8", errors="replace", newline="") as f:
+                for row in csv.DictReader(f, delimiter="\t"):
+                    c = norm_nfc(row.get("english_concept") or row.get("source_en") or "")
+                    rom = norm_nfc(row.get("gojri_roman") or row.get("roman") or "")
+                    nas = norm_nfc(row.get("gojri_nastaliq") or row.get("nastaliq") or "")
+                    dev = norm_nfc(row.get("gojri_devanagari") or row.get("devanagari") or "")
+                    tgt = rom or dev or nas
+                    if rom and nas:
+                        tgt = f"{rom} [{nas}]"
+                    if c and tgt:
+                        _index_pair(c, tgt)
+                        self.research_entries += 1
+
+        self.total_entries = self.open_entries + self.research_entries
+
+    def lookup(self, en_text: str, limit: int = 8) -> list[tuple[str, str]]:
+        if not en_text or self.total_entries == 0:
+            return []
+        words = [w.lower() for w in WORD_RE.findall(en_text) if len(w) >= 3 and w.lower() not in EN_STOPWORDS]
+        seen_concepts: set[str] = set()
+        results: list[tuple[str, str]] = []
+        for w in words:
+            for concept, tgt in self.token_to_pairs.get(w, ()):
+                c_low = concept.lower()
+                if c_low in seen_concepts:
+                    continue
+                seen_concepts.add(c_low)
+                results.append((concept, tgt))
+                if len(results) >= limit:
+                    return results
+        return results
+
+
+class Char4GramNonCloningGuard:
+    """Fast inverted-index Char-4gram Jaccard guard ensuring zero cloning of reference prose."""
+
+    def __init__(self, guard_path: Path | None = None, threshold: float = 0.35) -> None:
+        self.threshold = threshold
+        self.doc_ngrams: list[frozenset[str]] = []
+        self.ngram_index: dict[str, list[int]] = defaultdict(list)
+        if guard_path and guard_path.exists():
+            for ln in guard_path.read_text(encoding="utf-8", errors="replace").splitlines():
+                grams = self._char4(ln)
+                if len(grams) < 8:
+                    continue
+                doc_id = len(self.doc_ngrams)
+                self.doc_ngrams.append(grams)
+                for g in grams:
+                    self.ngram_index[g].append(doc_id)
+
+    @staticmethod
+    def _char4(text: str) -> frozenset[str]:
+        s = re.sub(r"\s+", " ", norm_nfc(text).lower()).strip()
+        if len(s) < 4:
+            return frozenset()
+        return frozenset(s[i : i + 4] for i in range(len(s) - 3))
+
+    def max_jaccard(self, candidate: str) -> float:
+        if not self.doc_ngrams:
+            return 0.0
+        c_grams = self._char4(candidate)
+        if len(c_grams) < 6:
+            return 0.0
+        overlap_counts: Counter[int] = Counter()
+        for g in c_grams:
+            for doc_id in self.ngram_index.get(g, ()):
+                overlap_counts[doc_id] += 1
+        if not overlap_counts:
+            return 0.0
+        best = 0.0
+        c_len = len(c_grams)
+        for doc_id, inter in overlap_counts.most_common(12):
+            if inter < 3:
+                break
+            d_len = len(self.doc_ngrams[doc_id])
+            j = inter / (c_len + d_len - inter)
+            if j > best:
+                best = j
+        return round(best, 4)
+
+    def check(self, candidate: str) -> tuple[bool, float]:
+        score = self.max_jaccard(candidate)
+        return (score <= self.threshold, score)
+
+
+def load_compact_grammar_notes(lang_dir: Path, max_chars: int = 1100) -> str:
+    """Load concise dialect, loanword, and paradigm bullets from grammar_dossier.md."""
+    dossier_path = lang_dir / "grammar_dossier.md"
+    if not dossier_path.exists():
+        return ""
+    keep_sections = ("dialect", "script", "loanword", "transformative", "paradigm", "grammar")
+    lines_out: list[str] = []
+    in_useful = False
+    for raw in dossier_path.read_text(encoding="utf-8", errors="replace").splitlines():
+        s = raw.strip()
+        if s.startswith("## "):
+            in_useful = any(k in s.lower() for k in keep_sections) and "harvest corpus" not in s.lower()
+            continue
+        if in_useful and (s.startswith("- ") or s.startswith("1.") or s.startswith("2.")):
+            # Strip markdown bolding to keep prompt compact
+            clean = re.sub(r"\*\*", "", s)
+            clean = re.sub(r"`([^`]+)`", r"\1", clean)
+            lines_out.append(clean)
+    joined = "\n".join(lines_out)
+    if len(joined) <= max_chars:
+        return joined
+    cut = joined[:max_chars].rsplit("\n", 1)[0].strip()
+    return cut
+

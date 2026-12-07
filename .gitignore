@@ -1,5 +1,6 @@
 # Large raw media, downloaded corpora, checkpoints & build artifacts
 data/languages/*/raw/
+data/languages/*/reference_only/
 data/pivots/
 data/catalogs/*.csv
 

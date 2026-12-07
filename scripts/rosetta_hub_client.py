@@ -361,3 +361,65 @@ def resolve_lang_meta(iso3: str) -> dict[str, Any]:
     cfg["sister_name"] = sister_name
     cfg["sister_tag"] = sister_tag
     return cfg
+
+
+def publish_grammar_dossier(
+    iso3: str,
+    lang_dir: Path | None = None,
+    *,
+    agent_id: str = DEFAULT_AGENT_ID,
+    api_base: str = API_BASE,
+    token: str | None = None,
+) -> bool:
+    """Publish living grammar_dossier.md + orthography/onomasticon profiles to ai.frontierrnd.com."""
+    iso = iso3.strip().lower()
+    ldir = lang_dir or (ROOT / "data" / "languages" / iso)
+    grammar_path = ldir / "grammar_dossier.md"
+    if not grammar_path.exists():
+        return False
+    meta = resolve_lang_meta(iso)
+    ortho_path = ldir / "orthography_profile.json"
+    ono_path = ldir / "onomasticon_profile.json"
+    report_path = ldir / "data_utilization_report.json"
+
+    summary_bits: list[str] = ["Updated living grammar & data-utilization synthesis"]
+    if report_path.exists():
+        try:
+            rep = json.loads(report_path.read_text(encoding="utf-8"))
+            c = rep.get("counts") or {}
+            summary_bits.append(
+                f"open_parallel={c.get('open_parallel_pairs', 0)}, open_lex={c.get('open_lexicon_entries', 0)}, "
+                f"research_concepts={c.get('research_glossary_entries', 0)}, util={rep.get('utilization_pct', 0)}%"
+            )
+        except Exception:
+            pass
+
+    gram_args: dict[str, Any] = {
+        "iso3": iso,
+        "title": f"{meta['name']} ({iso}) Seed Grammar & Orthography Dossier",
+        "summary": "; ".join(summary_bits),
+        "markdown_body": grammar_path.read_text(encoding="utf-8"),
+    }
+    if ortho_path.exists():
+        try:
+            gram_args["orthography"] = json.loads(ortho_path.read_text(encoding="utf-8"))
+        except Exception:
+            pass
+    if ono_path.exists():
+        try:
+            ono_obj = json.loads(ono_path.read_text(encoding="utf-8"))
+            gram_args["onomasticon"] = {
+                k: ono_obj[k]
+                for k in ("anchors_matched", "primary_convention", "secondary_convention", "system_ranking", "phonotactics")
+                if k in ono_obj
+            }
+        except Exception:
+            pass
+
+    try:
+        mcp_call("rosetta_publish_grammar", gram_args, agent_id=agent_id, api_base=api_base, token=token)
+        return True
+    except Exception as exc:
+        print(f"[hub-warn] publish_grammar_dossier({iso}) failed: {exc}", file=sys.stderr, flush=True)
+        return False
+

@@ -34,9 +34,11 @@ from pilot_translate_and_bt import LlamaServerContext, load_canonical_pivots
 from rosetta_hub_client import heartbeat_agent, log_trace, push_language_progress, resolve_lang_meta
 from rosetta_prompt_engine import (
     AQU2727Retriever,
+    Char4GramNonCloningGuard,
+    ResearchGlossaryIndex,
     StatisticalSubwordIBM1,
     build_forward_prompt,
-    load_lexicon_tsv,
+    load_compact_grammar_notes,
     norm_nfc,
 )
 
@@ -189,7 +191,14 @@ def run_mtob_starter(
         [r["target"] for r in train_rows],
     )
     lex_path = lang_dir / "lexicon.tsv"
-    lex_rows = load_lexicon_tsv(lex_path) if lex_path.exists() else []
+    ref_glossary_path = lang_dir / "reference_only" / "research_glossary.tsv"
+    glossary_idx = ResearchGlossaryIndex(lex_path, ref_glossary_path)
+    cloning_guard = Char4GramNonCloningGuard(lang_dir / "reference_only" / "cloning_guard_sentences.txt", threshold=0.35)
+    dossier_notes = load_compact_grammar_notes(lang_dir, max_chars=950)
+    grammar_notes = (
+        f"Regime: MTOB low-resource bootstrap ({len(train_rows)} parallel pairs, {glossary_idx.total_entries:,} glossary entries). "
+        "Keep biblical proper nouns consistent and preserve literal faithfulness.\n" + dossier_notes
+    ).strip()
 
     scripture_path = lang_dir / "seed_scripture.jsonl"
     human_by_vref: dict[str, str] = {}
@@ -247,25 +256,30 @@ def run_mtob_starter(
         )
 
     t0 = time.time()
+    max_observed_jaccard = 0.0
     if todo:
         _append_ledger_event(
             ledger_path,
             "mtob_draft",
             "running",
-            f"Starting MTOB zero-LoRA drafting on {lang_meta['name']} ({iso}) via Qwen3-4B ({len(todo)} starter verses queued).",
+            (
+                f"Starting MTOB zero-LoRA drafting on {lang_meta['name']} ({iso}) via Qwen3-4B "
+                f"({len(todo)} starter verses, glossary={glossary_idx.total_entries:,}, guard_docs={len(cloning_guard.doc_ngrams):,})."
+            ),
         )
         with LlamaServerContext(None, port=port, parallel=parallel, gpu=gpu) as srv:
             with ckpt_path.open("a", encoding="utf-8") as ckpt_f:
                 for start in range(0, len(todo), BATCH_SIZE):
                     chunk = todo[start : start + BATCH_SIZE]
-                    prompts: list[tuple[str, str]] = []
+                    prompts: list[tuple[str, str, float]] = []
+                    prompt_meta: dict[str, tuple[str, str, Any, Any]] = {}
                     for vr in chunk:
                         en = eng_map[vr]
                         sis = sister_map.get(vr, "")
                         ex = fwd_ret.retrieve(en, k=5)
-                        gloss = list(ibm1.glossary_hints(en, max_terms=8))
+                        gloss = list(ibm1.glossary_hints(en, max_terms=6))
                         seen_src = {g[0].lower() for g in gloss}
-                        for src_h, tgt_h in _lexicon_hints_for_verse(en, lex_rows, limit=4):
+                        for src_h, tgt_h in glossary_idx.lookup(en, limit=6):
                             if src_h.lower() not in seen_src:
                                 gloss.append((src_h, tgt_h))
                                 seen_src.add(src_h.lower())
@@ -278,12 +292,10 @@ def run_mtob_starter(
                             target_iso=iso,
                             sister_name=lang_meta["sister_name"],
                             sister_tag=lang_meta["sister_tag"],
-                            grammar_notes=(
-                                f"Regime: MTOB low-resource bootstrap ({len(train_rows)} parallel pairs). "
-                                "Keep biblical proper nouns consistent and preserve literal faithfulness."
-                            ),
+                            grammar_notes=grammar_notes,
                         )
-                        prompts.append((vr, prompt))
+                        prompts.append((vr, prompt, 0.0))
+                        prompt_meta[vr] = (en, sis, ex, gloss[:10])
 
                     batch_results: dict[str, str] = {}
                     with ThreadPoolExecutor(max_workers=parallel) as pool:
@@ -293,14 +305,32 @@ def run_mtob_starter(
                                 p,
                                 stop=["</translation>", "\n"],
                                 max_tokens=190,
-                                temperature=0.0,
+                                temperature=temp,
                             ): vr
-                            for vr, p in prompts
+                            for vr, p, temp in prompts
                         }
                         for f in as_completed(futs):
                             vr = futs[f]
                             txt = f.result().strip()
                             if txt:
+                                ok_clean, j_score = cloning_guard.check(txt)
+                                if not ok_clean:
+                                    en, sis, ex, g_list = prompt_meta[vr]
+                                    re_prompt = build_forward_prompt(
+                                        en,
+                                        sis,
+                                        ex,
+                                        g_list,
+                                        target_name=lang_meta["name"],
+                                        target_iso=iso,
+                                        sister_name=lang_meta["sister_name"],
+                                        sister_tag=lang_meta["sister_tag"],
+                                        grammar_notes=grammar_notes,
+                                        repair_note="Translate the verse naturally in fresh words matching the Scripture meaning.",
+                                    )
+                                    txt = srv.complete(re_prompt, stop=["</translation>", "\n"], max_tokens=190, temperature=0.2).strip() or txt
+                                    _, j_score = cloning_guard.check(txt)
+                                max_observed_jaccard = max(max_observed_jaccard, j_score)
                                 done_map[vr] = txt
                                 batch_results[vr] = txt
                                 ckpt_f.write(
@@ -311,6 +341,7 @@ def run_mtob_starter(
                                             iso: txt,
                                             "source_en": eng_map.get(vr, ""),
                                             "provenance": "ai_mtob_starter_v1",
+                                            "char4_jaccard": j_score,
                                         },
                                         ensure_ascii=False,
                                     )
@@ -422,6 +453,8 @@ def run_mtob_starter(
             payload={
                 "regime": "MTOB_BOOTSTRAP",
                 "output_file": str(wb_path.relative_to(ROOT)),
+                "research_glossary_entries": glossary_idx.total_entries,
+                "max_non_cloning_jaccard": max_observed_jaccard,
                 "sample_verses": final_samples,
             },
         )

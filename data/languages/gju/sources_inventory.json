@@ -1,30 +1,32 @@
 {
   "iso3": "gju",
-  "updated_at": "2026-12-05T02:22:00.375364+00:00",
+  "updated_at": "2026-12-07T02:40:42.647191+00:00",
   "sources": [
     {
       "id": "hf_junaidaslam_lexicon",
       "title": "junaidaslam/gojri-devanagari-nastaliq-lexicon",
       "channel": "Hugging Face",
       "license": "Copyrighted Source (ISBN 978-81-19225-29-3)",
-      "status": "quarantined_license",
+      "status": "reference_synthesized",
       "dialect": "Eastern Gojri (J&K)",
       "script": "Devanagari + Nastaliq",
       "modality": "lexicon",
       "url": "https://huggingface.co/datasets/junaidaslam/gojri-devanagari-nastaliq-lexicon",
-      "notes": "Derived from Prof. Rafique Anjum's Concise Gojri-English-Hindi Dictionary; quarantined under Zero Copyrighted Cloning rule."
+      "notes": "Transformative research only — kept out of open training corpora; 37,205 atomic concepts + 2,650 Char-4gram Jaccard non-cloning guard sentences active.",
+      "records": 37205
     },
     {
       "id": "hf_junaidaslam_dict",
       "title": "junaidaslam/gojri-english-dictionary",
       "channel": "Hugging Face",
       "license": "CC BY-NC 4.0",
-      "status": "quarantined_license",
+      "status": "reference_synthesized",
       "dialect": "Eastern Gojri (J&K)",
       "script": "Nastaliq + English",
       "modality": "dictionary",
       "url": "https://huggingface.co/datasets/junaidaslam/gojri-english-dictionary",
-      "notes": "Non-Commercial (NC) license incompatible with open CC BY-SA 4.0 training corpus; quarantined."
+      "notes": "Transformative research only — kept out of open training corpora; 37,205 atomic concepts + 2,650 Char-4gram Jaccard non-cloning guard sentences active.",
+      "records": 37205
     },
     {
       "id": "hf_rupeez_khandeshi",
@@ -56,13 +58,13 @@
       "title": "Door43 OBS4All Gojiri (50 Open Bible Stories)",
       "channel": "Door43 / YouTube",
       "license": "CC BY-SA 4.0",
-      "status": "queued",
+      "status": "blocked_channel_bot_gate",
       "dialect": "Gojiri (India)",
       "script": "Spoken Audio + English OBS Frame",
       "modality": "video->audio",
       "records": 50,
       "url": "https://www.youtube.com/playlist?list=PLcaGjtXr4D9mcOTAqECXO3nCTC7j6StoU",
-      "notes": "50-story playlist indexed (0 stories downloaded to MP3 for multimodal alignment)."
+      "notes": "50-story playlist indexed with English OBS frames; audio download blocked on headless CLI by YouTube anti-bot challenge."
     },
     {
       "id": "hf_jhanzebkam_audio",
@@ -86,9 +88,9 @@
       "dialect": "Hazara & Kashmir Gujari (Eastern + Western)",
       "script": "Roman + Devanagari/Nastaliq",
       "modality": "historical grammar + Luke 15",
-      "records": 37,
+      "records": 108,
       "url": "https://archive.org/details/in.ernet.dli.2015.14610",
-      "notes": "Extracted from in.ernet.dli.2015.228373 scans: Hazara Luke 15:11-32 (22v) + Kashmir Luke 15:11-20 (10v) + Yusufzai specimen (5 pairs) + grammar."
+      "notes": "Extracted Hazara Luke 15:11-32 (22v), Kashmir Luke 15:11-32 (22v), Swat/Yusufzai Luke 15:11-32 (22v), Hazara Bear & Leopard specimens (16p), Yusufzai specimen (5p), & Standard List sentences (21p)."
     },
     {
       "id": "grn_oral_programs",
@@ -102,6 +104,32 @@
       "records": 0,
       "url": "https://globalrecordings.net/en/iso/gju",
       "notes": "GRN ISO page indexed for oral story alignment"
+    },
+    {
+      "id": "commons_timedtext_en",
+      "title": "Wikimedia Commons TimedText Subtitles (OpenSpeaks Gojri)",
+      "channel": "Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "status": "verified_open",
+      "dialect": "Eastern Gojri (J&K/Rajaji)",
+      "script": "English SRT + Timestamped Audio Cues",
+      "modality": "subtitles",
+      "records": 64,
+      "url": "https://commons.wikimedia.org/wiki/TimedText:OpenSpeaks-Gju-Taukeer-Alam-Introduction.webm.en.srt",
+      "notes": "Downloaded 2 human-edited CC BY-SA 4.0 SRT files (64 cues)."
+    },
+    {
+      "id": "wiktionary_gojri_lemmas",
+      "title": "English Wiktionary Category:Gojri_lemmas",
+      "channel": "Wiktionary",
+      "license": "CC BY-SA 4.0",
+      "status": "verified_open",
+      "dialect": "Gojri (Pan-dialectal Nastaliq)",
+      "script": "Nastaliq + Roman",
+      "modality": "lexicon",
+      "records": 43,
+      "url": "https://en.wiktionary.org/wiki/Category:Gojri_lemmas",
+      "notes": "Extracted 43 Nastaliq+Roman entries from Category:Gojri_lemmas into open lexicon.tsv."
     }
   ]
 }

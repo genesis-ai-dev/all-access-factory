@@ -195,7 +195,7 @@ def classify_hf_dataset(
     for term in blocklist:
         if term in low_id:
             return (
-                "quarantined_dialect",
+                "rejected_dialect",
                 "Dialect Mismatch",
                 f"Matches homonym/wrong-dialect blocklist term '{term}'.",
                 [],
@@ -220,7 +220,7 @@ def classify_hf_dataset(
     for term in blocklist:
         if term in low_body and term not in low_id:
             return (
-                "quarantined_dialect",
+                "rejected_dialect",
                 lic_label,
                 f"Dataset text/README references blocked dialect '{term}'.",
                 siblings,
@@ -228,9 +228,9 @@ def classify_hf_dataset(
 
     if any(h in low_body for h in NON_OPEN_HINTS) or any("nc" in t for t in lic_tags if "cc-by-nc" in t):
         return (
-            "quarantined_license",
+            "reference_research",
             "CC BY-NC / Copyrighted Source" if "cc-by-nc" not in lic_label else lic_label.upper(),
-            "Contains NC restriction or copyrighted print derivative notice; excluded from open training pack.",
+            "Lane 2 transformative research source: synthesize local atomic concepts + Char-4gram guard into reference_only/; never redistributed.",
             siblings,
         )
 
@@ -368,8 +368,9 @@ def discover_commons(
         return []
 
     dl_count = 0
+    timedtext_hits = 0
+    c_dir = raw_dir / "commons"
     if download_media:
-        c_dir = raw_dir / "commons"
         mp3_dir = raw_dir / "audio_mp3"
         c_dir.mkdir(parents=True, exist_ok=True)
         for title, file_url, _lic in open_clips[:max_clips]:
@@ -384,7 +385,24 @@ def discover_commons(
             except Exception:
                 pass
 
-    return [{
+    # Check Commons TimedText subtitle pages for discovered clips
+    for title, _file_url, _lic in open_clips[:max_clips]:
+        prefix = title.replace("File:", "").replace(" ", "_")
+        try:
+            tt_url = "https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode({
+                "action": "query",
+                "list": "allpages",
+                "apnamespace": "710",
+                "apprefix": prefix,
+                "aplimit": "10",
+                "format": "json",
+            })
+            tt_data = http_get_json(tt_url, timeout=10)
+            timedtext_hits += len(tt_data.get("query", {}).get("allpages", []))
+        except Exception:
+            pass
+
+    results: list[dict[str, Any]] = [{
         "id": "commons_openspeaks",
         "title": f"Wikimedia Commons Open Media ({len(open_clips)} clips)",
         "channel": "Wikimedia Commons",
@@ -394,6 +412,58 @@ def discover_commons(
         "records": dl_count if dl_count > 0 else len(open_clips),
         "url": f"https://commons.wikimedia.org/w/index.php?search={urllib.parse.quote(aliases[0])}",
         "notes": "; ".join(t.replace("File:", "") for t, _, _ in open_clips[:5]),
+    }]
+    if timedtext_hits > 0:
+        results.append({
+            "id": "commons_timedtext_en",
+            "title": f"Wikimedia Commons TimedText Subtitles ({timedtext_hits} tracks)",
+            "channel": "Wikimedia Commons",
+            "license": "CC BY-SA 4.0",
+            "status": "queued",
+            "modality": "subtitles",
+            "records": timedtext_hits,
+            "url": f"https://commons.wikimedia.org/wiki/Special:PrefixIndex/TimedText:{urllib.parse.quote(open_clips[0][0].replace('File:', ''))}",
+            "notes": f"Found {timedtext_hits} TimedText subtitle tracks for Commons video clips.",
+        })
+    return results
+
+
+def discover_wiktionary(iso: str, aliases: list[str]) -> list[dict[str, Any]]:
+    """Discover CC BY-SA 4.0 Wiktionary lemma categories for target language aliases."""
+    total_found = 0
+    matched_cats: list[str] = []
+    for name in aliases[:4]:
+        clean = re.sub(r"\s+", "_", name.strip())
+        if not clean:
+            continue
+        cat = f"Category:{clean}_lemmas"
+        try:
+            url = "https://en.wiktionary.org/w/api.php?" + urllib.parse.urlencode({
+                "action": "query",
+                "list": "categorymembers",
+                "cmtitle": cat,
+                "cmlimit": "200",
+                "format": "json",
+            })
+            data = http_get_json(url, timeout=12)
+            mems = data.get("query", {}).get("categorymembers", [])
+            if mems:
+                total_found += len(mems)
+                matched_cats.append(cat)
+        except Exception:
+            continue
+    if not total_found:
+        return []
+    return [{
+        "id": f"wiktionary_{iso}_lemmas",
+        "title": f"English Wiktionary ({', '.join(matched_cats)})",
+        "channel": "Wiktionary",
+        "license": "CC BY-SA 4.0",
+        "status": "queued",
+        "modality": "lexicon",
+        "records": total_found,
+        "url": f"https://en.wiktionary.org/wiki/{urllib.parse.quote(matched_cats[0])}",
+        "notes": f"Found {total_found} CC BY-SA 4.0 lemma pages across {len(matched_cats)} category match(es).",
     }]
 
 
@@ -574,16 +644,29 @@ def main() -> None:
 
     hf_hits = discover_huggingface(iso, aliases, blocklist, do_download, args.max_clips, raw_dir)
     discovered.extend(hf_hits)
-    q_count = sum(1 for h in hf_hits if h["status"].startswith("quarantined"))
+    ref_count = sum(1 for h in hf_hits if h["status"] in ("reference_research", "reference_synthesized"))
+    rej_count = sum(1 for h in hf_hits if h["status"] in ("rejected_dialect", "quarantined_dialect"))
     open_hf = sum(1 for h in hf_hits if h["status"] in ("verified_open", "transcribing"))
     log_ledger(
         ledger_path,
         "huggingface",
-        "quarantined" if q_count and not open_hf else "ok",
-        f"Hugging Face scan: {len(hf_hits)} dataset(s) matched ({open_hf} open, {q_count} quarantined)",
+        "ok" if (open_hf or ref_count) else "warn",
+        f"Hugging Face scan: {len(hf_hits)} dataset(s) matched ({open_hf} open, {ref_count} reference_research, {rej_count} rejected_dialect)",
         delta=f"+{len(hf_hits)} HF" if hf_hits else None,
         agent=agent,
     )
+
+    wikt_hits = discover_wiktionary(iso, aliases)
+    discovered.extend(wikt_hits)
+    if wikt_hits:
+        log_ledger(
+            ledger_path,
+            "wiktionary",
+            "ok",
+            wikt_hits[0]["notes"],
+            delta=f"+{wikt_hits[0]['records']} lemmas",
+            agent=agent,
+        )
 
     commons_hits = discover_commons(iso, aliases, do_download, args.max_clips, raw_dir)
     discovered.extend(commons_hits)

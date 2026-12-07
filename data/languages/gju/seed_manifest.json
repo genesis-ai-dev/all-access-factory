@@ -8,16 +8,18 @@
     "eng-engULB": 30942
   },
   "counts": {
-    "scripture_verses": 32,
+    "scripture_verses": 66,
     "opus_pairs": 0,
-    "total_parallel_pairs": 55,
+    "total_parallel_pairs": 126,
     "wiki_paragraphs": 0,
     "door43_obs_chunks": 0,
-    "total_monolingual_lines": 55,
-    "pmi_lexicon_entries": 36,
+    "total_monolingual_lines": 126,
+    "pmi_lexicon_entries": 79,
     "bible_brain_audio_filesets": 0,
     "creative_open_media_clips": 9,
-    "obs_playlist_videos_indexed": 50
+    "obs_playlist_videos_indexed": 50,
+    "commons_timedtext_cues": 64,
+    "wiktionary_lemmas": 43
   },
   "door43_repos": [
     {
@@ -30,13 +32,13 @@
   ],
   "opus_corpora_found": [],
   "files_sha256": {
-    "seed_scripture.jsonl": "29065014ccee7db7e6eb526bbaa0cb27592ca5328700865977eacdf39add0b43",
-    "seed_parallel.jsonl": "f2e0f8f4c840b1c94ce6661c500b54a5b9a2427465f1481ec3297e8f03e05899",
-    "seed_monolingual.txt": "74de314a68c3d49b96fcafa77f5ee078d6c2d4ecfc0f22024731ba920aade06b",
-    "lexicon.tsv": "16de073ea867c78d16f3a3c539002a09ab1f3adb5f88df499d0560c64005d1b4",
+    "seed_scripture.jsonl": "1bfa640f080b798741ea87d46fffc471bd2997af2ab4644ad93c71aff9f21879",
+    "seed_parallel.jsonl": "869670348c2e24e03aaf272b9717a1db30a8a8e221a84c62e4202e0b9804ecfa",
+    "seed_monolingual.txt": "ea3a79bfffba641ddd500f0f4fd154c402cecd671d9770c0366076d43554ada2",
+    "lexicon.tsv": "3b2aeda892a9876d7abaff46f613575da0588ab4bd093a8c59da0ef6df06e9ac",
     "orthography_profile.json": "3d27b1bfdb2252ef5d02aca9dbe7076d39c26df87faba7bd795e04088f02b66a",
     "audio_inventory.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-    "grammar_dossier.md": "59a0248f178295f7fd6f48e1084a1cfb86e8ec9e1b25c393820dc0bc74c9ee5c"
+    "grammar_dossier.md": "95d12669ef548cbd02050e892e54ce4e78525676c123d28eed0b72b8df3692d0"
   },
   "creative_sources": {
     "verified_open": [
@@ -56,5 +58,6 @@
       "rupeez/khandeshi-gujari-dataset",
       "rupeez/khandeshi-gujari-asr"
     ]
-  }
+  },
+  "updated_at": "2026-12-07T02:40:42.693870+00:00"
 }

@@ -27,9 +27,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from rosetta_hub_client import heartbeat_agent, log_trace, push_language_progress, resolve_lang_meta
 from rosetta_prompt_engine import (
     AQU2727Retriever,
+    Char4GramNonCloningGuard,
+    ResearchGlossaryIndex,
     StatisticalSubwordIBM1,
     build_forward_prompt,
     build_reverse_prompt,
+    load_compact_grammar_notes,
     norm_nfc,
 )
 
@@ -340,8 +343,9 @@ def run_eval_test(iso: str, run_dir: Path, port: int, parallel: int, gpu: str = 
 
 def run_draft_ot(iso: str, run_dir: Path, port: int, parallel: int, gpu: str = "1", sync_hub: bool = False) -> None:
     lang_meta = resolve_lang_meta(iso)
+    lang_dir = ROOT / "data" / "languages" / iso
     run_dir.mkdir(parents=True, exist_ok=True)
-    human_rows = [json.loads(l) for l in (ROOT / "data/languages" / iso / "seed_scripture.jsonl").read_text().splitlines() if l.strip()]
+    human_rows = [json.loads(l) for l in (lang_dir / "seed_scripture.jsonl").read_text().splitlines() if l.strip()]
     human_by_vref = {r["vref"]: r["target"] for r in human_rows}
     canon_vrefs, eng_map, sister_map = load_canonical_pivots(lang_meta["sister_pivot"])
 
@@ -350,6 +354,12 @@ def run_draft_ot(iso: str, run_dir: Path, port: int, parallel: int, gpu: str = "
 
     fwd_ret = AQU2727Retriever(human_rows, key_field="source_en")
     ibm1 = StatisticalSubwordIBM1(n_iter=4).fit([r["source_en"] for r in human_rows], [r["target"] for r in human_rows])
+    glossary_idx = ResearchGlossaryIndex(
+        lang_dir / "lexicon.tsv",
+        lang_dir / "reference_only" / "research_glossary.tsv",
+    )
+    cloning_guard = Char4GramNonCloningGuard(lang_dir / "reference_only" / "cloning_guard_sentences.txt", threshold=0.35)
+    grammar_notes = load_compact_grammar_notes(lang_dir, max_chars=900) or None
     fwd_gguf = run_dir / "checkpoints" / f"{iso}_fwd.gguf"
 
     ckpt_path = run_dir / "draft_ot_ckpt.jsonl"
@@ -378,7 +388,13 @@ def run_draft_ot(iso: str, run_dir: Path, port: int, parallel: int, gpu: str = "
                         en = eng_map[vr]
                         sis = sister_map.get(vr, "")
                         ex = fwd_ret.retrieve(en, k=5)
-                        gloss = ibm1.glossary_hints(en, max_terms=8)
+                        gloss = list(ibm1.glossary_hints(en, max_terms=6))
+                        if glossary_idx.total_entries > 0:
+                            seen_src = {g[0].lower() for g in gloss}
+                            for src_h, tgt_h in glossary_idx.lookup(en, limit=4):
+                                if src_h.lower() not in seen_src:
+                                    gloss.append((src_h, tgt_h))
+                                    seen_src.add(src_h.lower())
                         prompts.append(
                             (
                                 vr,
@@ -386,11 +402,12 @@ def run_draft_ot(iso: str, run_dir: Path, port: int, parallel: int, gpu: str = "
                                     en,
                                     sis,
                                     ex,
-                                    gloss,
+                                    gloss[:10],
                                     target_name=lang_meta["name"],
                                     target_iso=iso,
                                     sister_name=lang_meta["sister_name"],
                                     sister_tag=lang_meta["sister_tag"],
+                                    grammar_notes=grammar_notes,
                                 ),
                             )
                         )
@@ -403,6 +420,22 @@ def run_draft_ot(iso: str, run_dir: Path, port: int, parallel: int, gpu: str = "
                         for f in as_completed(futs):
                             vr = futs[f]
                             txt = f.result()
+                            ok_clean, _j = cloning_guard.check(txt)
+                            if not ok_clean:
+                                en = eng_map[vr]
+                                re_p = build_forward_prompt(
+                                    en,
+                                    sister_map.get(vr, ""),
+                                    fwd_ret.retrieve(en, k=5),
+                                    ibm1.glossary_hints(en, max_terms=6),
+                                    target_name=lang_meta["name"],
+                                    target_iso=iso,
+                                    sister_name=lang_meta["sister_name"],
+                                    sister_tag=lang_meta["sister_tag"],
+                                    grammar_notes=grammar_notes,
+                                    repair_note="Use natural fresh phrasing rather than copying dictionary example wording.",
+                                )
+                                txt = srv.complete(re_p, stop=["</translation>", "\n"], max_tokens=190, temperature=0.2) or txt
                             done_map[vr] = txt
                             ckpt_f.write(json.dumps({"vref": vr, "target": txt, iso: txt}, ensure_ascii=False) + "\n")
                     ckpt_f.flush()

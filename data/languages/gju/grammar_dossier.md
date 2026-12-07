@@ -38,3 +38,22 @@
   - `junaidaslam/gojri-devanagari-nastaliq-lexicon` (`quarantined_license`: derived from copyrighted Rafique Anjum dictionary ISBN 978-81-19225-29-3).
   - `junaidaslam/gojri-english-dictionary` (`quarantined_license`: `CC BY-NC 4.0` non-commercial).
   - `rupeez/khandeshi-gujari-*` (`quarantined_dialect`: Khandeshi, not Gojri `gju`).
+
+## 5. Transformative Orthography & Lexical Coverage Summary
+- **Synthesis Mode (Guardrail #3 Compliant):** Extracted atomic concept↔orthography facts only into local `.gitignore`'d `reference_only/research_glossary.tsv`; source books and prose remain strictly outside open training corpora and public bundles.
+- **Reference Lexical Coverage:** **37,205** deduplicated entries across **18,506** atomic English concepts (Roman: `36,971`, Devanagari: `1,159`, Nastaliq: `37,204`).
+- **Quantitative Inflectional Signatures:** Most frequent stem/inflection endings observed across atomic headwords: `-hnu` (1127), `-anu` (1096), `-aar` (945), `-arh` (572), `-knu` (565), `-rho` (542) (verifying Gojri `-nu/-no` infinitives and `-o/-i/-a` gender-number endings across scripts).
+- **Anti-Cloning Guard Active:** **2,650** dictionary example phrases & idioms indexed into `reference_only/cloning_guard_sentences.txt` for runtime `Char-4gram Jaccard <= 0.35` checks during drafting.
+
+## 6. Grierson (1916) Comparative Grammar & Dialect Paradigms
+- **Case Postpositions (Hazara vs. Swat vs. Kashmir):**
+  - Agentive: `-nē` (Hazara/Kashmir) vs. unmarked or `-ī` (Swat)
+  - Genitive: `-kō / -kā / -kī` across all three dialects
+  - Dative / Accusative: `-nā / -nai` (Hazara, Kashmir) vs. `-tah` (Swat/Yusufzai)
+  - Ablative: `-taī̃ / -thū̃` (Hazara, Kashmir) vs. `-tah / -tō` (Swat)
+  - Locative: `-bichch / -mā̃` (Hazara) vs. `-mā` (Swat, Kashmir)
+- **Pronouns (1SG / 2SG / 3SG):** `hū̃ / tū̃ / ōh-wū`; oblique `mērā / tērā / us`; dative `mana` (Hazara/Swat) vs. `mīnā` (Kashmir).
+- **Verbal Inflections:**
+  - Past copula: `thō (m.sg), thī (f.sg), thā (m.pl), thī̃ (f.pl)`
+  - Future: `-gō / -gā / -gī` (`jāū̃gō`, `mārā̃gā`), with first-person plural hortative `-ā̃` (`karā̃`, `khā-lāī̃`)
+  - Conjunctive participle: stem + `-kē` (`uṭh-kē`, `dauṛ-kē`, `chā-kē`); Kashmir perfective suffix `-vī` (`āyō-vī hai`).

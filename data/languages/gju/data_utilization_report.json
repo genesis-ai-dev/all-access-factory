@@ -1,0 +1,24 @@
+{
+  "iso3": "gju",
+  "audited_at": "2026-12-07T02:40:42.738289+00:00",
+  "sources_total": 10,
+  "open_sources_discovered": 5,
+  "open_sources_extracted": 5,
+  "open_sources_pending": 0,
+  "reference_sources_discovered": 2,
+  "reference_sources_synthesized": 2,
+  "reference_sources_pending": 0,
+  "blocked_channels": 2,
+  "rejected_mismatches": 1,
+  "pending_source_ids": [],
+  "utilization_pct": 100.0,
+  "needs_enrichment": false,
+  "counts": {
+    "open_scripture_verses": 66,
+    "open_parallel_pairs": 126,
+    "open_lexicon_entries": 79,
+    "research_glossary_entries": 37205,
+    "cloning_guard_sentences": 2650,
+    "grammar_dossier_chars": 6010
+  }
+}

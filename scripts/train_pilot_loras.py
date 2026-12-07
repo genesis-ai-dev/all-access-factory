@@ -106,6 +106,7 @@ def train_one_lora(
     lr: float = 2e-4,
     max_seq_len: int = 768,
     seed: int = 42,
+    step_cb: Any = None,
 ) -> Path:
     t0 = time.time()
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -217,6 +218,11 @@ def train_one_lora(
                 f"  [{direction}] step {step:4d}/{steps} | loss={avg_l:.4f} | lr={cur_lr:.2e} | peak_vram={vram_gb:.2f} GB | {elapsed:.0f}s",
                 flush=True,
             )
+            if step_cb is not None and (step % 50 == 0 or step == steps):
+                try:
+                    step_cb(step, steps, avg_l, elapsed)
+                except Exception:
+                    pass
 
     peft_dir = out_dir / f"peft_{direction}"
     model.save_pretrained(str(peft_dir))
@@ -290,7 +296,22 @@ def main() -> None:
         print(f"Materializing forward training prompts ({lang_meta['sister_name']} -> {lang_meta['name']})...", flush=True)
         fwd_ex = build_training_examples(train_rows, "fwd", fwd_ret, ibm1, lang_meta, k_shot=5)
         t_dir = time.time()
-        fwd_gguf = train_one_lora(iso, "fwd", fwd_ex, out_dir, steps=args.fwd_steps)
+
+        def _fwd_cb(step: int, total: int, avg_l: float, elapsed: float) -> None:
+            if not args.sync_hub:
+                return
+            pct = 45.0 + 7.0 * (step / max(total, 1))
+            heartbeat_agent(current_iso3=iso, current_task=f"Training FWD QLoRA ({step}/{total}, loss={avg_l:.2f})", status="active")
+            push_language_progress(
+                iso,
+                stage="training_qlora",
+                status="active",
+                progress_pct=round(pct, 1),
+                elapsed_gpu_hours=round(elapsed / 3600.0, 2),
+                summary=f"Training {lang_meta['name']} ({iso}) FWD QLoRA step {step}/{total} (loss={avg_l:.3f}).",
+            )
+
+        fwd_gguf = train_one_lora(iso, "fwd", fwd_ex, out_dir, steps=args.fwd_steps, step_cb=_fwd_cb)
         if args.sync_hub:
             push_language_progress(
                 iso,
@@ -313,7 +334,22 @@ def main() -> None:
         print("Materializing BLIND reverse back-translation prompts...", flush=True)
         rev_ex = build_training_examples(train_rows, "rev", rev_ret, None, lang_meta, k_shot=5)
         t_dir = time.time()
-        rev_gguf = train_one_lora(iso, "rev", rev_ex, out_dir, steps=args.rev_steps)
+
+        def _rev_cb(step: int, total: int, avg_l: float, elapsed: float) -> None:
+            if not args.sync_hub:
+                return
+            pct = 52.0 + 6.0 * (step / max(total, 1))
+            heartbeat_agent(current_iso3=iso, current_task=f"Training REV QLoRA ({step}/{total}, loss={avg_l:.2f})", status="active")
+            push_language_progress(
+                iso,
+                stage="training_qlora",
+                status="active",
+                progress_pct=round(pct, 1),
+                elapsed_gpu_hours=round(elapsed / 3600.0, 2),
+                summary=f"Training {lang_meta['name']} ({iso}) REV QLoRA step {step}/{total} (loss={avg_l:.3f}).",
+            )
+
+        rev_gguf = train_one_lora(iso, "rev", rev_ex, out_dir, steps=args.rev_steps, step_cb=_rev_cb)
         if args.sync_hub:
             push_language_progress(
                 iso,
