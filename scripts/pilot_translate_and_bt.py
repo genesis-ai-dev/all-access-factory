@@ -18,12 +18,14 @@ import subprocess
 import sys
 import time
 import urllib.request
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from mgh_prompt_engine import (
+from rosetta_hub_client import heartbeat_agent, log_trace, push_language_progress, resolve_lang_meta
+from rosetta_prompt_engine import (
     AQU2727Retriever,
     StatisticalSubwordIBM1,
     build_forward_prompt,
@@ -36,8 +38,43 @@ LLAMA_SERVER = Path("/home/clear/bin/prism-llama/llama-server")
 BASE_GGUF = ROOT / "runs" / "mgh_pilot" / "checkpoints" / "qwen3_4b_q4_k_m.gguf"
 
 
+def _char_ngrams(text: str, n: int) -> Counter[str]:
+    s = re.sub(r"\s+", " ", norm_nfc(text).strip())
+    if len(s) < n:
+        return Counter()
+    return Counter(s[i : i + n] for i in range(len(s) - n + 1))
+
+
+def compute_chrf_score(hyps: list[str], refs: list[str], max_n: int = 6, beta: float = 2.0) -> float:
+    """Pure-Python corpus chrF score (0-100 scale) with zero external dependencies."""
+    if not hyps or len(hyps) != len(refs):
+        return 0.0
+    beta2 = beta * beta
+    n_scores: list[float] = []
+    for n in range(1, max_n + 1):
+        matches = 0
+        hyp_total = 0
+        ref_total = 0
+        for h, r in zip(hyps, refs):
+            hc = _char_ngrams(h, n)
+            rc = _char_ngrams(r, n)
+            hyp_total += sum(hc.values())
+            ref_total += sum(rc.values())
+            for g, cnt in hc.items():
+                if g in rc:
+                    matches += min(cnt, rc[g])
+        prec = matches / hyp_total if hyp_total else 0.0
+        rec = matches / ref_total if ref_total else 0.0
+        if prec + rec == 0.0:
+            n_scores.append(0.0)
+        else:
+            f = (1.0 + beta2) * prec * rec / (beta2 * prec + rec)
+            n_scores.append(f)
+    return round(100.0 * sum(n_scores) / len(n_scores), 2)
+
+
 class LlamaServerContext:
-    def __init__(self, lora_gguf: Path, port: int = 18081, parallel: int = 8, gpu: str = "1"):
+    def __init__(self, lora_gguf: Path | None, port: int = 18081, parallel: int = 8, gpu: str = "1"):
         self.lora_gguf = lora_gguf
         self.port = port
         self.parallel = parallel
@@ -51,7 +88,6 @@ class LlamaServerContext:
         cmd = [
             str(LLAMA_SERVER),
             "--model", str(BASE_GGUF),
-            "--lora", str(self.lora_gguf),
             "--host", "127.0.0.1",
             "--port", str(self.port),
             "--n-gpu-layers", "99",
@@ -60,7 +96,12 @@ class LlamaServerContext:
             "--flash-attn", "on",
             "--cont-batching",
         ]
-        log_path = self.lora_gguf.parent / f"llama_server_{self.port}.log"
+        if self.lora_gguf is not None:
+            cmd.extend(["--lora", str(self.lora_gguf)])
+        log_dir = self.lora_gguf.parent if self.lora_gguf is not None else (ROOT / "runs")
+        log_dir.mkdir(parents=True, exist_ok=True)
+        log_path = log_dir / f"llama_server_{self.port}.log"
+        label = self.lora_gguf.name if self.lora_gguf is not None else f"base:{BASE_GGUF.name}"
         self._log_f = log_path.open("wb")
         self.proc = subprocess.Popen(cmd, env=env, stdout=self._log_f, stderr=subprocess.STDOUT)
         url = f"http://127.0.0.1:{self.port}/health"
@@ -71,7 +112,7 @@ class LlamaServerContext:
             try:
                 with urllib.request.urlopen(url, timeout=2) as r:
                     if r.status == 200:
-                        print(f"  [OK] llama-server ready on :{self.port} with {self.lora_gguf.name} ({time.time()-t0:.1f}s)", flush=True)
+                        print(f"  [OK] llama-server ready on :{self.port} (GPU {self.gpu}) with {label} ({time.time()-t0:.1f}s)", flush=True)
                         return self
             except Exception:
                 time.sleep(1.0)
@@ -131,24 +172,29 @@ class LlamaServerContext:
             self._log_f.close()
 
 
-def load_canonical_pivots() -> tuple[list[str], dict[str, str], dict[str, str]]:
+def load_canonical_pivots(sister_pivot: str = "swh-swhulb") -> tuple[list[str], dict[str, str], dict[str, str]]:
     vrefs = (ROOT / "data" / "catalogs" / "vref.txt").read_text(encoding="utf-8").splitlines()
     eng_lines = (ROOT / "data" / "pivots" / "eng-engULB.txt").read_text(encoding="utf-8").splitlines()
-    swh_lines = (ROOT / "data" / "pivots" / "swh-swhulb.txt").read_text(encoding="utf-8").splitlines()
+    sister_path = ROOT / "data" / "pivots" / f"{sister_pivot}.txt"
+    if not sister_path.exists():
+        sister_path = ROOT / "data" / "pivots" / "eng-engULB.txt"
+    sister_lines = sister_path.read_text(encoding="utf-8").splitlines()
     canon: list[str] = []
     eng_map: dict[str, str] = {}
-    swh_map: dict[str, str] = {}
-    for v, e, s in zip(vrefs, eng_lines, swh_lines):
+    sister_map: dict[str, str] = {}
+    for v, e, s in zip(vrefs, eng_lines, sister_lines):
         e = norm_nfc(e)
         s = norm_nfc(s)
         if e:
             canon.append(v.strip())
             eng_map[v.strip()] = e
-            swh_map[v.strip()] = s
-    return canon, eng_map, swh_map
+            sister_map[v.strip()] = s
+    return canon, eng_map, sister_map
 
 
-def run_eval_test(iso: str, run_dir: Path, port: int, parallel: int) -> None:
+def run_eval_test(iso: str, run_dir: Path, port: int, parallel: int, gpu: str = "1", sync_hub: bool = False) -> None:
+    lang_meta = resolve_lang_meta(iso)
+    run_dir.mkdir(parents=True, exist_ok=True)
     train_rows = [json.loads(l) for l in (ROOT / "data/languages" / iso / "splits/train.jsonl").read_text().splitlines() if l.strip()]
     test_rows = [json.loads(l) for l in (ROOT / "data/languages" / iso / "splits/test.jsonl").read_text().splitlines() if l.strip()]
 
@@ -159,17 +205,31 @@ def run_eval_test(iso: str, run_dir: Path, port: int, parallel: int) -> None:
     fwd_gguf = run_dir / "checkpoints" / f"{iso}_fwd.gguf"
     rev_gguf = run_dir / "checkpoints" / f"{iso}_rev.gguf"
 
-    print(f"\n=== Zero-Leakage Held-Out Eval on {len(test_rows)} verses (37 chapters: OT GEN + NT) ===", flush=True)
-    # 1. Forward translate all 1,028 held-out test verses
+    print(f"\n=== Zero-Leakage Held-Out Eval on {len(test_rows)} verses for {lang_meta['name']} ({iso}) ===", flush=True)
+    if sync_hub:
+        heartbeat_agent(current_iso3=iso, current_task=f"Running held-out eval ({len(test_rows)}v)", status="active")
+
+    # 1. Forward translate all held-out test verses
     fwd_prompts = []
     for r in test_rows:
         ex = fwd_ret.retrieve(r["source_en"], k=5)
         gloss = ibm1.glossary_hints(r["source_en"], max_terms=8)
-        fwd_prompts.append(build_forward_prompt(r["source_en"], r.get("source_sister", ""), ex, gloss))
+        fwd_prompts.append(
+            build_forward_prompt(
+                r["source_en"],
+                r.get("source_sister", ""),
+                ex,
+                gloss,
+                target_name=lang_meta["name"],
+                target_iso=iso,
+                sister_name=lang_meta["sister_name"],
+                sister_tag=lang_meta["sister_tag"],
+            )
+        )
 
-    hyp_mgh = [""] * len(test_rows)
+    hyp_tgt = [""] * len(test_rows)
     t0 = time.time()
-    with LlamaServerContext(fwd_gguf, port=port, parallel=parallel) as srv:
+    with LlamaServerContext(fwd_gguf, port=port, parallel=parallel, gpu=gpu) as srv:
         with ThreadPoolExecutor(max_workers=parallel) as pool:
             futs = {
                 pool.submit(srv.complete, p, stop=["</translation>", "\n"], max_tokens=180, temperature=0.0): i
@@ -178,22 +238,22 @@ def run_eval_test(iso: str, run_dir: Path, port: int, parallel: int) -> None:
             done = 0
             for f in as_completed(futs):
                 i = futs[f]
-                hyp_mgh[i] = f.result()
+                hyp_tgt[i] = f.result()
                 done += 1
                 if done % 200 == 0 or done == len(test_rows):
                     print(f"  [eval-fwd] {done}/{len(test_rows)} ({done/max(time.time()-t0,0.1):.1f} v/s)", flush=True)
 
-    # 2. Blind reverse back-translate BOTH human gold MGH AND AI hyp MGH!
+    # 2. Blind reverse back-translate BOTH human gold AND AI hyp!
     bt_gold = [""] * len(test_rows)
     bt_hyp = [""] * len(test_rows)
     t1 = time.time()
-    with LlamaServerContext(rev_gguf, port=port, parallel=parallel) as srv:
+    with LlamaServerContext(rev_gguf, port=port, parallel=parallel, gpu=gpu) as srv:
         jobs: list[tuple[str, int, str]] = []
         for i, r in enumerate(test_rows):
             ex_g = rev_ret.retrieve(r["target"], k=5)
-            jobs.append(("gold", i, build_reverse_prompt(r["target"], ex_g)))
-            ex_h = rev_ret.retrieve(hyp_mgh[i], k=5)
-            jobs.append(("hyp", i, build_reverse_prompt(hyp_mgh[i], ex_h)))
+            jobs.append(("gold", i, build_reverse_prompt(r["target"], ex_g, target_name=lang_meta["name"], target_iso=iso)))
+            ex_h = rev_ret.retrieve(hyp_tgt[i], k=5)
+            jobs.append(("hyp", i, build_reverse_prompt(hyp_tgt[i], ex_h, target_name=lang_meta["name"], target_iso=iso)))
 
         with ThreadPoolExecutor(max_workers=parallel) as pool:
             futs = {
@@ -211,36 +271,82 @@ def run_eval_test(iso: str, run_dir: Path, port: int, parallel: int) -> None:
                 if done % 400 == 0 or done == len(jobs):
                     print(f"  [eval-rev-bt] {done}/{len(jobs)} ({done/max(time.time()-t1,0.1):.1f} v/s)", flush=True)
 
-    out_path = run_dir / "eval_test_1028.jsonl"
+    gold_refs = [r["target"] for r in test_rows]
+    en_refs = [r["source_en"] for r in test_rows]
+    fwd_chrf = compute_chrf_score(hyp_tgt, gold_refs)
+    bt_gold_chrf = compute_chrf_score(bt_gold, en_refs)
+    bt_hyp_chrf = compute_chrf_score(bt_hyp, en_refs)
+
+    out_path = run_dir / f"eval_test_{len(test_rows)}.jsonl"
     with out_path.open("w", encoding="utf-8") as f:
         for i, r in enumerate(test_rows):
             stat_gold = ibm1.literal_backtranslate(r["target"])
-            stat_hyp = ibm1.literal_backtranslate(hyp_mgh[i])
+            stat_hyp = ibm1.literal_backtranslate(hyp_tgt[i])
             rec = {
                 "vref": r["vref"],
                 "book": r.get("book", r["vref"].split()[0]),
                 "source_en": r["source_en"],
                 "source_sister": r.get("source_sister", ""),
-                "gold_mgh": r["target"],
-                "hyp_mgh": hyp_mgh[i],
+                "gold_target": r["target"],
+                "hyp_target": hyp_tgt[i],
+                f"gold_{iso}": r["target"],
+                f"hyp_{iso}": hyp_tgt[i],
                 "bt_gold_en": bt_gold[i],
                 "bt_hyp_en": bt_hyp[i],
                 "stat_bt_gold": stat_gold["literal_en"],
                 "stat_bt_hyp": stat_hyp["literal_en"],
             }
             f.write(json.dumps(rec, ensure_ascii=False) + "\n")
-    print(f"Saved held-out eval receipts -> {out_path}", flush=True)
+    summary_path = run_dir / "eval_summary.json"
+    summary_data = {
+        "iso3": iso,
+        "test_verses": len(test_rows),
+        "heldout_chrf": fwd_chrf,
+        "bt_gold_en_chrf": bt_gold_chrf,
+        "bt_hyp_en_chrf": bt_hyp_chrf,
+    }
+    summary_path.write_text(json.dumps(summary_data, indent=2), encoding="utf-8")
+    print(f"Saved held-out eval receipts -> {out_path} (heldout chrF={fwd_chrf}, BT hyp->EN chrF={bt_hyp_chrf})", flush=True)
+
+    if sync_hub:
+        samples = [
+            {
+                "vref": test_rows[idx]["vref"],
+                "en": test_rows[idx]["source_en"],
+                "gold": test_rows[idx]["target"],
+                "target": hyp_tgt[idx],
+                "bt": bt_hyp[idx],
+            }
+            for idx in range(min(3, len(test_rows)))
+        ]
+        push_language_progress(
+            iso,
+            stage="eval_complete",
+            status="active",
+            progress_pct=62.0,
+            heldout_chrf=fwd_chrf,
+            summary=f"Zero-leakage held-out eval on {len(test_rows)} verses: chrF={fwd_chrf:.2f} (BT chrF={bt_hyp_chrf:.2f}).",
+        )
+        log_trace(
+            stage="qa",
+            action="heldout_eval",
+            iso3=iso,
+            status="ok",
+            duration_ms=int((time.time() - t0) * 1000),
+            summary=f"Held-out eval {iso}: chrF={fwd_chrf:.2f} over {len(test_rows)} verses",
+            payload={**summary_data, "sample_verses": samples},
+        )
 
 
-def run_draft_ot(iso: str, run_dir: Path, port: int, parallel: int) -> None:
-    # For production OT drafting, use ALL 9,535 human gold verses as retrieval & glossary pool!
-    # (The LoRA itself was trained strictly on train.jsonl; using full human retrieval pool maximizes OT lexical coverage.)
+def run_draft_ot(iso: str, run_dir: Path, port: int, parallel: int, gpu: str = "1", sync_hub: bool = False) -> None:
+    lang_meta = resolve_lang_meta(iso)
+    run_dir.mkdir(parents=True, exist_ok=True)
     human_rows = [json.loads(l) for l in (ROOT / "data/languages" / iso / "seed_scripture.jsonl").read_text().splitlines() if l.strip()]
     human_by_vref = {r["vref"]: r["target"] for r in human_rows}
-    canon_vrefs, eng_map, swh_map = load_canonical_pivots()
+    canon_vrefs, eng_map, sister_map = load_canonical_pivots(lang_meta["sister_pivot"])
 
     missing_vrefs = [v for v in canon_vrefs if v not in human_by_vref]
-    print(f"\n=== Drafting {len(missing_vrefs):,} missing OT verses to complete {len(canon_vrefs):,}-verse {iso} Whole Bible ===", flush=True)
+    print(f"\n=== Drafting {len(missing_vrefs):,} missing verses to complete {len(canon_vrefs):,}-verse {lang_meta['name']} ({iso}) Whole Bible ===", flush=True)
 
     fwd_ret = AQU2727Retriever(human_rows, key_field="source_en")
     ibm1 = StatisticalSubwordIBM1(n_iter=4).fit([r["source_en"] for r in human_rows], [r["target"] for r in human_rows])
@@ -252,13 +358,16 @@ def run_draft_ot(iso: str, run_dir: Path, port: int, parallel: int) -> None:
         for ln in ckpt_path.read_text(encoding="utf-8").splitlines():
             if ln.strip():
                 r = json.loads(ln)
-                done_map[r["vref"]] = r["mgh"]
+                done_map[r["vref"]] = r.get("target") or r.get(iso) or r.get("mgh") or ""
         print(f"  Resuming from checkpoint: {len(done_map):,} already drafted.", flush=True)
+
+    if sync_hub:
+        heartbeat_agent(current_iso3=iso, current_task=f"Drafting Whole Bible ({len(done_map):,}/{len(missing_vrefs):,})", status="active")
 
     todo = [v for v in missing_vrefs if v not in done_map]
     if todo:
         t0 = time.time()
-        with LlamaServerContext(fwd_gguf, port=port, parallel=parallel) as srv:
+        with LlamaServerContext(fwd_gguf, port=port, parallel=parallel, gpu=gpu) as srv:
             # Process in book/chunk batches of 400 for clean resumable checkpoints
             batch_size = 400
             with ckpt_path.open("a", encoding="utf-8") as ckpt_f:
@@ -267,10 +376,24 @@ def run_draft_ot(iso: str, run_dir: Path, port: int, parallel: int) -> None:
                     prompts = []
                     for vr in chunk:
                         en = eng_map[vr]
-                        swh = swh_map.get(vr, "")
+                        sis = sister_map.get(vr, "")
                         ex = fwd_ret.retrieve(en, k=5)
                         gloss = ibm1.glossary_hints(en, max_terms=8)
-                        prompts.append((vr, build_forward_prompt(en, swh, ex, gloss)))
+                        prompts.append(
+                            (
+                                vr,
+                                build_forward_prompt(
+                                    en,
+                                    sis,
+                                    ex,
+                                    gloss,
+                                    target_name=lang_meta["name"],
+                                    target_iso=iso,
+                                    sister_name=lang_meta["sister_name"],
+                                    sister_tag=lang_meta["sister_tag"],
+                                ),
+                            )
+                        )
 
                     with ThreadPoolExecutor(max_workers=parallel) as pool:
                         futs = {
@@ -281,38 +404,73 @@ def run_draft_ot(iso: str, run_dir: Path, port: int, parallel: int) -> None:
                             vr = futs[f]
                             txt = f.result()
                             done_map[vr] = txt
-                            ckpt_f.write(json.dumps({"vref": vr, "mgh": txt}, ensure_ascii=False) + "\n")
+                            ckpt_f.write(json.dumps({"vref": vr, "target": txt, iso: txt}, ensure_ascii=False) + "\n")
                     ckpt_f.flush()
                     completed = start + len(chunk)
-                    rate = completed / max(time.time() - t0, 0.1)
+                    elapsed_s = max(time.time() - t0, 0.1)
+                    rate = completed / elapsed_s
                     eta_min = (len(todo) - completed) / max(rate, 0.1) / 60.0
                     print(
                         f"  [draft-ot] {len(done_map):,}/{len(missing_vrefs):,} ({rate:.1f} v/s, ETA {eta_min:.1f} min, last={chunk[-1]})",
                         flush=True,
                     )
+                    if sync_hub:
+                        pct = 62.0 + 23.0 * (len(done_map) / max(len(missing_vrefs), 1))
+                        heartbeat_agent(
+                            current_iso3=iso,
+                            current_task=f"Drafting verses ({len(done_map):,}/{len(missing_vrefs):,}, last {chunk[-1]})",
+                            status="active",
+                        )
+                        push_language_progress(
+                            iso,
+                            stage="drafting_bible",
+                            status="active",
+                            progress_pct=round(min(85.0, pct), 1),
+                            verses_human_spine=len(human_by_vref),
+                            verses_ai_drafted=len(done_map),
+                            verses_per_hour=round(rate * 3600.0, 1),
+                            summary=f"Drafting {lang_meta['name']} ({iso}) Whole Bible: {len(done_map):,}/{len(missing_vrefs):,} AI verses ({rate:.1f} v/s, last={chunk[-1]}).",
+                        )
+                        sample_vrefs = chunk[:3]
+                        log_trace(
+                            stage="draft",
+                            action="draft_batch",
+                            iso3=iso,
+                            status="running",
+                            verses_delta=len(chunk),
+                            summary=f"Drafted {len(done_map):,}/{len(missing_vrefs):,} {iso} verses (last={chunk[-1]})",
+                            payload={
+                                "sample_verses": [
+                                    {"vref": svr, "en": eng_map.get(svr, ""), "target": done_map.get(svr, "")}
+                                    for svr in sample_vrefs
+                                ]
+                            },
+                        )
 
-    # Assemble unified 30,952-verse whole_bible_v1.jsonl
+    # Assemble unified whole_bible_v1.jsonl
     out_path = run_dir / "whole_bible_v1.jsonl"
     with out_path.open("w", encoding="utf-8") as f:
         for vr in canon_vrefs:
             if vr in human_by_vref:
-                mgh_txt = human_by_vref[vr]
+                tgt_txt = human_by_vref[vr]
                 prov = "human_open_ebible"
             else:
-                mgh_txt = done_map.get(vr, "")
+                tgt_txt = done_map.get(vr, "")
                 prov = "ai_draft_v1"
             f.write(json.dumps({
                 "vref": vr,
                 "book": vr.split()[0],
                 "source_en": eng_map[vr],
-                "source_swh": swh_map.get(vr, ""),
-                "mgh": mgh_txt,
+                "source_sister": sister_map.get(vr, ""),
+                "target": tgt_txt,
+                iso: tgt_txt,
                 "provenance": prov,
             }, ensure_ascii=False) + "\n")
     print(f"Assembled complete {len(canon_vrefs):,}-verse Whole Bible -> {out_path}", flush=True)
 
 
-def run_backtranslate_all(iso: str, run_dir: Path, port: int, parallel: int) -> None:
+def run_backtranslate_all(iso: str, run_dir: Path, port: int, parallel: int, gpu: str = "1", sync_hub: bool = False) -> None:
+    lang_meta = resolve_lang_meta(iso)
     wb_path = run_dir / "whole_bible_v1.jsonl"
     rows = [json.loads(l) for l in wb_path.read_text(encoding="utf-8").splitlines() if l.strip()]
     human_rows = [json.loads(l) for l in (ROOT / "data/languages" / iso / "seed_scripture.jsonl").read_text().splitlines() if l.strip()]
@@ -333,7 +491,7 @@ def run_backtranslate_all(iso: str, run_dir: Path, port: int, parallel: int) -> 
     print(f"\n=== Blind Reverse Back-Translation (ZERO vref) on {len(todo):,} / {len(rows):,} verses ===", flush=True)
     if todo:
         t0 = time.time()
-        with LlamaServerContext(rev_gguf, port=port, parallel=parallel) as srv:
+        with LlamaServerContext(rev_gguf, port=port, parallel=parallel, gpu=gpu) as srv:
             batch_size = 500
             with ckpt_path.open("a", encoding="utf-8") as ckpt_f:
                 for start in range(0, len(todo), batch_size):
@@ -342,8 +500,9 @@ def run_backtranslate_all(iso: str, run_dir: Path, port: int, parallel: int) -> 
                     for r in chunk:
                         vr = r["vref"]
                         chap = vr.split(":")[0]
-                        ex = rev_ret.retrieve(r["mgh"], k=5, exclude_vref=vr, exclude_chapter=chap)
-                        prompts.append((vr, build_reverse_prompt(r["mgh"], ex)))
+                        tgt_val = r.get("target") or r.get(iso) or r.get("mgh") or ""
+                        ex = rev_ret.retrieve(tgt_val, k=5, exclude_vref=vr, exclude_chapter=chap)
+                        prompts.append((vr, build_reverse_prompt(tgt_val, ex, target_name=lang_meta["name"], target_iso=iso)))
 
                     with ThreadPoolExecutor(max_workers=parallel) as pool:
                         futs = {
@@ -363,6 +522,21 @@ def run_backtranslate_all(iso: str, run_dir: Path, port: int, parallel: int) -> 
                         f"  [bt-all] {len(bt_map):,}/{len(rows):,} ({rate:.1f} v/s, ETA {eta_min:.1f} min, last={chunk[-1]['vref']})",
                         flush=True,
                     )
+                    if sync_hub:
+                        pct = 85.0 + 10.0 * (len(bt_map) / max(len(rows), 1))
+                        heartbeat_agent(
+                            current_iso3=iso,
+                            current_task=f"Blind back-translation ({len(bt_map):,}/{len(rows):,})",
+                            status="active",
+                        )
+                        push_language_progress(
+                            iso,
+                            stage="backtranslating_qa",
+                            status="active",
+                            progress_pct=round(min(95.0, pct), 1),
+                            verses_per_hour=round(rate * 3600.0, 1),
+                            summary=f"Blind back-translating {lang_meta['name']} ({iso}): {len(bt_map):,}/{len(rows):,} verses ({rate:.1f} v/s).",
+                        )
 
     out_path = run_dir / "whole_bible_v1_bt.jsonl"
     with out_path.open("w", encoding="utf-8") as f:
@@ -376,17 +550,22 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--iso", default="mgh")
     ap.add_argument("--mode", choices=["eval-test", "draft-ot", "backtranslate-all"], required=True)
-    ap.add_argument("--run-dir", type=Path, default=ROOT / "runs" / "mgh_pilot")
+    ap.add_argument("--run-dir", type=Path, default=None)
     ap.add_argument("--port", type=int, default=18081)
     ap.add_argument("--parallel", type=int, default=8)
+    ap.add_argument("--gpu", default="1")
+    ap.add_argument("--sync-hub", action="store_true")
     args = ap.parse_args()
 
+    iso = args.iso.strip().lower()
+    run_dir = args.run_dir or (ROOT / "runs" / f"{iso}_pilot")
+
     if args.mode == "eval-test":
-        run_eval_test(args.iso, args.run_dir, args.port, args.parallel)
+        run_eval_test(iso, run_dir, args.port, args.parallel, gpu=args.gpu, sync_hub=args.sync_hub)
     elif args.mode == "draft-ot":
-        run_draft_ot(args.iso, args.run_dir, args.port, args.parallel)
+        run_draft_ot(iso, run_dir, args.port, args.parallel, gpu=args.gpu, sync_hub=args.sync_hub)
     elif args.mode == "backtranslate-all":
-        run_backtranslate_all(args.iso, args.run_dir, args.port, args.parallel)
+        run_backtranslate_all(iso, run_dir, args.port, args.parallel, gpu=args.gpu, sync_hub=args.sync_hub)
 
 
 if __name__ == "__main__":

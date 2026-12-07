@@ -21,6 +21,11 @@ import time
 from pathlib import Path
 from typing import Any
 
+if "--gpu" in sys.argv:
+    _gi = sys.argv.index("--gpu")
+    if _gi + 1 < len(sys.argv):
+        os.environ["CUDA_VISIBLE_DEVICES"] = sys.argv[_gi + 1]
+
 import torch
 if not hasattr(torch.nn.Module, "set_submodule"):
     def _set_submodule(self: torch.nn.Module, target: str, module: torch.nn.Module) -> None:
@@ -33,7 +38,8 @@ from peft import LoraConfig, get_peft_model, prepare_model_for_kbit_training
 from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from mgh_prompt_engine import (
+from rosetta_hub_client import heartbeat_agent, log_trace, push_language_progress, resolve_lang_meta
+from rosetta_prompt_engine import (
     AQU2727Retriever,
     StatisticalSubwordIBM1,
     build_forward_prompt,
@@ -51,26 +57,46 @@ def build_training_examples(
     direction: str,
     retriever: AQU2727Retriever,
     ibm1: StatisticalSubwordIBM1 | None,
+    lang_meta: dict[str, Any],
     k_shot: int = 5,
 ) -> list[tuple[str, str]]:
     examples: list[tuple[str, str]] = []
+    target_name = lang_meta["name"]
+    target_iso = lang_meta["iso3"]
+    sister_name = lang_meta["sister_name"]
+    sister_tag = lang_meta["sister_tag"]
     for r in train_rows:
         vr = r.get("vref", "")
         chap = vr.split(":")[0] if vr else None
         if direction == "fwd":
             ex = retriever.retrieve(r["source_en"], k=k_shot, exclude_vref=vr, exclude_chapter=chap)
             gloss = ibm1.glossary_hints(r["source_en"], max_terms=8) if ibm1 else []
-            prompt = build_forward_prompt(r["source_en"], r.get("source_sister", ""), ex, gloss)
+            prompt = build_forward_prompt(
+                r["source_en"],
+                r.get("source_sister", ""),
+                ex,
+                gloss,
+                target_name=target_name,
+                target_iso=target_iso,
+                sister_name=sister_name,
+                sister_tag=sister_tag,
+            )
             completion = norm_nfc(r["target"]) + "</translation>"
         else:
             ex = retriever.retrieve(r["target"], k=k_shot, exclude_vref=vr, exclude_chapter=chap)
-            prompt = build_reverse_prompt(r["target"], ex)
+            prompt = build_reverse_prompt(
+                r["target"],
+                ex,
+                target_name=target_name,
+                target_iso=target_iso,
+            )
             completion = norm_nfc(r["source_en"]) + "</english>"
         examples.append((prompt, completion))
     return examples
 
 
 def train_one_lora(
+    iso: str,
     direction: str,
     examples: list[tuple[str, str]],
     out_dir: Path,
@@ -203,7 +229,7 @@ def train_one_lora(
     torch.cuda.empty_cache()
 
     # Convert PEFT LoRA -> GGUF LoRA for llama-server!
-    gguf_out = out_dir / f"mgh_{direction}.gguf"
+    gguf_out = out_dir / f"{iso}_{direction}.gguf"
     env = os.environ.copy()
     env["PYTHONPATH"] = "/home/clear/llama.cpp/gguf-py:" + env.get("PYTHONPATH", "")
     cmd = [
@@ -226,12 +252,29 @@ def main() -> None:
     ap.add_argument("--fwd-steps", type=int, default=450)
     ap.add_argument("--rev-steps", type=int, default=350)
     ap.add_argument("--direction", choices=["both", "fwd", "rev"], default="both")
-    ap.add_argument("--out-dir", type=Path, default=ROOT / "runs" / "mgh_pilot" / "checkpoints")
+    ap.add_argument("--out-dir", type=Path, default=None)
+    ap.add_argument("--gpu", default=None, help="CUDA device id (sets CUDA_VISIBLE_DEVICES)")
+    ap.add_argument("--sync-hub", action="store_true", help="Stream live training progress to ai.frontierrnd.com")
     args = ap.parse_args()
 
-    train_path = ROOT / "data" / "languages" / args.iso / "splits" / "train.jsonl"
+    iso = args.iso.strip().lower()
+    out_dir = args.out_dir or (ROOT / "runs" / f"{iso}_pilot" / "checkpoints")
+    lang_meta = resolve_lang_meta(iso)
+
+    train_path = ROOT / "data" / "languages" / iso / "splits" / "train.jsonl"
     train_rows = [json.loads(ln) for ln in train_path.read_text(encoding="utf-8").splitlines() if ln.strip()]
-    print(f"Loaded {len(train_rows):,} strictly zero-leakage training verses from {train_path}", flush=True)
+    print(f"Loaded {len(train_rows):,} strictly zero-leakage training verses for {lang_meta['name']} ({iso}) from {train_path}", flush=True)
+
+    if args.sync_hub:
+        heartbeat_agent(current_iso3=iso, current_task=f"Training QLoRA ({args.direction}) on GPU", status="active")
+        push_language_progress(
+            iso,
+            stage="training_qlora",
+            status="active",
+            progress_pct=45.0,
+            verses_human_spine=len(train_rows),
+            summary=f"Training {lang_meta['name']} ({iso}) QLoRA ({args.direction}) on {len(train_rows):,} train pairs.",
+        )
 
     print("Fitting AQU-2727 retrievers + StatisticalSubwordIBM1 strictly on train.jsonl...", flush=True)
     t_fit = time.time()
@@ -244,14 +287,50 @@ def main() -> None:
     print(f"  Fitted retrievers + IBM1 in {time.time() - t_fit:.1f}s", flush=True)
 
     if args.direction in ("both", "fwd"):
-        print("Materializing forward training prompts...", flush=True)
-        fwd_ex = build_training_examples(train_rows, "fwd", fwd_ret, ibm1, k_shot=5)
-        train_one_lora("fwd", fwd_ex, args.out_dir, steps=args.fwd_steps)
+        print(f"Materializing forward training prompts ({lang_meta['sister_name']} -> {lang_meta['name']})...", flush=True)
+        fwd_ex = build_training_examples(train_rows, "fwd", fwd_ret, ibm1, lang_meta, k_shot=5)
+        t_dir = time.time()
+        fwd_gguf = train_one_lora(iso, "fwd", fwd_ex, out_dir, steps=args.fwd_steps)
+        if args.sync_hub:
+            push_language_progress(
+                iso,
+                stage="training_qlora",
+                status="active",
+                progress_pct=52.0,
+                summary=f"Forward QLoRA ready for {lang_meta['name']} ({iso}) ({fwd_gguf.name}).",
+            )
+            log_trace(
+                stage="train_lora",
+                action="train_fwd_qlora",
+                iso3=iso,
+                status="ok",
+                duration_ms=int((time.time() - t_dir) * 1000),
+                summary=f"Trained {iso} forward QLoRA ({args.fwd_steps} steps on {len(train_rows):,} train pairs)",
+                payload={"gguf": fwd_gguf.name, "steps": args.fwd_steps, "train_pairs": len(train_rows)},
+            )
 
     if args.direction in ("both", "rev"):
         print("Materializing BLIND reverse back-translation prompts...", flush=True)
-        rev_ex = build_training_examples(train_rows, "rev", rev_ret, None, k_shot=5)
-        train_one_lora("rev", rev_ex, args.out_dir, steps=args.rev_steps)
+        rev_ex = build_training_examples(train_rows, "rev", rev_ret, None, lang_meta, k_shot=5)
+        t_dir = time.time()
+        rev_gguf = train_one_lora(iso, "rev", rev_ex, out_dir, steps=args.rev_steps)
+        if args.sync_hub:
+            push_language_progress(
+                iso,
+                stage="lora_ready",
+                status="active",
+                progress_pct=58.0,
+                summary=f"Dual QLoRAs ready for {lang_meta['name']} ({iso}); starting held-out eval & Whole-Bible drafting.",
+            )
+            log_trace(
+                stage="train_lora",
+                action="train_rev_qlora",
+                iso3=iso,
+                status="ok",
+                duration_ms=int((time.time() - t_dir) * 1000),
+                summary=f"Trained {iso} reverse QLoRA ({args.rev_steps} steps)",
+                payload={"gguf": rev_gguf.name, "steps": args.rev_steps, "train_pairs": len(train_rows)},
+            )
 
 
 if __name__ == "__main__":
