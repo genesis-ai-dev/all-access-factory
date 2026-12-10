@@ -1,0 +1,263 @@
+{
+  "model": "gemma-4-26b",
+  "base_url": "http://127.0.0.1:8080/v1",
+  "optimizer": "auto",
+  "arms": [
+    "baseline",
+    "dspy_rules",
+    "dspy_decomposed",
+    "dspy_compiled"
+  ],
+  "generated_at": "2026-12-07T21:51:18.490280+00:00",
+  "ebible_panel": {
+    "generated_at": "2026-12-07T22:21:33.527603+00:00",
+    "arms": {
+      "baseline": {
+        "macro_chrf_pp": 22.15,
+        "per_lang_mean_chrf_pp": {
+          "aii": 30.26,
+          "gaq": 19.31,
+          "kgk": 23.98,
+          "lif": 27.46,
+          "mpj": 17.06,
+          "tzo": 20.22,
+          "usa": 7.74,
+          "wbi": 31.14
+        },
+        "per_lang_corpus_chrf_pp": {
+          "aii": 28.94,
+          "gaq": 17.46,
+          "kgk": 17.32,
+          "lif": 24.24,
+          "mpj": 14.96,
+          "tzo": 20.09,
+          "usa": 7.36,
+          "wbi": 30.89
+        },
+        "failures": 0,
+        "total_units": 24,
+        "mean_latency_s": 4.75,
+        "mean_ibm1_recall": 0.756,
+        "cloning_violations": 0,
+        "repairs_triggered": 0
+      },
+      "dspy_rules": {
+        "macro_chrf_pp": 22.4,
+        "per_lang_mean_chrf_pp": {
+          "aii": 33.4,
+          "gaq": 24.81,
+          "kgk": 22.76,
+          "lif": 18.83,
+          "mpj": 11.18,
+          "tzo": 19.36,
+          "usa": 17.12,
+          "wbi": 31.73
+        },
+        "per_lang_corpus_chrf_pp": {
+          "aii": 31.56,
+          "gaq": 23.15,
+          "kgk": 19.15,
+          "lif": 16.71,
+          "mpj": 11.41,
+          "tzo": 19.05,
+          "usa": 15.34,
+          "wbi": 31.04
+        },
+        "failures": 0,
+        "total_units": 24,
+        "mean_latency_s": 4.68,
+        "mean_ibm1_recall": 0.788,
+        "cloning_violations": 0,
+        "repairs_triggered": 0
+      },
+      "dspy_decomposed": {
+        "macro_chrf_pp": 23.16,
+        "per_lang_mean_chrf_pp": {
+          "aii": 30.93,
+          "gaq": 22.37,
+          "kgk": 24.13,
+          "lif": 22.96,
+          "mpj": 15.11,
+          "tzo": 16.6,
+          "usa": 19.68,
+          "wbi": 33.51
+        },
+        "per_lang_corpus_chrf_pp": {
+          "aii": 29.34,
+          "gaq": 21.1,
+          "kgk": 19.53,
+          "lif": 20.47,
+          "mpj": 13.41,
+          "tzo": 16.01,
+          "usa": 19.16,
+          "wbi": 33.04
+        },
+        "failures": 0,
+        "total_units": 24,
+        "mean_latency_s": 9.15,
+        "mean_ibm1_recall": 0.821,
+        "cloning_violations": 0,
+        "repairs_triggered": 0
+      },
+      "dspy_compiled": {
+        "macro_chrf_pp": 22.57,
+        "per_lang_mean_chrf_pp": {
+          "aii": 28.88,
+          "gaq": 27.08,
+          "kgk": 26.6,
+          "lif": 18.83,
+          "mpj": 12.12,
+          "tzo": 19.36,
+          "usa": 15.93,
+          "wbi": 31.73
+        },
+        "per_lang_corpus_chrf_pp": {
+          "aii": 28.87,
+          "gaq": 26.58,
+          "kgk": 21.36,
+          "lif": 16.71,
+          "mpj": 11.67,
+          "tzo": 19.05,
+          "usa": 13.24,
+          "wbi": 31.04
+        },
+        "failures": 0,
+        "total_units": 24,
+        "mean_latency_s": 3.8,
+        "mean_ibm1_recall": 0.778,
+        "cloning_violations": 0,
+        "repairs_triggered": 0
+      }
+    },
+    "paired_vs_baseline": {
+      "dspy_rules": [
+        0.25,
+        -3.54,
+        3.57
+      ],
+      "dspy_decomposed": [
+        1.02,
+        -2.95,
+        4.52
+      ],
+      "dspy_compiled": [
+        0.42,
+        -3.74,
+        4.08
+      ]
+    },
+    "metric_parity_max_diff": 0.0,
+    "languages": {
+      "aii": {
+        "iso": "aii",
+        "language_name": "Assyrian Neo-Aramaic",
+        "target_script": "Syriac",
+        "n_train": 80,
+        "n_dev": 8,
+        "n_test": 3,
+        "n_rules_induced": 7,
+        "compiler_used": "gepa",
+        "compile_seconds": 100.6
+      },
+      "gaq": {
+        "iso": "gaq",
+        "language_name": "Gata'",
+        "target_script": "Odia",
+        "n_train": 73,
+        "n_dev": 0,
+        "n_test": 3,
+        "n_rules_induced": 7,
+        "compiler_used": "gepa",
+        "compile_seconds": 137.59
+      },
+      "kgk": {
+        "iso": "kgk",
+        "language_name": "Kaiw\u00e1",
+        "target_script": "Latin",
+        "n_train": 74,
+        "n_dev": 0,
+        "n_test": 3,
+        "n_rules_induced": 7,
+        "compiler_used": "gepa",
+        "compile_seconds": 121.77
+      },
+      "lif": {
+        "iso": "lif",
+        "language_name": "Limbu",
+        "target_script": "Devanagari",
+        "n_train": 76,
+        "n_dev": 0,
+        "n_test": 3,
+        "n_rules_induced": 7,
+        "compiler_used": "gepa",
+        "compile_seconds": 150.23
+      },
+      "mpj": {
+        "iso": "mpj",
+        "language_name": "Martu Wangka",
+        "target_script": "Latin",
+        "n_train": 59,
+        "n_dev": 0,
+        "n_test": 3,
+        "n_rules_induced": 7,
+        "compiler_used": "gepa",
+        "compile_seconds": 185.41
+      },
+      "tzo": {
+        "iso": "tzo",
+        "language_name": "Tzotzil",
+        "target_script": "Latin",
+        "n_train": 75,
+        "n_dev": 0,
+        "n_test": 3,
+        "n_rules_induced": 8,
+        "compiler_used": "gepa",
+        "compile_seconds": 141.03
+      },
+      "usa": {
+        "iso": "usa",
+        "language_name": "Usarufa",
+        "target_script": "Latin",
+        "n_train": 79,
+        "n_dev": 0,
+        "n_test": 3,
+        "n_rules_induced": 7,
+        "compiler_used": "gepa",
+        "compile_seconds": 180.97
+      },
+      "wbi": {
+        "iso": "wbi",
+        "language_name": "Vwanji",
+        "target_script": "Latin",
+        "n_train": 76,
+        "n_dev": 0,
+        "n_test": 3,
+        "n_rules_induced": 7,
+        "compiler_used": "gepa",
+        "compile_seconds": 164.75
+      }
+    },
+    "paired_vs_raw_luna": {
+      "baseline": [
+        -13.6,
+        -17.12,
+        -9.95
+      ],
+      "dspy_rules": [
+        -13.35,
+        -16.75,
+        -10.22
+      ],
+      "dspy_decomposed": [
+        -12.59,
+        -16.22,
+        -9.44
+      ],
+      "dspy_compiled": [
+        -13.18,
+        -17.01,
+        -9.6
+      ]
+    }
+  }
+}

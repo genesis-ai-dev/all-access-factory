@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "iso3": "anglish",
+  "name": "Anglish",
+  "aliases": [
+    "Anglish",
+    "Anglisc",
+    "Modern Anglish",
+    "Roots English",
+    "Pure English"
+  ],
+  "homonym_blocklist": [
+    "old english (ang) archaic morphology",
+    "mock-medieval pastiche"
+  ],
+  "dialects": [
+    "modern_anglish_heliand_deep_germanic"
+  ],
+  "scripts": [
+    "Latn"
+  ],
+  "accepted_loanwords": [
+    "frankincense",
+    "myrrh",
+    "magi",
+    "Hosanna",
+    "unclean spirit",
+    "Christ"
+  ],
+  "onomasticon_convention": "standard_english_proper_names_with_anglish_titles",
+  "register_status": "calibrated_to_aquilla",
+  "aquilla": {
+    "org_id": 8,
+    "org_name": "Ryder-test-2",
+    "project_id": "3c4a6438-b27e-44a4-b2dc-07299554950c",
+    "project_name": "Anglish Bible",
+    "source_lane_id": "ad7f316b",
+    "source_language": "Biblical Greek/Hebrew",
+    "target_lane_id": "86c4e1d7",
+    "target_language": "Anglish (modernized Anglo Saxon with no Greco-Roman roots)",
+    "files_count": 26,
+    "translated_cells_observed": 84,
+    "validated_cells_observed": 16,
+    "active_terms_count": 57
+  },
+  "pivots": [
+    "grc-sblgnt",
+    "eng-bsb",
+    "eng-engULB"
+  ],
+  "execution_backend": "cloud_agent_models_no_linux_gpu",
+  "publish_to_rosetta_hub": false,
+  "models": {
+    "draft_model": "cloud-agent-model",
+    "qa_verifier": "deterministic_etymology_plus_agent",
+    "qlora_base_snap": null
+  },
+  "strategy": {
+    "use_local_linux_gpu": false,
+    "use_qlora": false,
+    "enable_shunt_audit": true,
+    "enable_etymology_purity_gate": true
+  },
+  "updated_at": "2026-12-10T15:03:00+00:00"
+}

@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "iso3": "mgh",
+  "name": "Makhuwa-Meetto",
+  "aliases": [
+    "Makhuwa-Meetto"
+  ],
+  "homonym_blocklist": [],
+  "dialects": [],
+  "scripts": [],
+  "accepted_loanwords": [],
+  "onomasticon_convention": "swahili_bantu",
+  "pivots": [
+    "swh-swhulb",
+    "eng-engULB"
+  ],
+  "models": {
+    "draft_gguf": "qwen3-4b",
+    "orchestrated_predict_gguf": "qwen4-35b-a3b",
+    "qlora_base_snap": null
+  },
+  "strategy": {
+    "qlora_threshold_pairs": 500,
+    "mtob_max_verses": 300,
+    "enable_repair_v2": true,
+    "max_repair_verses": 1500
+  },
+  "community_briefs": [],
+  "updated_at": "2026-12-09T19:08:37.508531+00:00"
+}

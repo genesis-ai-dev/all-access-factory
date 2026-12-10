@@ -1,47 +1,75 @@
 {
   "iso3": "mgh",
-  "corpus": "/Users/ryderwishart/frontierrnd/all-access-factory/runs/mgh_pilot/qa_audit_v2.jsonl",
+  "corpus": "runs/mgh_pilot/qa_audit_v2.jsonl",
   "human_spine": {
     "slice": "human_open_ebible",
-    "n_tested": 2000,
-    "captcha1_fact_parity_pct": 85.1,
-    "captcha2_blind_4way_id_pct": 72.45,
-    "captcha2_mean_margin": 0.0152,
+    "n_tested": 500,
+    "captcha1_fact_parity_pct": 87.2,
+    "captcha2_blind_4way_id_pct": 75.8,
+    "captcha2_mean_margin": 0.0369,
     "captcha2_confusions": {
-      "DISTRACTOR_POLARITY": 425,
-      "DISTRACTOR_OMISSION": 101,
-      "DISTRACTOR_NEIGHBOR": 25
+      "DISTRACTOR_NEIGHBOR": 11,
+      "DISTRACTOR_POLARITY": 92,
+      "DISTRACTOR_OMISSION": 18
     },
-    "captcha3_naturalness_pct": 98.85,
-    "all_3_captchas_pass_pct": 71.55
+    "captcha3_naturalness_pct": 99.4,
+    "all_3_captchas_pass_pct": 75.2
   },
-  "ai_ot_v2": {
-    "slice": "ai_ot_v2",
-    "n_tested": 2000,
-    "captcha1_fact_parity_pct": 82.6,
-    "captcha2_blind_4way_id_pct": 62.1,
-    "captcha2_mean_margin": -0.0364,
+  "ai_draft": {
+    "slice": "ai_draft",
+    "n_tested": 500,
+    "captcha1_fact_parity_pct": 83.0,
+    "captcha2_blind_4way_id_pct": 63.6,
+    "captcha2_mean_margin": -0.0378,
     "captcha2_confusions": {
-      "DISTRACTOR_OMISSION": 263,
-      "DISTRACTOR_POLARITY": 396,
-      "DISTRACTOR_NEIGHBOR": 99
+      "DISTRACTOR_POLARITY": 101,
+      "DISTRACTOR_NEIGHBOR": 26,
+      "DISTRACTOR_OMISSION": 55
     },
-    "captcha3_naturalness_pct": 91.1,
-    "all_3_captchas_pass_pct": 54.7
+    "captcha3_naturalness_pct": 93.2,
+    "all_3_captchas_pass_pct": 57.8
   },
-  "ai_ot_v2_green_only": {
-    "slice": "ai_ot_v2_GREEN",
-    "n_tested": 2000,
+  "ai_draft_green_only": {
+    "slice": "ai_draft_GREEN",
+    "n_tested": 500,
     "captcha1_fact_parity_pct": 100.0,
-    "captcha2_blind_4way_id_pct": 74.6,
-    "captcha2_mean_margin": 0.0454,
+    "captcha2_blind_4way_id_pct": 75.4,
+    "captcha2_mean_margin": 0.0455,
     "captcha2_confusions": {
-      "DISTRACTOR_OMISSION": 275,
-      "DISTRACTOR_NEIGHBOR": 90,
-      "DISTRACTOR_POLARITY": 143
+      "DISTRACTOR_OMISSION": 61,
+      "DISTRACTOR_POLARITY": 36,
+      "DISTRACTOR_NEIGHBOR": 26
     },
     "captcha3_naturalness_pct": 100.0,
-    "all_3_captchas_pass_pct": 74.6
+    "all_3_captchas_pass_pct": 75.4
+  },
+  "ai_ot_v2": {
+    "slice": "ai_draft",
+    "n_tested": 500,
+    "captcha1_fact_parity_pct": 83.0,
+    "captcha2_blind_4way_id_pct": 63.6,
+    "captcha2_mean_margin": -0.0378,
+    "captcha2_confusions": {
+      "DISTRACTOR_POLARITY": 101,
+      "DISTRACTOR_NEIGHBOR": 26,
+      "DISTRACTOR_OMISSION": 55
+    },
+    "captcha3_naturalness_pct": 93.2,
+    "all_3_captchas_pass_pct": 57.8
+  },
+  "ai_ot_v2_green_only": {
+    "slice": "ai_draft_GREEN",
+    "n_tested": 500,
+    "captcha1_fact_parity_pct": 100.0,
+    "captcha2_blind_4way_id_pct": 75.4,
+    "captcha2_mean_margin": 0.0455,
+    "captcha2_confusions": {
+      "DISTRACTOR_OMISSION": 61,
+      "DISTRACTOR_POLARITY": 36,
+      "DISTRACTOR_NEIGHBOR": 26
+    },
+    "captcha3_naturalness_pct": 100.0,
+    "all_3_captchas_pass_pct": 75.4
   },
   "anti_cheat_proof": {
     "sabotage_type": "50% clause omission",
@@ -192,5 +220,215 @@
         "total_occurrences": 179
       }
     ]
+  },
+  "dual_side_profile": {
+    "iso": "mgh",
+    "support_size": 1200,
+    "profile_iso_mu": 0.2102,
+    "profile_iso_sd": 0.2354,
+    "human_order_tau_mu": 0.4402,
+    "human_order_tau_sd": 0.588,
+    "human_order_flip_rate": 0.192,
+    "human_entity_flip_rate": 0.283,
+    "learned_neg_words": [
+      "mena"
+    ],
+    "learned_neg_affixes": [
+      "pre:kha",
+      "pre:khan",
+      "pre:khay",
+      "pre:men"
+    ],
+    "human_neg_agreement": 0.833,
+    "ai_sample_n": 300,
+    "ai_mean_z_profile_iso": -0.234,
+    "ai_mean_z_order": -0.696,
+    "ai_mean_z_salience_ratio": -1.076,
+    "ai_role_swap_flags": 2,
+    "ai_entity_swap_flags": 3,
+    "ai_corroborated_polarity_flags": 1
+  },
+  "ot_in_nt_cross_witness": {
+    "human_synoptic_pairs": 62,
+    "human_synoptic_ratio_mu": 0.889,
+    "human_synoptic_ratio_sd": 0.2,
+    "ot_in_nt_pairs_checked": 90,
+    "mean_ot_in_nt_tgt_chrf": 42.19,
+    "mean_ot_in_nt_ratio": 1.043,
+    "mean_z_vs_human_synoptic": 0.768,
+    "worst_discrepancies": [
+      {
+        "ot_vref": "EXO 20:14",
+        "nt_vref": "MAT 5:27",
+        "en_chrf": 38.98,
+        "tgt_chrf": 10.88,
+        "fidelity_ratio": 0.279,
+        "z_vs_human_synoptic": -3.056,
+        "ot_text": "Nhilhavelhe.",
+        "nt_human_text": "“Nheewa wiira attu yeerelhiye ‘Nhilhuve!’"
+      },
+      {
+        "ot_vref": "PSA 118:26",
+        "nt_vref": "MAT 21:9",
+        "en_chrf": 27.5,
+        "tgt_chrf": 8.11,
+        "fidelity_ratio": 0.295,
+        "z_vs_human_synoptic": -2.976,
+        "ot_text": "Nluku nooreerihiya ni Nluku, nihorera inupa ya Nluku.",
+        "nt_human_text": "Milhoko cha attu yaanholhenlhe ni alhe yanttwara yaari akhuwelhachaka yeeraka, “Hosana, Atotopelhiye Mwaana a Adaudi! Va"
+      },
+      {
+        "ot_vref": "EXO 20:13",
+        "nt_vref": "MAT 5:21",
+        "en_chrf": 6.92,
+        "tgt_chrf": 6.13,
+        "fidelity_ratio": 0.306,
+        "z_vs_human_synoptic": -2.918,
+        "ot_text": "Nhiive.",
+        "nt_human_text": "Nhomalha wiiwa wiira attu o khalhayi yeerelhiye, “Nhiive, nolhoha wiiva nohukumulhiya.”"
+      },
+      {
+        "ot_vref": "DEU 25:4",
+        "nt_vref": "1CO 9:9",
+        "en_chrf": 26.08,
+        "tgt_chrf": 9.78,
+        "fidelity_ratio": 0.375,
+        "z_vs_human_synoptic": -2.574,
+        "ot_text": "Nhiittuke mwannama uwano vanolhimihiya awe.",
+        "nt_human_text": "Ukhalhawaya Malhehero a ashinna Musa aholhepiya wiira, “Nhittuke iyano ing'ope vanokhungura aya cholhia.” Chani, niireke"
+      },
+      {
+        "ot_vref": "2SA 7:14",
+        "nt_vref": "HEB 1:5",
+        "en_chrf": 38.07,
+        "tgt_chrf": 17.76,
+        "fidelity_ratio": 0.466,
+        "z_vs_human_synoptic": -2.117,
+        "ot_text": "Kinothananiya ni ayo, ni yoyo phi mwanaka. Nansho vanohalha awe uwonya, kinookolhiya wo ikopo yo attu ni wo umwiiva wo a",
+        "nt_human_text": "Ukhalhawaya Nlhuku khaneera mena ata wo nnepa wo wiirimu mmoka uriyoothe wiira, “Uweva phi Mwaamwanaka, Lhelho, kinoolhu"
+      },
+      {
+        "ot_vref": "DEU 6:13",
+        "nt_vref": "MAT 4:10",
+        "en_chrf": 33.36,
+        "tgt_chrf": 17.28,
+        "fidelity_ratio": 0.518,
+        "z_vs_human_synoptic": -1.858,
+        "ot_text": "Nthimicheke Nluku mwinyu ni ukithimicha ni ulupele wa ncina nawe.",
+        "nt_human_text": "Vavawo Yesu nkaakhulha, “Uthame vaa uwe Nakare! Iholhepiya, ‘Mwaathimicheke Athithi, Nlhuku inyu vekha aya ni uvara mith"
+      },
+      {
+        "ot_vref": "DEU 6:4",
+        "nt_vref": "MRK 12:29",
+        "en_chrf": 25.62,
+        "tgt_chrf": 13.8,
+        "fidelity_ratio": 0.539,
+        "z_vs_human_synoptic": -1.756,
+        "ot_text": "Mwiiwelhelheke Isirayeli! Nluku hii phi ntu mmoka.",
+        "nt_human_text": "Yesu nkaakhulha, “Nooholhelha phi nna, ‘Nkeewani inyu Naisraeli! Apwiiya Nlhuku phi Nlhuku Athithi ari vekha!"
+      },
+      {
+        "ot_vref": "EXO 3:6",
+        "nt_vref": "MAT 22:32",
+        "en_chrf": 63.74,
+        "tgt_chrf": 34.91,
+        "fidelity_ratio": 0.548,
+        "z_vs_human_synoptic": -1.71,
+        "ot_text": "Vano ahomwiirela coo: “Mii phi Nlhuku a manyaapwiiya inyu ni aburahimu ni naisaka ni Nayakhobo!” Vavawawe, ashinna Musa ",
+        "nt_human_text": "‘Mii phi Nlhuku a Aburahimu, Nlhuku a Naisaka ni Nlhuku a Nayakhobo!’ Paahi, yoyo kahiwe Nlhuku a attu akhwilhe, nansho "
+      }
+    ],
+    "best_matches": [
+      {
+        "ot_vref": "ISA 6:9",
+        "nt_vref": "MAT 13:14",
+        "en_chrf": 21.71,
+        "tgt_chrf": 37.73,
+        "fidelity_ratio": 1.738,
+        "z_vs_human_synoptic": 4.252,
+        "ot_text": "Yesu nkeera, “Nrweeke wa alha attu alha mwaahimerieke, ‘Nneewa nansho khannochuwelha inohimiya, Nnoona nansho khannoona.",
+        "nt_human_text": "Nihotimira vano nlhove ni anamilhohi ashinna Isaya, ‘Wo ikekhiaye alha attu alha wiiwa anowiiwa, nansho khanochuwelha in"
+      },
+      {
+        "ot_vref": "ISA 42:1",
+        "nt_vref": "MAT 12:18",
+        "en_chrf": 52.37,
+        "tgt_chrf": 92.83,
+        "fidelity_ratio": 1.772,
+        "z_vs_human_synoptic": 4.422,
+        "ot_text": "Ulha phi namitheko aka kinthanlhe aka, nokiteelhiha munrimani. Kinonruma Iphumu aka vachulhu vawe, Ni uyo nouhimeriani i",
+        "nt_human_text": "“Ulha phi namitheko aka kinthanlhe aka, Nonttuna aka, nokiteelhiha munrimani. Kinonruma Iphumu aka vachulhu vawe, Ni uyo"
+      },
+      {
+        "ot_vref": "PSA 102:25",
+        "nt_vref": "HEB 1:10",
+        "en_chrf": 56.13,
+        "tgt_chrf": 100.0,
+        "fidelity_ratio": 1.782,
+        "z_vs_human_synoptic": 4.468,
+        "ot_text": "Tho aheera, “Inyu Thithi vaachokhonlhe inyu, mwahoupa ilhapo, Ni irimu ni iyo phi ntheko wo miono chinyu.",
+        "nt_human_text": "Tho aheera, “Inyu Thithi vaachokhonlhe inyu, mwahoupa ilhapo, Ni irimu ni iyo phi ntheko wo miono chinyu."
+      },
+      {
+        "ot_vref": "ISA 54:1",
+        "nt_vref": "GAL 4:27",
+        "en_chrf": 44.77,
+        "tgt_chrf": 87.58,
+        "fidelity_ratio": 1.956,
+        "z_vs_human_synoptic": 5.342,
+        "ot_text": "“Nteelhiyeke inyuva o uhiyara va! Mwoopeke ilhulhu nkhuwelheke, inyuva nhichuwenlhe nkuri chineera aya wo uweria! Ukhalh",
+        "nt_human_text": "Ukhalhawaya Malhove Matakatifu aneera, “Nteelhiyeke inyuva o uhiyara va! Mwoopeke ilhulhu nkhuwelheke, inyuva nhichuwenl"
+      },
+      {
+        "ot_vref": "LEV 18:5",
+        "nt_vref": "ROM 10:5",
+        "en_chrf": 20.3,
+        "tgt_chrf": 39.82,
+        "fidelity_ratio": 1.961,
+        "z_vs_human_synoptic": 5.367,
+        "ot_text": "Paahi etu mwaattiva nchuwelheke ni uvarechesha Malhehero aka ni ikuru chaka. Ntu noovarechesha yoyo malhehero uyo, yoyo ",
+        "nt_human_text": "Wo nlhatu no uratihiya ni Nlhuku nhina Malhehero, ashinna Musa aalhempe wiira, “Ntu riyoothe novarechesha Malhehero nook"
+      }
+    ]
+  },
+  "surgical_falsification_gauntlet": {
+    "status": "ok",
+    "n_human_sample": 250,
+    "human_false_positive_pct": 6.0,
+    "markov2_null_profile_iso_mu": -0.0254,
+    "markov2_null_profile_iso_sd": 0.1885,
+    "z_human_above_markov2_null": 1.25,
+    "probes": {
+      "omission_50pct": {
+        "n_tested": 250,
+        "auroc": 0.8636,
+        "rejection_rate_pct": 80.0
+      },
+      "polarity_flip": {
+        "n_tested": 250,
+        "auroc": 0.5837,
+        "rejection_rate_pct": 24.8
+      },
+      "semantic_role_swap": {
+        "n_tested": 30,
+        "auroc": 0.7772,
+        "rejection_rate_pct": 63.33
+      },
+      "entity_swap": {
+        "n_tested": 135,
+        "auroc": 0.6572,
+        "rejection_rate_pct": 52.59
+      },
+      "sister_calque_15pct": {
+        "n_tested": 250,
+        "auroc": 0.7746,
+        "rejection_rate_pct": 100.0
+      },
+      "markov2_null": {
+        "n_tested": 250,
+        "auroc": 0.7846,
+        "rejection_rate_pct": 30.8
+      }
+    }
   }
 }

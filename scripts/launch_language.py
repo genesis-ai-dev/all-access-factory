@@ -363,6 +363,14 @@ def sync_to_hub(
             if ex_status and ex_status not in ("queued", ""):
                 effective_status = ex_status
 
+    existing_wall = float((existing or {}).get("elapsed_wall_hours") or 0.0)
+    try:
+        from rosetta_hub_client import record_stage_duration
+        ledger_wall, _ = record_stage_duration(iso, "harvest", elapsed_hours * 3600.0)
+    except Exception:
+        ledger_wall = round(elapsed_hours, 2)
+    effective_wall = max(existing_wall, ledger_wall)
+
     upsert_args: dict[str, Any] = {
         "iso3": iso,
         "name": meta["name"],
@@ -385,7 +393,7 @@ def sync_to_hub(
             int(counts.get("scripture_verses") or 0),
             int((existing or {}).get("verses_human_spine") or 0),
         ),
-        "elapsed_wall_hours": round(elapsed_hours, 2),
+        "elapsed_wall_hours": effective_wall,
         "started_at": (existing or {}).get("started_at") or utc_now(),
         "summary": f"{meta['name']} ({iso}) updated via rosetta-launcher: stage={effective_stage}, scripture={counts.get('scripture_verses', 0)}v, parallel={counts.get('total_parallel_pairs', 0)}",
     }
@@ -462,6 +470,17 @@ def sync_to_hub(
         },
         agent_id,
     )
+    try:
+        from sync_corpus_to_r2 import sync_language as sync_corpus_language
+        sync_corpus_language(
+            iso,
+            api_base=api_base,
+            token=token,
+            register_resources=True,
+            agent_id=agent_id,
+        )
+    except Exception as r2_err:
+        print(f"[WARN] Non-fatal R2 corpus sync error for {iso}: {r2_err}", file=sys.stderr)
     return counts, effective_stage, effective_progress
 
 

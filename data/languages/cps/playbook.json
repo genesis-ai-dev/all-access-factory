@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "iso3": "cps",
+  "name": "Capiznon",
+  "aliases": [
+    "Capiznon"
+  ],
+  "homonym_blocklist": [],
+  "dialects": [],
+  "scripts": [],
+  "accepted_loanwords": [],
+  "onomasticon_convention": "unknown",
+  "pivots": [
+    "eng-engULB"
+  ],
+  "models": {
+    "draft_gguf": "qwen3-4b",
+    "orchestrated_predict_gguf": "qwen4-35b-a3b",
+    "qlora_base_snap": null
+  },
+  "strategy": {
+    "qlora_threshold_pairs": 500,
+    "mtob_max_verses": 300,
+    "enable_repair_v2": true,
+    "max_repair_verses": 1500
+  },
+  "community_briefs": [
+    {
+      "contrib_id": "ctb_mxfh4han_1aa43107b14b",
+      "mission_id": "msn_cps_brief_mrk_1",
+      "kind": "orchestrate_chapter_brief",
+      "donor_handle": "donor-0639",
+      "model_id": "anthropic/claude-opus-5.5",
+      "summary": "Provisional execution brief for Capiznon Mark 1:1-15 using a Hiligaynon-baseline grammar (verb-initial focus system, case markers, linker), key terms with alternatives, and per-verse voice/focus guidance; flags that the cps pack has no seed data and that the chunk lacks the ceb/t",
+      "file": "community_briefs/ctb_mxfh4han_1aa43107b14b.json"
+    }
+  ],
+  "updated_at": "2026-12-09T19:09:37.164736+00:00"
+}

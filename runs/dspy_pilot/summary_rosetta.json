@@ -1,0 +1,126 @@
+{
+  "model": "gemma-4-26b",
+  "base_url": "http://127.0.0.1:8080/v1",
+  "optimizer": "auto",
+  "arms": [
+    "baseline",
+    "dspy_rules",
+    "dspy_decomposed",
+    "dspy_compiled"
+  ],
+  "generated_at": "2026-12-07T22:21:43.904349+00:00",
+  "rosetta": {
+    "generated_at": "2026-12-07T22:36:20.651475+00:00",
+    "arms": {
+      "baseline": {
+        "macro_chrf_pp": 28.65,
+        "per_lang_mean_chrf_pp": {
+          "gju": 24.46,
+          "mgh": 32.84
+        },
+        "per_lang_corpus_chrf_pp": {
+          "gju": 19.22,
+          "mgh": 26.39
+        },
+        "failures": 0,
+        "total_units": 46,
+        "mean_latency_s": 3.47,
+        "mean_ibm1_recall": 0.721,
+        "cloning_violations": 0,
+        "repairs_triggered": 0
+      },
+      "dspy_rules": {
+        "macro_chrf_pp": 28.29,
+        "per_lang_mean_chrf_pp": {
+          "gju": 23.47,
+          "mgh": 33.11
+        },
+        "per_lang_corpus_chrf_pp": {
+          "gju": 19.48,
+          "mgh": 30.48
+        },
+        "failures": 0,
+        "total_units": 46,
+        "mean_latency_s": 2.1,
+        "mean_ibm1_recall": 0.766,
+        "cloning_violations": 0,
+        "repairs_triggered": 0
+      },
+      "dspy_decomposed": {
+        "macro_chrf_pp": 24.45,
+        "per_lang_mean_chrf_pp": {
+          "gju": 17.05,
+          "mgh": 31.85
+        },
+        "per_lang_corpus_chrf_pp": {
+          "gju": 18.39,
+          "mgh": 29.49
+        },
+        "failures": 0,
+        "total_units": 46,
+        "mean_latency_s": 7.04,
+        "mean_ibm1_recall": 0.786,
+        "cloning_violations": 0,
+        "repairs_triggered": 1
+      },
+      "dspy_compiled": {
+        "macro_chrf_pp": 28.29,
+        "per_lang_mean_chrf_pp": {
+          "gju": 23.47,
+          "mgh": 33.11
+        },
+        "per_lang_corpus_chrf_pp": {
+          "gju": 19.48,
+          "mgh": 30.48
+        },
+        "failures": 0,
+        "total_units": 46,
+        "mean_latency_s": 1.05,
+        "mean_ibm1_recall": 0.766,
+        "cloning_violations": 0,
+        "repairs_triggered": 0
+      }
+    },
+    "paired_vs_baseline": {
+      "dspy_rules": [
+        -0.16,
+        -2.62,
+        2.32
+      ],
+      "dspy_decomposed": [
+        -3.22,
+        -9.04,
+        1.06
+      ],
+      "dspy_compiled": [
+        -0.16,
+        -2.62,
+        2.32
+      ]
+    },
+    "languages": {
+      "gju": {
+        "iso": "gju",
+        "language_name": "Gujari",
+        "target_script": "Nastaliq/Devanagari/Roman",
+        "n_train": 151,
+        "n_dev": 10,
+        "n_test": 16,
+        "n_rules_induced": 7,
+        "compiler_used": "gepa",
+        "compile_seconds": 0.1
+      },
+      "mgh": {
+        "iso": "mgh",
+        "language_name": "Makhuwa-Meetto",
+        "target_script": "Latin",
+        "n_train": 7531,
+        "n_dev": 958,
+        "n_test": 30,
+        "n_rules_induced": 7,
+        "compiler_used": "gepa",
+        "compile_seconds": 207.95
+      }
+    }
+  }
+}

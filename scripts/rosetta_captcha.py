@@ -4,32 +4,17 @@
 A standalone, native corpus verification library designed to be called directly by
 adversarial red-team agents against ANY translation corpus (`JSONL`, `vref.txt`, or Aquilla export).
 
-Why it cannot be cheated:
-  Unlike single-prompt LLM judges or single metrics that models can Goodhart, every verse must
-  pass 4 blind, orthogonal challenge-response CAPTCHAs where the verifier NEVER sees which answer
-  is true or relies on zero-hallucination human-anchored statistical evidence:
-
-  CAPTCHA-1 (Blind Structured Fact Extraction):
-    Extracts {numbers, polarity, ratified_key_terms, stat_bt_recall} strictly from the target text
-    + blind evidence and checks strict parity with the source verse.
-
-  CAPTCHA-2 (Blind 4-Way Adversarial Distractor Discrimination — "Verse ID CAPTCHA"):
-    Constructs 3 ruthless adversarial distractors for every verse:
-      - Distractor A: Polarity-Inverted Source (flips negation/affirmation)
-      - Distractor B: Truncated / Omitted-Clause Source (drops 45% of clauses)
-      - Distractor C: Same-Book Semantic Neighbor Verse (hard lexical distractor)
-    Forces a BLIND solver (given ONLY the target verse's statistical + blind-BT evidence, NEVER
-    knowing which option is true!) to pick the exact 1 true source verse out of 4.
-    If the translation omitted clauses, flipped polarity, or drifted in meaning, the blind solver
-    picks the wrong distractor -> OBJECTIVE CAPTCHA FAIL!
-
-  CAPTCHA-3 (Human-Anchored Naturalness & Anti-Leak CAPTCHA):
-    Runs FastNat 1.2 + strict_loop_penalty + zero foreign-leak markers fitted strictly on human
-    target text (prevents fluent back-translation from hiding broken/calqued target prose).
-
-  CAPTCHA-4 (Cross-Book Adversarial Prosecutor — "Witness Confrontation"):
-    Confronts parallel OT/NT passages and global proper-noun spelling fission across all 66 books
-    (via `rosetta_onomasticon`) to produce a structured Indictment Report for red-team agents.
+Combines:
+  - CAPTCHA-1 (Blind Structured Fact Extraction Parity)
+  - CAPTCHA-2 (Blind 4-Way Adversarial Distractor Discrimination)
+  - CAPTCHA-3 (Human-Anchored Naturalness & Anti-Leak)
+  - CAPTCHA-4 (Cross-Book Proper-Noun Spelling Fission Prosecutor)
+  - Objective Falsification v2 (`rosetta_falsification`):
+      * Magnitude-insensitive, order-inversion-tolerant `DualSideRelationalProfiler`
+      * `OTInNTCrossWitness` (AI OT vs. Human NT quote fidelity calibrated on human Synoptics)
+      * 6-Class Typology-Safe Surgical Adversarial Gauntlet (incl. role-swap, entity-swap,
+        15% sister-calque, and Markov-2 null calibration)
+      * Optional Orthogonal Independent-Model Blind Audit (`--blind-auditor-url`)
 """
 from __future__ import annotations
 
@@ -45,13 +30,25 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
-from mgh_prompt_engine import EN_STOPWORDS, NUM_RE, norm_nfc, tokenize
-from rosetta_onomasticon import audit_corpus_name_fission, extract_observed_names
+
+from rosetta_blind_auditor import run_blind_audit
+from rosetta_falsification import (
+    DualSideRelationalProfiler,
+    OTInNTCrossWitness,
+    run_surgical_falsification_gauntlet,
+)
+from rosetta_hub_client import log_trace, push_language_progress
+from rosetta_onomasticon import audit_corpus_name_fission
+from rosetta_prompt_engine import EN_STOPWORDS, NUM_RE, norm_nfc, tokenize
 
 CORE_NEG_RE = re.compile(
     r"\b(not|never|cannot|can't|don't|doesn't|didn't|won't|wouldn't|shouldn't|isn't|aren't|wasn't|weren't)\b",
     re.IGNORECASE,
 )
+
+
+def _get_target(r: dict[str, Any], iso: str) -> str:
+    return norm_nfc(r.get("target") or r.get(iso) or r.get("mgh") or "")
 
 
 def _content_set(text: str) -> set[str]:
@@ -73,8 +70,8 @@ def _char4_sim(a: str, b: str) -> float:
     a, b = norm_nfc(a).lower(), norm_nfc(b).lower()
     if len(a) < 4 or len(b) < 4:
         return 0.0
-    sa = Counter(a[i:i + 4] for i in range(len(a) - 3))
-    sb = Counter(b[i:i + 4] for i in range(len(b) - 3))
+    sa = Counter(a[i : i + 4] for i in range(len(a) - 3))
+    sb = Counter(b[i : i + 4] for i in range(len(b) - 3))
     ov = sum((sa & sb).values())
     return 2.0 * ov / (sum(sa.values()) + sum(sb.values()))
 
@@ -88,32 +85,28 @@ def make_adversarial_distractors(
     src = norm_nfc(verse["source_en"])
     words = src.split()
 
-    # Distractor A: Polarity-Inverted Source
     if CORE_NEG_RE.search(src):
         d_pol = CORE_NEG_RE.sub("", src)
         d_pol = re.sub(r"\s+", " ", d_pol).strip()
     else:
-        # Insert explicit negation after first auxiliary/verb or at clause start
         m = re.search(r"\b(will|shall|is|are|was|were|have|has|had|can|must|may|did|do)\b", src, re.IGNORECASE)
         if m:
-            d_pol = src[:m.end()] + " not" + src[m.end():]
+            d_pol = src[: m.end()] + " not" + src[m.end() :]
         else:
             d_pol = "Do not " + src[0].lower() + src[1:] if src else "Not."
 
-    # Distractor B: Omitted-Clause Source (drops ~45% of verse)
     if len(words) >= 8:
         cut = max(4, int(len(words) * 0.55))
         d_omit = " ".join(words[:cut])
     else:
-        d_omit = " ".join(words[:max(1, len(words) // 2)])
+        d_omit = " ".join(words[: max(1, len(words) // 2)])
 
-    # Distractor C: Hardest Same-Book Lexical Neighbor (different vref!)
     src_set = _content_set(src)
     best_nb = ""
     best_sim = -1.0
     sample_pool = same_book_pool if len(same_book_pool) <= 60 else rng.sample(same_book_pool, 60)
     for cand in sample_pool:
-        if cand["vref"] == verse["vref"]:
+        if cand.get("vref") == verse.get("vref"):
             continue
         sim = _jaccard_f1(src_set, _content_set(cand["source_en"]))
         if sim > best_sim and cand["source_en"].strip().lower() != src.lower():
@@ -133,17 +126,15 @@ def make_adversarial_distractors(
 def blind_solve_captcha2(
     bt_en: str,
     stat_bt_en: str,
-    mgh_len: int,
+    tgt_len: int,
     options: list[tuple[str, str]],
 ) -> dict[str, Any]:
-    """BLIND solver: scores each English option ONLY against (bt_en, stat_bt_en, mgh_len)
-    without ever seeing the option label! Returns whether TRUE beat all 3 distractors."""
+    """BLIND solver: scores each English option ONLY against (bt_en, stat_bt_en, tgt_len)."""
     bt_set = _content_set(bt_en)
     stat_set = _content_set(stat_bt_en)
     bt_neg = bool(CORE_NEG_RE.search(bt_en))
     bt_nums = set(NUM_RE.findall(bt_en))
-    # Expected English length implied by mgh length (~1.1x mgh/en ratio)
-    est_en_len = max(10.0, mgh_len / 1.05)
+    est_en_len = max(10.0, tgt_len / 1.05)
 
     scored = []
     for label, opt_en in options:
@@ -151,19 +142,14 @@ def blind_solve_captcha2(
         opt_neg = bool(CORE_NEG_RE.search(opt_en))
         opt_nums = set(NUM_RE.findall(opt_en))
 
-        # Evidence 1: Blind BT lexical + char-4 similarity
         s_bt = 0.50 * _jaccard_f1(bt_set, opt_set) + 0.50 * _char4_sim(bt_en, opt_en)
-        # Evidence 2: Pure Statistical IBM1 BT lexical overlap (zero LLM bias!)
         s_stat = _jaccard_f1(stat_set, opt_set)
-        # Evidence 3: Polarity agreement
         s_pol = 0.22 if (bt_neg == opt_neg) else -0.22
-        # Evidence 4: Number agreement
         if opt_nums:
             num_hit = len(opt_nums & bt_nums) / len(opt_nums)
             s_num = 0.15 * (2.0 * num_hit - 1.0)
         else:
             s_num = 0.0
-        # Evidence 5: Length-proportionality match (penalizes truncated omission distractor!)
         len_ratio = len(opt_en) / est_en_len
         s_len = -0.18 * abs(len_ratio - 1.0)
 
@@ -171,7 +157,7 @@ def blind_solve_captcha2(
         scored.append((total, label))
 
     scored.sort(reverse=True)
-    winner_score, winner_label = scored[0]
+    _winner_score, winner_label = scored[0]
     true_score = next(sc for sc, lb in scored if lb == "TRUE")
     runner_up = next(sc for sc, lb in scored if lb != "TRUE")
     margin = true_score - runner_up
@@ -182,18 +168,46 @@ def blind_solve_captcha2(
     }
 
 
-def run_captcha_suite(qa_jsonl: Path, iso: str = "mgh", sample_n: int = 2000) -> dict[str, Any]:
-    """Run all 4 Adversarial Translation CAPTCHAs natively on a QA-enriched corpus."""
+def run_captcha_suite(
+    qa_jsonl: Path,
+    iso: str = "mgh",
+    sample_n: int = 2000,
+    blind_auditor_url: str | None = None,
+    blind_sample_n: int = 100,
+) -> dict[str, Any]:
+    """Run all 4 Adversarial Translation CAPTCHAs + Objective Falsification v2."""
+    iso = iso.strip().lower()
     rows = [json.loads(l) for l in qa_jsonl.read_text(encoding="utf-8").splitlines() if l.strip()]
-    by_book: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for r in rows:
-        by_book[r["book"]].append(r)
+        tgt = _get_target(r, iso)
+        if tgt and not r.get("target"):
+            r["target"] = tgt
+
+    by_book: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    by_vref: dict[str, dict[str, Any]] = {}
+    for r in rows:
+        bk = r.get("book") or (r.get("vref", "").split()[0] if r.get("vref") else "GEN")
+        r["book"] = bk
+        by_book[bk].append(r)
+        if r.get("vref"):
+            by_vref[r["vref"]] = r
 
     rng = random.Random(42)
-    human_rows = [r for r in rows if r["provenance"] == "human_open_ebible"]
-    ai_rows = [r for r in rows if r["provenance"] != "human_open_ebible"]
+    human_rows = [r for r in rows if r.get("provenance") == "human_open_ebible"]
+    ai_rows = [r for r in rows if r.get("provenance") != "human_open_ebible"]
 
     def eval_slice(slice_rows: list[dict[str, Any]], label: str) -> dict[str, Any]:
+        if not slice_rows:
+            return {
+                "slice": label,
+                "n_tested": 0,
+                "captcha1_fact_parity_pct": 0.0,
+                "captcha2_blind_4way_id_pct": 0.0,
+                "captcha2_mean_margin": 0.0,
+                "captcha2_confusions": {},
+                "captcha3_naturalness_pct": 0.0,
+                "all_3_captchas_pass_pct": 0.0,
+            }
         sub = slice_rows if len(slice_rows) <= sample_n else rng.sample(slice_rows, sample_n)
         c1_pass = 0
         c2_pass = 0
@@ -204,18 +218,22 @@ def run_captcha_suite(qa_jsonl: Path, iso: str = "mgh", sample_n: int = 2000) ->
 
         for r in sub:
             defects = r.get("defects", [])
-            # CAPTCHA-1: Fact Extraction Parity (no polarity flip, no number drop, no severe truncation/stat-BT drop)
-            c1_ok = not any(d.startswith(("POLARITY_MISMATCH", "NUMBER_DROP", "SEVERE_TRUNCATION", "LOW_STAT_BT_RECALL", "EMPTY_VERSE")) for d in defects)
-            # CAPTCHA-2: Blind 4-Way Adversarial Distractor Discrimination
+            tgt = _get_target(r, iso)
+            c1_ok = not any(
+                d.startswith(("POLARITY_MISMATCH", "NUMBER_DROP", "SEVERE_TRUNCATION", "LOW_STAT_BT_RECALL", "EMPTY_VERSE", "ROLE_SWAP", "ENTITY_SWAP"))
+                for d in defects
+            )
             opts = make_adversarial_distractors(r, by_book[r["book"]], rng)
-            rng.shuffle(opts)  # randomize order so solver has zero positional cue
-            c2 = blind_solve_captcha2(r.get("bt_en", ""), r.get("stat_bt_en", ""), len(r.get("mgh", "")), opts)
+            rng.shuffle(opts)
+            c2 = blind_solve_captcha2(r.get("bt_en", ""), r.get("stat_bt_en", ""), len(tgt), opts)
             c2_ok = c2["passed"]
             margins.append(c2["margin"])
             if not c2_ok:
                 fail_winners[c2["winner"]] += 1
-            # CAPTCHA-3: Human-Anchored Naturalness & Anti-Leak
-            c3_ok = not any(d.startswith(("REPETITION_LOOP", "FOREIGN_LEAK", "UNNATURAL_SYNTAX", "INVALID_SCRIPT_CHARS")) for d in defects)
+            c3_ok = not any(
+                d.startswith(("REPETITION_LOOP", "FOREIGN_LEAK", "UNNATURAL_SYNTAX", "INVALID_SCRIPT_CHARS"))
+                for d in defects
+            )
 
             c1_pass += int(c1_ok)
             c2_pass += int(c2_ok)
@@ -234,26 +252,65 @@ def run_captcha_suite(qa_jsonl: Path, iso: str = "mgh", sample_n: int = 2000) ->
             "all_3_captchas_pass_pct": round(100.0 * all_pass / n, 2),
         }
 
-    # Also test CAPTCHA-2 against deliberately sabotaged verses (proof it CANNOT be cheated!)
     sabotaged_pass = 0
-    sab_sample = rng.sample(human_rows, min(400, len(human_rows)))
+    sab_pool = human_rows or rows
+    sab_sample = rng.sample(sab_pool, min(400, len(sab_pool)))
     for r in sab_sample:
         opts = make_adversarial_distractors(r, by_book[r["book"]], rng)
-        # Sabotage: feed the POLARITY-flipped or OMISSION-truncated BT as if a bad translation produced it!
         bad_bt = next(txt for lb, txt in opts if lb == "DISTRACTOR_OMISSION")
-        c2_bad = blind_solve_captcha2(bad_bt, r.get("stat_bt_en", "")[:len(r.get("stat_bt_en", "")) // 2], len(r.get("mgh", "")) // 2, opts)
+        tgt = _get_target(r, iso)
+        c2_bad = blind_solve_captcha2(
+            bad_bt,
+            r.get("stat_bt_en", "")[: len(r.get("stat_bt_en", "")) // 2],
+            len(tgt) // 2,
+            opts,
+        )
         sabotaged_pass += int(c2_bad["passed"])
     sabotage_catch_pct = round(100.0 * (1.0 - sabotaged_pass / max(len(sab_sample), 1)), 2)
 
-    # CAPTCHA-4: Cross-Book Prosecutor (Spelling Fission Indictments)
     fissions = audit_corpus_name_fission(rows, {})
 
-    report = {
+    # Objective Falsification v2: DualSideRelationalProfiler + OT-in-NT Cross-Witness + 6-Class Gauntlet
+    dual_side_profile: dict[str, Any] = {"status": "skipped_insufficient_human_spine"}
+    surgical_gauntlet: dict[str, Any] = {"status": "skipped_insufficient_human_spine"}
+    if len(human_rows) >= 6:
+        profiler = DualSideRelationalProfiler(human_rows, iso=iso)
+        ai_eval_sub = ai_rows if len(ai_rows) <= 300 else rng.sample(ai_rows, 300)
+        ai_prof_scores = [
+            profiler.score_verse(r.get("source_en", ""), _get_target(r, iso), r.get("bt_en", ""))
+            for r in ai_eval_sub
+        ]
+        dual_side_profile = {
+            **profiler.summary_stats(),
+            "ai_sample_n": len(ai_prof_scores),
+            "ai_mean_z_profile_iso": round(statistics.mean(x["z_profile_iso"] for x in ai_prof_scores), 3) if ai_prof_scores else None,
+            "ai_mean_z_order": round(statistics.mean(x["z_order"] for x in ai_prof_scores), 3) if ai_prof_scores else None,
+            "ai_mean_z_salience_ratio": round(statistics.mean(x["z_salience_ratio"] for x in ai_prof_scores), 3) if ai_prof_scores else None,
+            "ai_role_swap_flags": sum(1 for x in ai_prof_scores if x["role_parity"].get("role_swapped")),
+            "ai_entity_swap_flags": sum(1 for x in ai_prof_scores if x["entity_bijection"].get("swapped_entities")),
+            "ai_corroborated_polarity_flags": sum(1 for x in ai_prof_scores if x["polarity"].get("polarity_mismatch")),
+        }
+        surgical_gauntlet = run_surgical_falsification_gauntlet(
+            profiler,
+            rows,
+            iso=iso,
+            sample_n=min(250, sample_n),
+        )
+
+    ot_in_nt = OTInNTCrossWitness(by_vref, iso=iso).evaluate()
+
+    ai_slice_res = eval_slice(ai_rows, "ai_draft")
+    ai_green_res = eval_slice([r for r in ai_rows if r.get("badge") == "GREEN"], "ai_draft_GREEN")
+
+    report: dict[str, Any] = {
         "iso3": iso,
         "corpus": str(qa_jsonl),
         "human_spine": eval_slice(human_rows, "human_open_ebible"),
-        "ai_ot_v2": eval_slice(ai_rows, "ai_ot_v2"),
-        "ai_ot_v2_green_only": eval_slice([r for r in ai_rows if r["badge"] == "GREEN"], "ai_ot_v2_GREEN"),
+        "ai_draft": ai_slice_res,
+        "ai_draft_green_only": ai_green_res,
+        # Backward-compatible aliases
+        "ai_ot_v2": ai_slice_res,
+        "ai_ot_v2_green_only": ai_green_res,
         "anti_cheat_proof": {
             "sabotage_type": "50% clause omission",
             "n_tested": len(sab_sample),
@@ -263,7 +320,19 @@ def run_captcha_suite(qa_jsonl: Path, iso: str = "mgh", sample_n: int = 2000) ->
             "spelling_fission_clusters": len(fissions),
             "top_10_indictments": fissions[:10],
         },
+        "dual_side_profile": dual_side_profile,
+        "ot_in_nt_cross_witness": ot_in_nt,
+        "surgical_falsification_gauntlet": surgical_gauntlet,
     }
+
+    if blind_auditor_url:
+        report["independent_blind_audit"] = run_blind_audit(
+            iso,
+            qa_jsonl,
+            endpoint=blind_auditor_url,
+            sample_n=blind_sample_n,
+        )
+
     return report
 
 
@@ -272,14 +341,24 @@ def main() -> None:
     ap.add_argument("--qa-jsonl", type=Path, default=ROOT / "runs" / "mgh_pilot" / "qa_audit_v2.jsonl")
     ap.add_argument("--iso", default="mgh")
     ap.add_argument("--sample-n", type=int, default=2000)
+    ap.add_argument("--blind-auditor-url", default=None, help="Optional OpenAI-compatible endpoint for independent blind audit")
+    ap.add_argument("--blind-sample-n", type=int, default=80)
+    ap.add_argument("--sync-hub", action="store_true")
     args = ap.parse_args()
 
-    rep = run_captcha_suite(args.qa_jsonl, iso=args.iso, sample_n=args.sample_n)
+    iso = args.iso.strip().lower()
+    rep = run_captcha_suite(
+        args.qa_jsonl,
+        iso=iso,
+        sample_n=args.sample_n,
+        blind_auditor_url=args.blind_auditor_url,
+        blind_sample_n=args.blind_sample_n,
+    )
     out = args.qa_jsonl.parent / "rosetta_captcha_report.json"
     out.write_text(json.dumps(rep, indent=2, ensure_ascii=False), encoding="utf-8")
 
     print("\n=== PROJECT ROSETTA — ADVERSARIAL TRANSLATION CAPTCHA REPORT ===")
-    for k in ("human_spine", "ai_ot_v2", "ai_ot_v2_green_only"):
+    for k in ("human_spine", "ai_draft", "ai_draft_green_only"):
         s = rep[k]
         print(
             f"  {s['slice']:18s} (n={s['n_tested']:4d}) | "
@@ -291,6 +370,56 @@ def main() -> None:
         print(f"    C2 confusions: {s['captcha2_confusions']}")
     print(f"  Anti-Cheat Proof (50% Omission Sabotage Rejected): {rep['anti_cheat_proof']['captcha2_rejection_rate_pct']}%")
     print(f"  CAPTCHA-4 Cross-Book Spelling Fission Indictments: {rep['captcha4_prosecutor']['spelling_fission_clusters']} clusters")
+    ds = rep.get("dual_side_profile") or {}
+    if "human_order_tau_mu" in ds:
+        print(
+            f"  Dual-Side Profile: tau_mu={ds['human_order_tau_mu']:+.3f} (flip={ds['human_order_flip_rate']:.3f}) | "
+            f"AI z_iso={ds.get('ai_mean_z_profile_iso')} | z_order={ds.get('ai_mean_z_order')} | "
+            f"role_swaps={ds.get('ai_role_swap_flags')} | entity_swaps={ds.get('ai_entity_swap_flags')}"
+        )
+    otw = rep.get("ot_in_nt_cross_witness") or {}
+    if otw.get("ot_in_nt_pairs_checked"):
+        print(
+            f"  OT-in-Human-NT Witness: {otw['ot_in_nt_pairs_checked']} quotes | "
+            f"mean_ratio={otw['mean_ot_in_nt_ratio']} (human_synoptic_mu={otw['human_synoptic_ratio_mu']}, z={otw['mean_z_vs_human_synoptic']})"
+        )
+    sg = rep.get("surgical_falsification_gauntlet") or {}
+    if sg.get("status") == "ok":
+        print(f"  Surgical Gauntlet: human_FP={sg['human_false_positive_pct']}% | z_vs_markov2={sg['z_human_above_markov2_null']}")
+        for pname, pval in (sg.get("probes") or {}).items():
+            print(f"    {pname:20s}: AUROC={pval.get('auroc')} | rej={pval.get('rejection_rate_pct')}% (n={pval.get('n_tested')})")
+
+    if args.sync_hub:
+        c_pass = rep.get("ai_draft_green_only", {}).get("captcha2_blind_4way_id_pct") or rep.get("ai_draft", {}).get("captcha2_blind_4way_id_pct")
+        c_rej = rep.get("anti_cheat_proof", {}).get("captcha2_rejection_rate_pct")
+        push_language_progress(
+            iso,
+            captcha_pass_pct=c_pass,
+            captcha_reject_pct=c_rej,
+            summary=(
+                f"Adversarial CAPTCHA + Falsification v2 for {iso}: "
+                f"C2_GREEN={c_pass}%, anti-cheat_reject={c_rej}%, "
+                f"z_vs_M2={sg.get('z_human_above_markov2_null')}"
+            ),
+        )
+        log_trace(
+            stage="qa",
+            action="adversarial_captcha_v2",
+            iso3=iso,
+            status="ok",
+            summary=f"CAPTCHA + Objective Falsification v2 completed for {iso}",
+            payload={
+                "human_spine": rep["human_spine"],
+                "ai_draft": rep["ai_draft"],
+                "ai_draft_green_only": rep["ai_draft_green_only"],
+                "dual_side_profile": ds,
+                "ot_in_nt_cross_witness": {
+                    k: v for k, v in otw.items() if k not in ("worst_discrepancies", "best_matches")
+                },
+                "surgical_falsification_gauntlet": sg,
+                "independent_blind_audit": rep.get("independent_blind_audit"),
+            },
+        )
     print(f"Saved -> {out}")
 
 

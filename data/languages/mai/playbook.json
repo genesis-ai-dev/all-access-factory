@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "iso3": "mai",
+  "name": "Maithili",
+  "aliases": [
+    "Maithili"
+  ],
+  "homonym_blocklist": [],
+  "dialects": [],
+  "scripts": [],
+  "accepted_loanwords": [],
+  "onomasticon_convention": "unknown",
+  "pivots": [
+    "hin-hin2017",
+    "eng-engULB"
+  ],
+  "models": {
+    "draft_gguf": "qwen3-4b",
+    "orchestrated_predict_gguf": "qwen4-35b-a3b",
+    "qlora_base_snap": null
+  },
+  "strategy": {
+    "qlora_threshold_pairs": 500,
+    "mtob_max_verses": 300,
+    "enable_repair_v2": true,
+    "max_repair_verses": 1500
+  },
+  "community_briefs": [],
+  "updated_at": "2026-12-09T19:08:37.507309+00:00"
+}

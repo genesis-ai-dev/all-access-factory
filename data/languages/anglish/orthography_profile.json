@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "iso3": "anglish",
+  "script": "Latn",
+  "status": "calibrated_to_aquilla",
+  "default_convention": "present_day_english_spelling",
+  "spelling_rules": {
+    "modern_spelling": true,
+    "archaic_runes_or_thorn_eth": false,
+    "hurlebatte_cw_spelling": false,
+    "notes": "Aquilla brief specifies present-day English grammar and spelling (e.g., 'goodspell', 'errandgast', 'wanton/wantsome', 'throng', 'knight' — no thorn/eth or 'cw' respelling)."
+  },
+  "pronouns_and_inflection": {
+    "singular_2nd": "thou / thee / thy / thine",
+    "plural_2nd_subject": "ye",
+    "plural_2nd_object": "you",
+    "archaic_verb_endings": "hath, shalt, cometh used sparingly and chiefly in direct speech; narration stays plain"
+  },
+  "punctuation_profile": {
+    "speech_introduction": "Colon introduces speech without quotation marks (e.g., 'And Jesus said to them: Follow me...')",
+    "sbl_brackets_and_variants": "Retain SBL Greek NT bracketed/variant markings and verse boundaries",
+    "narrative_rhythm": "Short strong clauses, plain 'And ... and ...' chains, Markan 'straightway' pace"
+  },
+  "updated_at": "2026-12-10T15:03:00+00:00"
+}

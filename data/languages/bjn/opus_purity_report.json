@@ -1,0 +1,87 @@
+{
+  "iso3": "bjn",
+  "audited_at": "2026-12-08T23:13:59.550165+00:00",
+  "status": "dry_run",
+  "human_spine_size": 7952,
+  "extra_mono_ref_lines": 98,
+  "spine_vs_wiki_divergence_alert": true,
+  "human_char_ll_mu": -6.999,
+  "human_char_ll_sd": 0.45,
+  "scripture_rows": 7936,
+  "non_scripture_total": 25000,
+  "kept_non_scripture": 7379,
+  "quarantined_non_scripture": 17621,
+  "keep_rate_pct": 29.52,
+  "reason_breakdown": {
+    "LOW_CHAR_PURITY": 17103,
+    "LEN_RATIO_OUTLIER": 759,
+    "FOREIGN_LEAK": 274,
+    "SCRIPT_MISMATCH": 31
+  },
+  "sample_quarantined": [
+    {
+      "origin": "opus:wikimedia",
+      "source_en": "In 1604, a second British East India Company voyage to Maluku, and subsequent establishments of trading posts between 16",
+      "target": "Payalaran kadua Parusahaan Hindia Timur Britania ka Maluku bakajadian pas tahun 1604, wan antara tahun 1611 wan 1617 buh",
+      "reasons": [
+        "LOW_CHAR_PURITY(z=-2.94)"
+      ]
+    },
+    {
+      "origin": "opus:wikimedia",
+      "source_en": "In 1619, Jan Pieterszoon Coen was appointed governor-general of the VOC.",
+      "target": "Pas tahun 1619, Jan Pieterszoon Coen dipilih jadi gubernur jendral VOC.",
+      "reasons": [
+        "LOW_CHAR_PURITY(z=-6.89)"
+      ]
+    },
+    {
+      "origin": "opus:wikimedia",
+      "source_en": "On 30 May 1619, Coen, backed by a force of nineteen ships, stormed Jayakarta, driving out the Banten forces, and from th",
+      "target": "Pas tanggal 30 Mei 1619, Coen didangani lawan sambilan walas kapal nang kuat manyarbu Jayakarta. Inya maundurakan buhan ",
+      "reasons": [
+        "LOW_CHAR_PURITY(z=-3.39)"
+      ]
+    },
+    {
+      "origin": "opus:wikimedia",
+      "source_en": "Expansion",
+      "target": "Parluasan",
+      "reasons": [
+        "LOW_CHAR_PURITY(z=-4.92)"
+      ]
+    },
+    {
+      "origin": "opus:wikimedia",
+      "source_en": "A 1735 Dutch East India Company Duit",
+      "target": "Gambar Duit Perusahaan Hindia Timur Belanda tahun 1735",
+      "reasons": [
+        "LOW_CHAR_PURITY(z=-4.01)"
+      ]
+    },
+    {
+      "origin": "opus:wikimedia",
+      "source_en": "Although this plan was never realised, Coen managed to establish a Dutch monopoly of the spice trade through an alliance",
+      "target": "Biar rancana ngini kada parnah tawujud, Coen kawa manjalanakan munupuli Walanda gasan pardagangan rarampah lawan cara ba",
+      "reasons": [
+        "LOW_CHAR_PURITY(z=-2.89)"
+      ]
+    },
+    {
+      "origin": "opus:wikimedia",
+      "source_en": "The Dutch captured Melaka from the Portuguese in 1641 giving them control of the region's seas.[citation needed] Beginni",
+      "target": "Walanda marabut Malaka matan Portugis pas tahun 1641, maulah Walanda kawa maatur wilayah lautnya. Walanda wan Spanyol ba",
+      "reasons": [
+        "LOW_CHAR_PURITY(z=-3.58)"
+      ]
+    },
+    {
+      "origin": "opus:wikimedia",
+      "source_en": "Several Dutch fleets invaded the Spanish Philippines, although these did not manage to capture territory there and peace",
+      "target": "Bubuhan armada Walanda manyarbu Filipina Spanyol, tapi sayang bubuhannya gagal. Imbah ngitu diadaakan kasapakatan damai ",
+      "reasons": [
+        "LOW_CHAR_PURITY(z=-4.24)"
+      ]
+    }
+  ]
+}

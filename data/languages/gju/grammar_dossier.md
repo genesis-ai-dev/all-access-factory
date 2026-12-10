@@ -57,3 +57,11 @@
   - Past copula: `thō (m.sg), thī (f.sg), thā (m.pl), thī̃ (f.pl)`
   - Future: `-gō / -gā / -gī` (`jāū̃gō`, `mārā̃gā`), with first-person plural hortative `-ā̃` (`karā̃`, `khā-lāī̃`)
   - Conjunctive participle: stem + `-kē` (`uṭh-kē`, `dauṛ-kē`, `chā-kē`); Kashmir perfective suffix `-vī` (`āyō-vī hai`).
+
+<!-- community_contrib:ctb_mxfgwbmh_bb277b6641f0 -->
+### Community Frontier Contribution (`orchestrate_chapter_brief` · `anthropic/claude-opus-5.5` via `donor-0639`)
+- **Summary:** Execution brief for Gujari Mark 1:1-15: a dialect/script lock, 24 key terms with alternatives flagged for community decision, morphosyntax constraints drawn from Grierson 1916 (PD) paradigms, verse-by-verse notes, and a data-integrity flag on license-status contradictions in the gju pack.
+- **base_dialect_lock:** Draft each run in ONE dialect. Recommended default: Western/Hazara–AJK Gojri (largest open specimen set: Grierson Hazara Luke 15 + MIT AJK audio). Do not mix: dative mana (W) vs mīnā (E/Kashmir); 'father' bājī/bāpp (W) vs abā (E); locative -bichch/-mā̃ (Hazara) vs -mā (Kashmir/Swat). Produce an Eastern variant only as a separate pass.
+- **register:** Plain spoken Gojri as in the Grierson specimens; nativized Urdu/Persian religious vocabulary is expected and must not be flagged as FOREIGN_LEAK. Avoid importing Sanskritized Hindi (e.g., parmeshwar, sumachār, kshamā, man phirāv) from the hin-hin2017 pivot — use the pivot for meaning only.
+- **script_lock:** Draft in the seed pack's Roman transliteration (ā ē ī ō ū, nasal ̃, retroflex ṭ ḍ ṇ ṛ ḷ). Nastaliq/Devanagari rendering is a downstream transliteration step, not part of this pass.
+- **source_priority:** Meaning from BSB (CC0) first, eng-engULB second, hin-hin2017 for structural cues only. Do NOT copy phrasing from any non-open Urdu/Hindi Bible.

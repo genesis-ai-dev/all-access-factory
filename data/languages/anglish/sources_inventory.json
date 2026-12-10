@@ -1,0 +1,106 @@
+{
+  "iso3": "anglish",
+  "updated_at": "2026-12-10T04:06:59.001266+00:00",
+  "sources": [
+    {
+      "id": "trosel_english_to_anglish",
+      "title": "trosel/English-to-Anglish-Dictionary",
+      "channel": "GitHub",
+      "license": "MIT",
+      "status": "verified_open",
+      "dialect": "Anglish (Anglish Moot community scrape)",
+      "script": "Latn",
+      "modality": "lexicon",
+      "url": "https://github.com/trosel/English-to-Anglish-Dictionary",
+      "records": 9098,
+      "notes": "MIT-licensed structured CSV of attested and unattested Anglish equivalents; ingested into Lane 1 lexicon.tsv."
+    },
+    {
+      "id": "miraheze_anglish_wordbook",
+      "title": "The Anglish Wordbook (anglisc.miraheze.org & linked Sheet)",
+      "channel": "Miraheze / Google Sheets",
+      "license": "CC BY-SA 4.0",
+      "status": "verified_open",
+      "dialect": "Anglish (Hurlebatte & community Wordbook)",
+      "script": "Latn (Oxford English + optional Anglish spelling)",
+      "modality": "lexicon + etymology",
+      "url": "https://anglisc.miraheze.org/wiki/Anglish_Wordbook",
+      "records": 9304,
+      "notes": "CC BY-SA 4.0 live Anglish Wordbook (9304 headword rows -> 19921 gloss pairs in Lane 1 lexicon.tsv)."
+    },
+    {
+      "id": "pure_english_dictionary",
+      "title": "pure-english/dictionary (etymologies.json, english_to_germanic.json)",
+      "channel": "GitHub",
+      "license": "AGPL-3.0",
+      "status": "reference_synthesized",
+      "dialect": "Anglish / Modern English Etymology",
+      "script": "Latn",
+      "modality": "etymology + atomic glossary",
+      "url": "https://github.com/pure-english/dictionary",
+      "records": 81839,
+      "notes": "AGPL-3.0 strong copyleft license; stored strictly in .gitignore'd reference_only/ for etymology auditing and atomic research_glossary.tsv lookups, excluded from Lane 1 lexicon.tsv."
+    },
+    {
+      "id": "anglishsayings_substack",
+      "title": "The Anglish Book of Sayings — Where do you learn Anglish?",
+      "channel": "Substack + X",
+      "license": "Copyright © The Anglish Book of Sayings",
+      "status": "reference_synthesized",
+      "dialect": "Literary Meta-Anglish",
+      "script": "Latn",
+      "modality": "pedagogy + literary sayings",
+      "url": "https://anglishsayings.substack.com/p/where-do-you-learn-anglish",
+      "records": 21,
+      "notes": "Copyrighted prose kept strictly in .gitignore'd reference_only/ and cloning_guard_sentences.txt for Char-4gram Jaccard <= 0.35 non-cloning checks; used only for high-level methodology synthesis."
+    },
+    {
+      "id": "bosworth_toller",
+      "title": "Bosworth-Toller Anglo-Saxon Dictionary",
+      "channel": "Online Dictionary",
+      "license": "Public Domain (1898/1921) / Digital Edition",
+      "status": "cataloged",
+      "dialect": "Old English (ang)",
+      "script": "Latn",
+      "modality": "historical dictionary",
+      "url": "https://bosworthtoller.com",
+      "notes": "Primary Old English lexical authority recommended by anglishsayings; cataloged for targeted theological root verification."
+    },
+    {
+      "id": "wiktionary_en",
+      "title": "Wiktionary (English Etymology)",
+      "channel": "Wikimedia",
+      "license": "CC BY-SA 4.0",
+      "status": "cataloged",
+      "dialect": "English / Germanic cognates",
+      "script": "Latn",
+      "modality": "etymology + cognates",
+      "url": "https://en.wiktionary.org",
+      "notes": "Recommended by anglishsayings for tracing Germanic vs. Romance/Latinate roots."
+    },
+    {
+      "id": "oed_online",
+      "title": "Oxford English Dictionary",
+      "channel": "Reference",
+      "license": "Proprietary / Copyrighted",
+      "status": "cataloged",
+      "dialect": "English historical attestation",
+      "script": "Latn",
+      "modality": "dictionary",
+      "url": "https://oed.com",
+      "notes": "Recommended reference for attested historical usage; never scraped or ingested."
+    },
+    {
+      "id": "literary_anglish_anchors",
+      "title": "Uncleftish Beholding (Poul Anderson) & The Wake (Paul Kingsnorth)",
+      "channel": "Literature",
+      "license": "Copyrighted",
+      "status": "cataloged",
+      "dialect": "Scientific / Literary Anglish",
+      "script": "Latn",
+      "modality": "prose",
+      "url": "https://en.wikipedia.org/wiki/Uncleftish_Beholding",
+      "notes": "Canonical literary exemplars cited in anglishsayings; never ingested into training corpora."
+    }
+  ]
+}

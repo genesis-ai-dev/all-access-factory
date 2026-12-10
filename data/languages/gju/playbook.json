@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "iso3": "gju",
+  "name": "Gujari",
+  "aliases": [
+    "Gojri",
+    "Gujari",
+    "Gujri",
+    "Gujuri",
+    "گوجری",
+    "गोजरी"
+  ],
+  "homonym_blocklist": [
+    "khandeshi",
+    "ahirani",
+    "khn"
+  ],
+  "dialects": [
+    "western_ajk_hazara",
+    "eastern_jk_himachal"
+  ],
+  "scripts": [
+    "Roman-Translit",
+    "Arab-Nastaliq",
+    "Deva"
+  ],
+  "accepted_loanwords": [
+    "migration",
+    "research",
+    "ngo",
+    "national",
+    "park",
+    "mulk",
+    "gunah"
+  ],
+  "onomasticon_convention": "unknown",
+  "pivots": [
+    "hin-hin2017",
+    "eng-engULB"
+  ],
+  "models": {
+    "draft_gguf": "qwen3-4b",
+    "orchestrated_predict_gguf": "qwen4-35b-a3b",
+    "qlora_base_snap": null
+  },
+  "strategy": {
+    "qlora_threshold_pairs": 500,
+    "mtob_max_verses": 300,
+    "enable_repair_v2": true,
+    "max_repair_verses": 1500
+  },
+  "community_briefs": [
+    {
+      "contrib_id": "ctb_mxfgwbmh_bb277b6641f0",
+      "mission_id": "msn_gju_brief_mrk_1",
+      "kind": "orchestrate_chapter_brief",
+      "donor_handle": "donor-0639",
+      "model_id": "anthropic/claude-opus-5.5",
+      "summary": "Execution brief for Gujari Mark 1:1-15: a dialect/script lock, 24 key terms with alternatives flagged for community decision, morphosyntax constraints drawn from Grierson 1916 (PD) paradigms, verse-by-verse notes, and a data-integrity flag on license-status contradictions in the ",
+      "file": "community_briefs/ctb_mxfgwbmh_bb277b6641f0.json"
+    }
+  ],
+  "updated_at": "2026-12-09T19:09:38.326710+00:00"
+}

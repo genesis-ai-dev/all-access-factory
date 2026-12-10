@@ -1,0 +1,120 @@
+{
+  "iso": "mgh",
+  "language_name": "Makhuwa-Meetto",
+  "rules": [
+    {
+      "rule_id": "syntax_conjunctions",
+      "category": "syntax",
+      "english_triggers": [
+        "and",
+        "but",
+        "so"
+      ],
+      "rule_text": "Use 'Na' for 'and', 'nansho' or 'nka' for 'but', and 'Paahi etu' for 'so/therefore'.",
+      "examples": [
+        "Na mimi... lakini...",
+        "Paahi etu... nansho..."
+      ]
+    },
+    {
+      "rule_id": "morph_copula",
+      "category": "morphology",
+      "english_triggers": [
+        "is",
+        "was",
+        "are"
+      ],
+      "rule_text": "Use 'phi' or 'uwo phi' for 'is' and 'aari' for 'was/were' depending on subject class.",
+      "examples": [
+        "uwo phi",
+        "aari"
+      ]
+    },
+    {
+      "rule_id": "case_prepositions",
+      "category": "case_postposition",
+      "english_triggers": [
+        "in",
+        "at",
+        "to",
+        "for"
+      ],
+      "rule_text": "Use 'ni' or 'wo' to denote location ('in') or relationship ('of/to') depending on noun class.",
+      "examples": [
+        "ni yoyo",
+        "wo uthanana",
+        "ni inyu"
+      ]
+    },
+    {
+      "rule_id": "negation_prefix",
+      "category": "negation",
+      "english_triggers": [
+        "not",
+        "no",
+        "never"
+      ],
+      "rule_text": "Negation is often expressed via prefixes like 'kho-' or 'khi-' attached to the verb.",
+      "examples": [
+        "sikusema",
+        "kholinhama",
+        "kholhama"
+      ]
+    },
+    {
+      "rule_id": "tense_aspect_markers",
+      "category": "tense_aspect",
+      "english_triggers": [
+        "will",
+        "did",
+        "has"
+      ],
+      "rule_text": "Use 'va-' or 'vaano-' for future tense and 'a-' or 'na-' for completed/past actions.",
+      "examples": [
+        "vanohalha",
+        "ahonivaha",
+        "aakhulha"
+      ]
+    },
+    {
+      "rule_id": "morph_possessive",
+      "category": "morphology",
+      "english_triggers": [
+        "my",
+        "your",
+        "his",
+        "our"
+      ],
+      "rule_text": "Possession is indicated by noun class prefixes or suffixes (e.g., '-wawe' for 'his/her').",
+      "examples": [
+        "waka mii",
+        "chinyu",
+        "yoyo"
+      ]
+    },
+    {
+      "rule_id": "proper_noun_capitalization",
+      "category": "proper_noun",
+      "english_triggers": [
+        "god",
+        "jesus",
+        "christ"
+      ],
+      "rule_text": "Capitalize divine names (Nlhuku) and biblical figures (Kuristo, Paul).",
+      "examples": [
+        "Nlhuku",
+        "Kuristo Yesu",
+        "Athithi"
+      ]
+    }
+  ],
+  "loanwords": [
+    "Kuristo",
+    "Ayunani",
+    "Uyerusalemu",
+    "Aparamu",
+    "Aisraeli",
+    "Apuroni"
+  ],
+  "orthography_notes": "The script uses Latin characters with specific phonetic clusters like 'kh', 'ph', and 'th'. Double vowels (e.g., 'aa', 'ee') are used to indicate long vowels, and capitalization is strictly applied to religious and proper nouns."
+}

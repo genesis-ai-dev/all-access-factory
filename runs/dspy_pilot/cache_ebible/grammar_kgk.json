@@ -1,0 +1,115 @@
+{
+  "iso": "kgk",
+  "language_name": "Kaiwá",
+  "rules": [
+    {
+      "rule_id": "neg_prefix_nd",
+      "category": "syntax",
+      "english_triggers": [
+        "not",
+        "do not",
+        "cannot"
+      ],
+      "rule_text": "Use the prefix 'nd-' or 'nd-' with suffixes to express negation of verbs or states.",
+      "examples": [
+        "ndaijojavéi-ma ramo",
+        "ndotopái voi"
+      ]
+    },
+    {
+      "rule_id": "tense_future_ta",
+      "category": "morphology",
+      "english_triggers": [
+        "will",
+        "shall"
+      ],
+      "rule_text": "Attach the suffix '-ta' to verbs to indicate future tense or intention.",
+      "examples": [
+        "omombe'u-ta",
+        "oikopa voi"
+      ]
+    },
+    {
+      "rule_id": "aspect_perfective_ma",
+      "category": "morphology",
+      "english_triggers": [
+        "already",
+        "has",
+        "is"
+      ],
+      "rule_text": "Use the suffix '-ma' to indicate completed actions or a state that has already been reached.",
+      "examples": [
+        "oikwaa-ma",
+        "ndaijojavéi-ma"
+      ]
+    },
+    {
+      "rule_id": "case_dative_locative_pe",
+      "category": "case_postposition",
+      "english_triggers": [
+        "to",
+        "for",
+        "towards"
+      ],
+      "rule_text": "Use the suffix '-pe' to indicate direction, location, or the recipient of an action.",
+      "examples": [
+        "Hesu-pe",
+        "Davi-pe"
+      ]
+    },
+    {
+      "rule_id": "case_ablative_gwi",
+      "category": "case_postposition",
+      "english_triggers": [
+        "from",
+        "out of"
+      ],
+      "rule_text": "Use the suffix '-gwi' to indicate origin or movement from a place/source.",
+      "examples": [
+        "yváy-gwi",
+        "upéa-gwi"
+      ]
+    },
+    {
+      "rule_id": "morph_comparative_kwery",
+      "category": "morphology",
+      "english_triggers": [
+        "like",
+        "as"
+      ],
+      "rule_text": "Use 'kwéry' or 'reheve' to express comparison or relation to a person/thing.",
+      "examples": [
+        "ha'e kwéry",
+        "teĩ ha'e kwéry"
+      ]
+    },
+    {
+      "rule_id": "morph_purpose_hagwa",
+      "category": "morphology",
+      "english_triggers": [
+        "in order to",
+        "so that"
+      ],
+      "rule_text": "Attach '-hagwã' to verbs to express purpose or intention (in order to).",
+      "examples": [
+        "omombe'u hagwã",
+        "omotenonde hagwã"
+      ]
+    }
+  ],
+  "loanwords": [
+    "Cafarnaum",
+    "Hesu",
+    "Cristo",
+    "Judeu",
+    "César",
+    "Agripa",
+    "Festo",
+    "Jerusalém",
+    "Moisés",
+    "Davi",
+    "Judas",
+    "João Batista"
+  ],
+  "orthography_notes": "The script uses Latin characters with frequent use of the glottal stop (represented by an apostrophe, e.g., 'ha'e'). Nasalization and vowel quality are often indicated through context or specific vowel combinations, and hyphens are used extensively to connect prefixes and suffixes to roots."
+}

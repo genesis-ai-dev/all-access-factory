@@ -1,0 +1,40 @@
+{
+  "iso3": "anglish",
+  "name": "Anglish",
+  "tier": "custom_aquilla_cloud_pipeline",
+  "publish_to_rosetta_hub": false,
+  "execution_backend": "cloud_agent_models_no_linux_gpu",
+  "counts": {
+    "lane1_lexicon_entries": 28874,
+    "trosel_raw_rows": 9098,
+    "miraheze_wordbook_rows": 9304,
+    "miraheze_gloss_pairs": 19921,
+    "lane2_research_glossary_entries": 14222,
+    "lane2_cloning_guard_sentences": 21,
+    "bsb_verses_audited": 31086,
+    "bsb_tokens_audited": 729480,
+    "pre_1066_christian_loan_types": 23,
+    "top_non_germanic_audited": 150,
+    "aquilla_files": 26,
+    "aquilla_translated_cells": 84,
+    "aquilla_validated_cells": 16,
+    "aquilla_active_terms": 82,
+    "aquilla_live_filled_cells": 7939,
+    "aquilla_live_total_cells": 7939,
+    "aquilla_live_validated_cells": 16,
+    "aquilla_forbidden_renderings": 96,
+    "cloud_drafted_verses": 7855,
+    "cloud_drafted_purity_pass_pct": 99.97
+  },
+  "files_sha256": {
+    "lexicon.tsv": "166b1205147b6f4ac532de88077fae9a7ebbbc8b09cb5f0ecc6aef1969386baf",
+    "bsb_etymology_audit.json": "274a7fdcef99492b775e08644916f8924895606e86dacaa619a1ad0a74872be8",
+    "sources_inventory.json": "5b86eaa07f50be9a865cf5a853d88783d5b6797997b7100e75d8516fb98ff77a",
+    "playbook.json": "f0c58d1c490809c448d5508e51e35d0723903ec7f645feda5f68649f925bb48a",
+    "orthography_profile.json": "e8ba3f1fd7905bb99d1a3b67c3fe717c77af91cfce42647097b7049a2f7760ef",
+    "onomasticon_profile.json": "4d2016e9258cb2f7e78693dd35901ecec862bcf8e74a1c2a711fcbf80a0782ed",
+    "grammar_dossier.md": "923f5b6d8dc28370572d9436efb3fb8f7394fe63e2e135434720049e6ce5c9ae",
+    "aquilla_calibration_summary.json": "b6bddc48e3c1301025dc81bfa3a5e48fa9f7020c735088501d2f265275530e19"
+  },
+  "updated_at": "2026-12-10T17:25:31.423696+00:00"
+}

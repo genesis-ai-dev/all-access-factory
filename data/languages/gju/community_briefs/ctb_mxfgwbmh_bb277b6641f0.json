@@ -1,0 +1,299 @@
+{
+  "contrib_id": "ctb_mxfgwbmh_bb277b6641f0",
+  "mission_id": "msn_gju_brief_mrk_1",
+  "kind": "orchestrate_chapter_brief",
+  "donor_handle": "donor-0639",
+  "model_id": "anthropic/claude-opus-5.5",
+  "summary": "Execution brief for Gujari Mark 1:1-15: a dialect/script lock, 24 key terms with alternatives flagged for community decision, morphosyntax constraints drawn from Grierson 1916 (PD) paradigms, verse-by-verse notes, and a data-integrity flag on license-status contradictions in the gju pack.",
+  "data": {
+    "chunk_key": "rosetta/packs/gju/chunks/MRK_1.json",
+    "data_integrity_flags": [
+      {
+        "issue": "gju pack sources_inventory marks junaidaslam/gojri-devanagari-nastaliq-lexicon (derived from a copyrighted dictionary, ISBN 978-81-19225-29-3) as 'reference_synthesized' with 37,205 entries, and junaidaslam/gojri-english-dictionary (CC BY-NC 4.0) as 'verified_open' with 558 phrases + 51 proverbs extracted into the open lexicon + parallel pack. The grammar dossier and resources table say both are quarantined. CC BY-NC content cannot be relicensed into a CC BY-SA 4.0 corpus. The Nastaliq-script entries in lexicon_sample (e.g., the proverb row) appear to come from these sources.",
+        "recommendation": "Re-audit lexicon.tsv and seed_parallel.jsonl, strip NC/copyright-derived rows, and regenerate the pack. This brief deliberately uses none of the Nastaliq lexicon rows.",
+        "severity": "high"
+      },
+      {
+        "issue": "onomasticon_json has 0 anchors for gju; proper-noun choices above are proposals, not attested Gojri usage.",
+        "recommendation": "Validate against Door43 OBS4All gju audio once transcribed.",
+        "severity": "low"
+      }
+    ],
+    "execution_brief": {
+      "base_dialect_lock": "Draft each run in ONE dialect. Recommended default: Western/Hazara–AJK Gojri (largest open specimen set: Grierson Hazara Luke 15 + MIT AJK audio). Do not mix: dative mana (W) vs mīnā (E/Kashmir); 'father' bājī/bāpp (W) vs abā (E); locative -bichch/-mā̃ (Hazara) vs -mā (Kashmir/Swat). Produce an Eastern variant only as a separate pass.",
+      "register": "Plain spoken Gojri as in the Grierson specimens; nativized Urdu/Persian religious vocabulary is expected and must not be flagged as FOREIGN_LEAK. Avoid importing Sanskritized Hindi (e.g., parmeshwar, sumachār, kshamā, man phirāv) from the hin-hin2017 pivot — use the pivot for meaning only.",
+      "script_lock": "Draft in the seed pack's Roman transliteration (ā ē ī ō ū, nasal ̃, retroflex ṭ ḍ ṇ ṛ ḷ). Nastaliq/Devanagari rendering is a downstream transliteration step, not part of this pass.",
+      "source_priority": "Meaning from BSB (CC0) first, eng-engULB second, hin-hin2017 for structural cues only. Do NOT copy phrasing from any non-open Urdu/Hindi Bible."
+    },
+    "framing": "Open AI First-Draft Starter Kit — machine-generated brief; not a human translation; all key-term choices require review by Gojri-speaking believers.",
+    "key_terms": [
+      {
+        "alt": [
+          "Allāh"
+        ],
+        "en": "God",
+        "note": "Khudā attested in pack lexicon. Many Gojri speakers are Muslim; Allāh vs Khudā is a community decision — flag.",
+        "primary": "Khudā"
+      },
+      {
+        "alt": [
+          "Yisū",
+          "Yīshu"
+        ],
+        "en": "Jesus",
+        "note": "Īsā is the Urdu/Islamic-background form likely most recognizable; Yisū is used by Urdu-speaking churches; Yīshu is Hindi. COMMUNITY DECISION — must be consistent book-wide.",
+        "primary": "Īsā"
+      },
+      {
+        "alt": [],
+        "en": "Christ / Messiah",
+        "note": "Īsā Masīh as the full name in v1.",
+        "primary": "Masīh"
+      },
+      {
+        "alt": [],
+        "en": "Son of God",
+        "note": "Keep literal (pūt attested). Theologically sensitive for Muslim-background readers; do not paraphrase away, but mark for consultant review and possible footnote.",
+        "primary": "Khudā-kō Pūt"
+      },
+      {
+        "alt": [
+          "changī khabar"
+        ],
+        "en": "gospel / good news",
+        "note": "Avoid Hindi susamāchār.",
+        "primary": "khushkhabrī"
+      },
+      {
+        "alt": [
+          "paighambar"
+        ],
+        "en": "prophet",
+        "note": "",
+        "primary": "nabī"
+      },
+      {
+        "alt": [
+          "paighām-lēṇ-ālō"
+        ],
+        "en": "messenger (v2)",
+        "note": "Distinguish from 'angel' (v13).",
+        "primary": "qāsid"
+      },
+      {
+        "alt": [
+          "ujāṛ"
+        ],
+        "en": "wilderness",
+        "note": "Do NOT use jhāḍ (=forest in pack lexicon); wilderness here is uninhabited dry land.",
+        "primary": "bayābān"
+      },
+      {
+        "alt": [
+          "Khudāwand"
+        ],
+        "en": "Lord",
+        "note": "Khudāwand common in Urdu church usage for YHWH/Lord in Isa 40:3 citation.",
+        "primary": "Mālik"
+      },
+      {
+        "alt": [
+          "pāṇī-mā ghusl dēṇō"
+        ],
+        "en": "baptize / baptism",
+        "note": "Loan is acceptable; descriptive alternative for oral comprehension. COMMUNITY DECISION.",
+        "primary": "baptismā dēṇō / baptismā"
+      },
+      {
+        "alt": [],
+        "en": "repent / repentance",
+        "note": "Widely nativized; avoid Hindi man phirānā.",
+        "primary": "taubā karṇō / taubā"
+      },
+      {
+        "alt": [],
+        "en": "forgiveness",
+        "note": "",
+        "primary": "māfī"
+      },
+      {
+        "alt": [
+          "ghunāh"
+        ],
+        "en": "sin(s)",
+        "note": "Attested in pack lexicon (both spellings); pick one orthography.",
+        "primary": "gunāh"
+      },
+      {
+        "alt": [
+          "iqrār karṇō"
+        ],
+        "en": "confess",
+        "note": "",
+        "primary": "apṇā gunāh mannṇā"
+      },
+      {
+        "alt": [
+          "Rūh-ul-Quds"
+        ],
+        "en": "Holy Spirit",
+        "note": "Rūh-ul-Quds has a distinct Islamic referent (Gabriel) — avoid as primary.",
+        "primary": "Pāk Rūh"
+      },
+      {
+        "alt": [],
+        "en": "Spirit (vv10,12)",
+        "note": "Capitalize in Roman; same referent as v8.",
+        "primary": "Rūh"
+      },
+      {
+        "alt": [
+          "arsh"
+        ],
+        "en": "heaven(s)",
+        "note": "v10 'heavens breaking open' — āsmān phaṭṭṇō.",
+        "primary": "āsmān"
+      },
+      {
+        "alt": [
+          "ghuggī"
+        ],
+        "en": "dove",
+        "note": "",
+        "primary": "kabūtar"
+      },
+      {
+        "alt": [
+          "laḍlō"
+        ],
+        "en": "beloved",
+        "note": "m.sg agreement with pūt.",
+        "primary": "piyārō"
+      },
+      {
+        "alt": [],
+        "en": "Satan",
+        "note": "",
+        "primary": "Shaitān"
+      },
+      {
+        "alt": [],
+        "en": "angels",
+        "note": "",
+        "primary": "farishtā (pl.)"
+      },
+      {
+        "alt": [
+          "parakhṇō"
+        ],
+        "en": "tempted / tested",
+        "note": "",
+        "primary": "āzmāish karṇī"
+      },
+      {
+        "alt": [
+          "Khudā-kō rāj"
+        ],
+        "en": "kingdom of God",
+        "note": "bādshāhī f. → genitive -kī.",
+        "primary": "Khudā-kī bādshāhī"
+      },
+      {
+        "alt": [],
+        "en": "believe",
+        "note": "",
+        "primary": "īmān lyāṇō / yaqīn karṇō"
+      }
+    ],
+    "license": "CC BY-SA 4.0",
+    "morphosyntax_constraints": [
+      "Word order SOV; postpositions follow the noun (Ēkuṇ-ādmī-kā dō pūt thā).",
+      "Gender-number agreement on adjectives, genitives and verbs: m.sg -ō, m.pl -ā, f.sg/pl -ī/-ī̃. Genitive -kō/-kā/-kī agrees with the POSSESSED noun (Khudā-kō pūt; Khudā-kī bādshāhī).",
+      "Ergative pattern: transitive perfective subject takes -nē (us-nē … baṇḍ-dittō); verb agrees with object. Intransitive perfective subject unmarked (ōh chalē-gēō).",
+      "Dative/indirect object -nā (Hazara) ; ablative -taī̃/-thū̃; locative -bichch/-mā̃.",
+      "Past copula thō/thī/thā/thī̃; future -gō/-gā/-gī (e.g., bhējū̃gō 'I will send'); conjunctive participle stem+kē (nikaḷ-kē 'having come out').",
+      "Compound/light verbs are natural (kharāb kar-chhuṛĕō, baṇḍ-dittō): prefer V+dēṇō/lēṇō/jāṇō compounds over Hindi-style nominal 'karnā' calques where a simple verb exists.",
+      "Quotations: introduce with a speech verb + direct quote; Grierson specimens use kĕhō/kihō 'said'. Keep direct speech for OT citation in vv2–3 and divine voice v11."
+    ],
+    "proper_nouns": {
+      "Galilee": "Galīl",
+      "Isaiah": "Yasāyāh (alt. Isha‘yā)",
+      "Jerusalem": "Yarūshalam",
+      "John": "Yūhannā (alt. Yahyā — Islamic form; COMMUNITY DECISION, pair with Jesus choice)",
+      "Jordan (river)": "Yardan daryā",
+      "Judea": "Yahūdiyā",
+      "Nazareth": "Nāṣrat",
+      "note": "Lock spellings in the onomasticon after first use; onomasticon_json for gju currently has 0 anchors, so these become seed anchors."
+    },
+    "qa_checks_for_workers": [
+      "Every verse must keep the same base dialect markers (spot-check dative and 'father/son' forms).",
+      "No Sanskritized Hindi lexemes from the pivot (parmeshwar, sumachār, kshamā, prachār as verb).",
+      "Key terms and proper nouns exactly as locked above; any deviation = RED.",
+      "Char-4gram Jaccard ≤0.35 vs. any non-open Urdu/Hindi Bible text.",
+      "Label output: 'Open AI First-Draft Starter Kit (CC BY-SA 4.0) — machine draft, requires community review.'"
+    ],
+    "verse_notes": [
+      {
+        "note": "Verbless heading. Genitive chain: Khudā-kā Pūt Īsā Masīh-kī khushkhabrī-kō shurū. Watch -kō/-kā/-kī agreement on each head.",
+        "vref": "MRK 1:1"
+      },
+      {
+        "note": "Citation formula 'as it is written' → jis-ṭarā̃ Yasāyāh nabī-kī kitāb-mā likhyō-vō hai. 1sg future 'I will send' (bhējū̃gō); 'ahead of You' → tērā aggē. Address to Messiah uses tū̃ (intimate, as in Grierson father-son speech).",
+        "vref": "MRK 1:2"
+      },
+      {
+        "note": "Nested quote; plural imperatives tayyār karō / sīdhā karō. 'paths' plural masc → rastā sīdhā.",
+        "vref": "MRK 1:3"
+      },
+      {
+        "note": "'John the Baptist' as epithet: baptismā dēṇ-ālō Yūhannā. Purpose 'for forgiveness of sins' → gunāhā̃-kī māfī wāstē. Two participial activities: imperfective participles + thō.",
+        "vref": "MRK 1:4"
+      },
+      {
+        "note": "Hyperbolic 'all' (sārō Yahūdiyā mulk); intransitive 'went out' unmarked subject; passive 'were baptized by him' → better active-causative: unhā̃-nē … us-taī̃ baptismā liyō (as in Hindi pivot structure).",
+        "vref": "MRK 1:5"
+      },
+      {
+        "note": "Habitual past: pahrē-thō, khā-thō. Lexemes: ūṭh-kā bāḷ (camel hair), chamṛā-kō paṭkō (leather belt), ṭiḍḍī (locusts), jangḷī shahd/mākhyō (wild honey). chām/chamṛā preferred over the Nastaliq lexicon entry.",
+        "vref": "MRK 1:6"
+      },
+      {
+        "note": "Comparative 'more powerful than I' → mērā-taī̃ zyādā zōrāwar. 'Not worthy to stoop and untie' → conj. participle jhuk-kē … khōlṇ-kē lāyaq nā.",
+        "vref": "MRK 1:7"
+      },
+      {
+        "note": "Contrast with 'but' (par/magar). Instrumental 'with water/with Spirit' → pāṇī-nāḷ / Pāk Rūh-nāḷ (nāḷ attested in Kashmir specimen).",
+        "vref": "MRK 1:8"
+      },
+      {
+        "note": "Temporal frame unhā̃ dihāṛā̃-mā̃ (dihāṛō attested). 'came from Nazareth in Galilee' → Galīl-kā Nāṣrat-taī̃ āyō.",
+        "vref": "MRK 1:9"
+      },
+      {
+        "note": "Immediacy 'as soon as' → jyū̃ hī … nikaḷ-kē uppar āyō, ōh-nē dēkhyō. Simile 'like a dove' → kabūtar-kī ṭarā̃.",
+        "vref": "MRK 1:10"
+      },
+      {
+        "note": "Divine direct speech; 2sg tū̃. 'in You I am well pleased' → hū̃ tērā-taī̃ bōht khush hū̃ (khushī attested).",
+        "vref": "MRK 1:11"
+      },
+      {
+        "note": "Causative force 'drove' → Rūh-nē us-nā … ghallyō/bhējyō; keep urgency with tursat/fōran.",
+        "vref": "MRK 1:12"
+      },
+      {
+        "note": "Duration chālī dihāṛā̃; ongoing participle for 'being tempted'. 'wild animals' jangḷī jānwar; angels ministered → farishtā us-kī khidmat karē-thā (khizamt/khidmat attested in dossier as nativized).",
+        "vref": "MRK 1:13"
+      },
+      {
+        "note": "Passive 'after John was arrested' → Yūhannā-kē pakṛyā-jāṇ pichchhē (pichchhē attested). Do not borrow Hindi 'pakaṛvāe jāne'.",
+        "vref": "MRK 1:14"
+      },
+      {
+        "note": "Two-clause speech + two imperatives (plural): taubā karō, tē khushkhabrī uppar īmān lyāō. 'time is fulfilled' → waqt pūrō hō-gyō.",
+        "vref": "MRK 1:15"
+      }
+    ]
+  },
+  "verified_at": "2026-12-09T19:09:38.326231+00:00"
+}

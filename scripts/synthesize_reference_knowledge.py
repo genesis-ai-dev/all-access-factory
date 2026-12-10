@@ -355,8 +355,18 @@ def main() -> None:
     ap = argparse.ArgumentParser(description="Transformative reference dictionary synthesizer (Guardrail #3 compliant)")
     ap.add_argument("--iso", default="gju")
     ap.add_argument("--refresh", action="store_true")
+    ap.add_argument("--sync-hub", action="store_true", help="Sync reference vault + public transformative notes to R2 via ai.frontierrnd.com")
     args = ap.parse_args()
     synthesize_language(args.iso, refresh=args.refresh)
+    if args.sync_hub:
+        try:
+            import sys as _sys
+            if str(Path(__file__).resolve().parent) not in _sys.path:
+                _sys.path.insert(0, str(Path(__file__).resolve().parent))
+            from sync_corpus_to_r2 import sync_language as sync_corpus_language
+            sync_corpus_language(args.iso, register_resources=True, agent_id="transformative-synthesizer")
+        except Exception as exc:
+            print(f"[synthesize-warn] R2 sync failed for {args.iso}: {exc}", flush=True)
 
 
 if __name__ == "__main__":

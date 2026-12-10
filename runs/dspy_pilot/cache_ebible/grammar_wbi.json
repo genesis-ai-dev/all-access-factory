@@ -1,0 +1,112 @@
+{
+  "iso": "wbi",
+  "language_name": "Vwanji",
+  "rules": [
+    {
+      "rule_id": "syntax_copula_zero",
+      "category": "syntax",
+      "english_triggers": [
+        "is",
+        "was",
+        "are"
+      ],
+      "rule_text": "The copula 'to be' is often omitted or expressed through noun phrase structure in present and past tense.",
+      "examples": [
+        "USalimoni akampaapa uBohasi",
+        "uNguluve ghwa vafue"
+      ]
+    },
+    {
+      "rule_id": "morph_past_prefix",
+      "category": "morphology",
+      "english_triggers": [
+        "did",
+        "ed",
+        "past"
+      ],
+      "rule_text": "Past tense is indicated by the prefix 'aly-' or 'al-' attached to the verb stem.",
+      "examples": [
+        "alyasimuike",
+        "alyavaposisie"
+      ]
+    },
+    {
+      "rule_id": "morph_present_prefix",
+      "category": "morphology",
+      "english_triggers": [
+        "is",
+        "ing",
+        "currently"
+      ],
+      "rule_text": "Present or continuous actions often use the prefix 'a-' or 'ak-' before the verb stem.",
+      "examples": [
+        "akajovile",
+        "akavona"
+      ]
+    },
+    {
+      "rule_id": "case_genitive_preposition",
+      "category": "case_postposition",
+      "english_triggers": [
+        "of",
+        "from"
+      ],
+      "rule_text": "Possession and origin are expressed using prepositions like 'mwa' (in/of) or 'kuhuma' (from).",
+      "examples": [
+        "uBohasi mwa Lahavu",
+        "kuhuma ibudua"
+      ]
+    },
+    {
+      "rule_id": "morph_definite_article",
+      "category": "morphology",
+      "english_triggers": [
+        "the",
+        "a"
+      ],
+      "rule_text": "Definite articles or markers for proper nouns often appear as a prefix 'u-' or 'u-' before the name.",
+      "examples": [
+        "uBohasi",
+        "uYese",
+        "uAdamu"
+      ]
+    },
+    {
+      "rule_id": "negation_prefix",
+      "category": "negation",
+      "english_triggers": [
+        "not",
+        "no"
+      ],
+      "rule_text": "Negation is achieved by adding the prefix 'na-' or 'ni-' to the verb or noun.",
+      "examples": [
+        "naghwe Nguluve ghwa vafue",
+        "nasilima"
+      ]
+    },
+    {
+      "rule_id": "proper_noun_prefix",
+      "category": "proper_noun",
+      "english_triggers": [
+        "name"
+      ],
+      "rule_text": "Proper names typically take a leading 'u-' or 'u' prefix to denote the subject.",
+      "examples": [
+        "uYese",
+        "uAdamu",
+        "uBohasi"
+      ]
+    }
+  ],
+  "loanwords": [
+    "Nguluve",
+    "Kilisite",
+    "Agripa",
+    "Yerusalemu",
+    "Israel",
+    "Musa",
+    "Adamu",
+    "Eefa"
+  ],
+  "orthography_notes": "The script uses Latin characters with some use of apostrophes (e.g., um'bili) to indicate glottal stops or contractions. Vowel length and emphasis are not explicitly marked with diacritics, but word boundaries are clearly defined by prefixes."
+}

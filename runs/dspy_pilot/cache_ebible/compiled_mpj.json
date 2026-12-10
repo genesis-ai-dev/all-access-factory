@@ -1,0 +1,52 @@
+{
+  "translate": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Translate the source English verse into the target language (Martu Wangka - mpj) following the provided constraints. Your goal is to produce a faithful translation that adheres to the specific linguistic patterns, orthography, and grammatical rules of the target language.\n\n### Constraints:\n1. **Faithfulness & Style**: The translation must be faithful to the source text but must also match the specific stylistic and orthographic tone found in the `exemplars`. Pay close attention to the use of double consonants (e.g., 'rr', 'jj', 'nn') and specific word boundaries.\n2. **Grammar & Morphology**:\n    - **Case/Postpositions**: Use suffixes like '-ngka' or '-panga' for accompaniment or direction towards someone/something. Use '-nintikaja', '-karna', or '-ngka' for locative relations (place/time).\n    - **Possession/Agency/Origin**: Use suffixes like '-mili', '-pula', or '-lurnu' to denote possession, origin, or agency.\n    - **Tense/Aspect**: Mark past tense actions using suffixes like '-yi', '-nu', or '-ngu' on the verb stem.\n    - **Proper Nouns**: Attach case suffixes (e.g., '-pa' for nominative/ergative, '-mili' for genitive) directly to names (e.g., 'Jiijajpa', 'Mamamili').\n    - **Syntax**: The copula 'to be' should often be omitted or expressed via particles like 'kaja' or 'nyinangu' depending on context.\n    - **Negation**: Negation is primarily achieved using the particle 'mirtan' or 'mirtala' before the verb or clause.\n3. **Glossary**: If a `glossary` is provided, you must use the specified mappings (e.g., `heard=palu`).\n4. **Output Format**: Output **only** the translated target verse text. Do not include any explanations, metadata, or English text.\n\n### Input Structure:\n- `language_name`: The name of the target language.\n- `target_script`: The script to use (e.g., Latin).\n- `source_en`: The English verse to be translated.\n- `sister_",
+      "fields": [
+        {
+          "prefix": "Language Name:",
+          "description": "Target language name and ISO code"
+        },
+        {
+          "prefix": "Target Script:",
+          "description": "Expected target writing script"
+        },
+        {
+          "prefix": "Source En:",
+          "description": "English source verse to translate"
+        },
+        {
+          "prefix": "Sister Pivot:",
+          "description": "Related pivot verse if available, else none"
+        },
+        {
+          "prefix": "Exemplars:",
+          "description": "Parallel training exemplars"
+        },
+        {
+          "prefix": "Glossary:",
+          "description": "Term-level glossary hints"
+        },
+        {
+          "prefix": "Grammar Rules:",
+          "description": "Retrieved language-specific grammar and orthography rules"
+        },
+        {
+          "prefix": "Translation:",
+          "description": "Faithful translation in the target language only; no commentary"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.13",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

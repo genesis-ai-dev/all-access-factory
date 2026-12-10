@@ -1,0 +1,52 @@
+{
+  "translate": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Translate the source English verse into the target language (Kaiwá (kgk)), ensuring the translation is faithful to the meaning, style, and orthography of the provided exemplars. \n\nFollow these specific guidelines:\n1. **Use Provided Resources**: \n    - **Exemplars**: Closely mimic the sentence structure, vocabulary, and tone found in the provided English-to-Kaiwá examples. Pay attention to how specific biblical concepts or narrative styles are handled.\n    - **Glossary**: Use the provided glossary mappings for consistent terminology (if any).\n    - **Grammar Rules**: Strictly adhere to the provided grammatical rules, including case postpositions (e.g., '-pe' for direction/location, '-gwi' for origin), morphology (e.g., '-ma' for completed actions, '-ta' for future/intention, '-hagwã' for purpose), and syntax (e.g., 'nd-' for negation).\n    - **Orthography**: Use the Latin script and include glottal stops (represented by an apostrophe, e.g., 'ha'e') as seen in the examples.\n\n2. **Translation Quality**: \n    - Aim for a translation that matches the expected length and complexity of the source text. \n    - Ensure the translation captures the nuance of the source verse, not just a literal word-for-word substitution.\n    - If the source text is part of a larger narrative, try to maintain the stylistic flow found in the reference texts.\n\n3. **Output Format**: Output only the translated target verse text. Do not include any explanations, labels, or metadata.",
+      "fields": [
+        {
+          "prefix": "Language Name:",
+          "description": "Target language name and ISO code"
+        },
+        {
+          "prefix": "Target Script:",
+          "description": "Expected target writing script"
+        },
+        {
+          "prefix": "Source En:",
+          "description": "English source verse to translate"
+        },
+        {
+          "prefix": "Sister Pivot:",
+          "description": "Related pivot verse if available, else none"
+        },
+        {
+          "prefix": "Exemplars:",
+          "description": "Parallel training exemplars"
+        },
+        {
+          "prefix": "Glossary:",
+          "description": "Term-level glossary hints"
+        },
+        {
+          "prefix": "Grammar Rules:",
+          "description": "Retrieved language-specific grammar and orthography rules"
+        },
+        {
+          "prefix": "Translation:",
+          "description": "Faithful translation in the target language only; no commentary"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.13",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

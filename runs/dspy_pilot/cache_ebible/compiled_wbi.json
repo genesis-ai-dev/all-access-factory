@@ -1,0 +1,52 @@
+{
+  "translate": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Translate the source verse faithfully into the target language, following the supplied\nexemplars, glossary mappings, and retrieved grammar rules. Output only the target verse text.",
+      "fields": [
+        {
+          "prefix": "Language Name:",
+          "description": "Target language name and ISO code"
+        },
+        {
+          "prefix": "Target Script:",
+          "description": "Expected target writing script"
+        },
+        {
+          "prefix": "Source En:",
+          "description": "English source verse to translate"
+        },
+        {
+          "prefix": "Sister Pivot:",
+          "description": "Related pivot verse if available, else none"
+        },
+        {
+          "prefix": "Exemplars:",
+          "description": "Parallel training exemplars"
+        },
+        {
+          "prefix": "Glossary:",
+          "description": "Term-level glossary hints"
+        },
+        {
+          "prefix": "Grammar Rules:",
+          "description": "Retrieved language-specific grammar and orthography rules"
+        },
+        {
+          "prefix": "Translation:",
+          "description": "Faithful translation in the target language only; no commentary"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.13",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

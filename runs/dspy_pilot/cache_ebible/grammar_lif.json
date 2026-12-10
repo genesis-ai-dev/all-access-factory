@@ -1,0 +1,115 @@
+{
+  "iso": "lif",
+  "language_name": "Limbu",
+  "rules": [
+    {
+      "rule_id": "syntax_copula",
+      "category": "syntax",
+      "english_triggers": [
+        "is",
+        "was",
+        "are"
+      ],
+      "rule_text": "The copula 'to be' is often expressed through case endings or specific particles like 'vaye' for past tense.",
+      "examples": [
+        "Salmon was the father... -> सल्‍मोनरे़ कुस्‍साः...",
+        "The eye is the lamp... -> मिक्‍किङ्‌ग नासिङ्‌गे़न् थक्‍कोबा..."
+      ]
+    },
+    {
+      "rule_id": "morph_genitive_ablative",
+      "category": "morphology",
+      "english_triggers": [
+        "of",
+        "from"
+      ],
+      "rule_text": "Genitive and ablative relationships are marked by suffixes like '-re' or '-laam' depending on context.",
+      "examples": [
+        "father of Boaz -> बोअज वये़",
+        "from heaven -> खाम्‍बेःक्‍मो साङ्‌ग्राम्‍पेदाङ्‌लाम्"
+      ]
+    },
+    {
+      "rule_id": "case_dative_benefactive",
+      "category": "case_postposition",
+      "english_triggers": [
+        "to",
+        "for"
+      ],
+      "rule_text": "Dative and benefactive cases use suffixes like '-laam' or '-laa' to indicate direction or purpose.",
+      "examples": [
+        "to them -> खे़न्",
+        "for you -> निङ्‌वाॽफुमाङ्‌ङिल्‍ले़"
+      ]
+    },
+    {
+      "rule_id": "negation_particles",
+      "category": "negation",
+      "english_triggers": [
+        "not",
+        "no",
+        "do not"
+      ],
+      "rule_text": "Negation is achieved using particles like 'na' or 'in' combined with specific verb forms.",
+      "examples": [
+        "do not find -> मे़गोःत्तु",
+        "do not lie -> इङ्‌गाॽ इङ्‌ले़क् मे़बाःत्तान्‍लो"
+      ]
+    },
+    {
+      "rule_id": "tense_past",
+      "category": "tense_aspect",
+      "english_triggers": [
+        "said",
+        "spoke",
+        "came"
+      ],
+      "rule_text": "Past tense is often indicated by specific verb endings or auxiliary structures.",
+      "examples": [
+        "said -> मे़त्तुसि",
+        "came -> खाम्‍बेःक्‍मोलाम्‍बा"
+      ]
+    },
+    {
+      "rule_id": "morph_possessive",
+      "category": "morphology",
+      "english_triggers": [
+        "my",
+        "your",
+        "his"
+      ],
+      "rule_text": "Possessive pronouns are expressed through pronominal suffixes or preceding possessive particles.",
+      "examples": [
+        "my Lord -> खुने़ॽ दादोः",
+        "your eye -> खे़ने़ॽ मिक्‍किन्"
+      ]
+    },
+    {
+      "rule_id": "ortho_nasalization",
+      "category": "orthography",
+      "english_triggers": [],
+      "rule_text": "Use Chandrabindu (ँ) and Anusvara (ं) to denote nasalization and specific vowel qualities.",
+      "examples": [
+        "हे़क्‍क्‍याङ्",
+        "आस्‍साःहाॽ"
+      ]
+    }
+  ],
+  "loanwords": [
+    "Salmon",
+    "Boaz",
+    "Rahab",
+    "Ruth",
+    "Obed",
+    "Jesse",
+    "Jesus",
+    "Judas",
+    "Rabbi",
+    "Peter",
+    "Simon",
+    "Paul",
+    "Agrippa",
+    "Jerusalem"
+  ],
+  "orthography_notes": "The text uses Devanagari with extensive use of nukta (dots below characters) and specific vowel markers to represent Limbu phonology. Nasalization is marked with Anusvara and Chandrabindu. Punctuation includes traditional marks like the double danda (॥) for sentence endings."
+}

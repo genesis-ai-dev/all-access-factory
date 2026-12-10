@@ -1,0 +1,111 @@
+{
+  "iso": "mpj",
+  "language_name": "Martu Wangka",
+  "rules": [
+    {
+      "rule_id": "syntax_copula_omission",
+      "category": "syntax",
+      "english_triggers": [
+        "is",
+        "was",
+        "are"
+      ],
+      "rule_text": "The copula 'to be' is often omitted or expressed through specific particles like 'kaja' or 'nyinangu' depending on context.",
+      "examples": [
+        "Jaalmankura kaja Puuyajpa nyinangu.",
+        "Jiijajpa yaka yikipayi, mirta wangkangu."
+      ]
+    },
+    {
+      "rule_id": "morph_genitive_allative",
+      "category": "morphology",
+      "english_triggers": [
+        "of",
+        "by",
+        "from"
+      ],
+      "rule_text": "Use suffixes like '-mili', '-pula', or '-lurnu' to denote possession, origin, or agency (of/by/from).",
+      "examples": [
+        "Puuyajju Ruujjupula manu kaja Yupitpa.",
+        "Jiijajmili walyjakaja"
+      ]
+    },
+    {
+      "rule_id": "morph_locative",
+      "category": "morphology",
+      "english_triggers": [
+        "at",
+        "in",
+        "on"
+      ],
+      "rule_text": "Locative relations are expressed using suffixes such as '-nintikaja', '-karna', or '-ngka' to indicate place or time.",
+      "examples": [
+        "Palujanu wangka-nintikaja yankupayiya wilykiwana",
+        "Tawun Jupangkarna nyinapayi"
+      ]
+    },
+    {
+      "rule_id": "negation_mirtan",
+      "category": "negation",
+      "english_triggers": [
+        "not",
+        "no"
+      ],
+      "rule_text": "Negation is primarily achieved using the particle 'mirtan' or 'mirtala' before the verb or clause.",
+      "examples": [
+        "mirtan jii warntukaja kawa!",
+        "mirtala Jarritingka warrkamurrinpa"
+      ]
+    },
+    {
+      "rule_id": "tense_past_suffix",
+      "category": "tense_aspect",
+      "english_triggers": [
+        "went",
+        "said",
+        "saw"
+      ],
+      "rule_text": "Past tense actions are often marked by suffixes like '-yi', '-nu', or '-ngu' on the verb stem.",
+      "examples": [
+        "Jiijajpa yaka yikipayi",
+        "Jaanju jilanya wajarnu"
+      ]
+    },
+    {
+      "rule_id": "case_comitative_allative",
+      "category": "case_postposition",
+      "english_triggers": [
+        "with",
+        "to"
+      ],
+      "rule_text": "Use suffixes like '-ngka' or '-panga' to indicate accompaniment or direction towards someone/something.",
+      "examples": [
+        "Jiijajpanga",
+        "Maaja majulu palunyalu yarrarnu japirnu"
+      ]
+    },
+    {
+      "rule_id": "proper_noun_suffixing",
+      "category": "proper_noun",
+      "english_triggers": [
+        "Jesus",
+        "God"
+      ],
+      "rule_text": "Proper nouns often take case suffixes (e.g., '-pa' for nominative/ergative or '-mili' for genitive) directly attached to the name.",
+      "examples": [
+        "Jiijajpa",
+        "Mamamili",
+        "Kurayijpa"
+      ]
+    }
+  ],
+  "loanwords": [
+    "Jiijaj",
+    "Kurayij",
+    "Juwu",
+    "Timiti",
+    "Parajim",
+    "Jupangkarna"
+  ],
+  "orthography_notes": "The script uses Latin characters with frequent use of double consonants (e.g., 'rr', 'jj', 'nn') to represent specific phonemes. Punctuation follows standard English conventions, but word boundaries often incorporate complex agglutinative suffixes."
+}

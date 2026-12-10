@@ -36,6 +36,12 @@ from rosetta_hub_client import (
     push_language_progress,
     resolve_lang_meta,
 )
+from rosetta_playbook import (
+    compute_seed_pack_hash,
+    load_or_init_playbook,
+    stage_matches_hash,
+    write_run_manifest_stage,
+)
 
 STATE_PATH = ROOT / "runs" / "factory_daemon_state.json"
 
@@ -229,6 +235,160 @@ def _maybe_run_shunt_audit(
         print(f"[shunt-audit-warn] {iso}: non-fatal shunt audit error ({exc})", flush=True)
 
 
+def _maybe_run_repair_v2(
+    iso: str,
+    args: argparse.Namespace,
+    sync_hub: bool,
+    playbook: dict[str, Any],
+    seed_hash: str,
+) -> bool:
+    """Run Layer 6 Closed-Loop Monotonic Repair (v1 -> v2) once qa_audit_v1 is ready."""
+    if getattr(args, "skip_repair", False):
+        return False
+    strat = playbook.get("strategy") or {}
+    if not strat.get("enable_repair_v2", True):
+        return False
+
+    run_dir = ROOT / "runs" / f"{iso}_pilot"
+    qa_v1 = run_dir / "qa_audit_v1.jsonl"
+    v2_bt = run_dir / "whole_bible_v2_bt.jsonl"
+    qa_v2_sum = run_dir / "qa_audit_v2_summary.json"
+    if not qa_v1.exists():
+        return False
+    if v2_bt.exists() and qa_v2_sum.exists() and v2_bt.stat().st_mtime >= qa_v1.stat().st_mtime:
+        return False
+
+    fwd_gguf = run_dir / "checkpoints" / f"{iso}_fwd.gguf"
+    rev_gguf = run_dir / "checkpoints" / f"{iso}_rev.gguf"
+    if not (fwd_gguf.exists() and rev_gguf.exists()):
+        return False
+
+    max_repair = int(strat.get("max_repair_verses") or getattr(args, "max_repair", 1500))
+    base_model = (playbook.get("models") or {}).get("draft_gguf") or "qwen3-4b"
+    gpu = wait_for_gpu(
+        args.min_vram_infer,
+        task_label=f"repair-v2:{iso}",
+        iso=iso,
+        poll_seconds=args.poll_seconds,
+        sync_hub=sync_hub,
+    )
+    cmd = [
+        args.python_bin,
+        str(SCRIPTS_DIR / "autonomous_repair_and_export.py"),
+        "--iso", iso,
+        "--run-dir", str(run_dir),
+        "--max-repair", str(max_repair),
+        "--port", str(args.port),
+        "--parallel", str(args.parallel),
+        "--gpu", gpu,
+        "--base-model", str(base_model),
+    ]
+    if sync_hub:
+        cmd.append("--sync-hub")
+    try:
+        run_step(cmd, f"repair-v2-{iso}")
+        write_run_manifest_stage(run_dir, "repair_v2", seed_hash, {"max_repair": max_repair, "base_model": base_model})
+        return True
+    except Exception as exc:
+        print(f"[repair-warn] {iso}: non-fatal Layer 6 repair error ({exc})", flush=True)
+        return False
+
+
+def _maybe_process_community_contributions(args: argparse.Namespace, sync_hub: bool) -> bool:
+    """Pull, Locked-Judge verify, and merge pending_qa community contributions from hub."""
+    if getattr(args, "skip_community_contributions", False):
+        return False
+    script = SCRIPTS_DIR / "process_community_contributions.py"
+    if not script.exists():
+        return False
+    cmd = [args.python_bin, str(script), "--apply-reviews"]
+    if sync_hub:
+        cmd.append("--sync-hub")
+    try:
+        out = subprocess.check_output(cmd, cwd=str(ROOT), text=True, timeout=180)
+        parsed = json.loads(out) if out.strip().startswith("{") else {}
+        checked = int(parsed.get("checked") or 0)
+        passed = int(parsed.get("passed") or 0)
+        if checked > 0:
+            print(
+                f"[community] Locked Judge processed {checked} pending_qa contributions "
+                f"(passed={passed}, merged_isos={parsed.get('merged_isos')})",
+                flush=True,
+            )
+            return True
+    except Exception as exc:
+        print(f"[community-warn] non-fatal contribution check error ({exc})", flush=True)
+    return False
+
+
+def _maybe_run_qa_and_captcha(
+    iso: str,
+    args: argparse.Namespace,
+    sync_hub: bool,
+    bt_path: Path,
+) -> bool:
+    """Run 7-layer QA + Objective Falsification CAPTCHA v2 automatically after back-translation."""
+    if not bt_path.exists():
+        return False
+    did_work = False
+    run_dir = ROOT / "runs" / f"{iso}_pilot"
+    qa_jsonl = run_dir / "qa_audit_v1.jsonl"
+    qa_sum = run_dir / "qa_audit_v1_summary.json"
+    captcha_rep = run_dir / "rosetta_captcha_report.json"
+
+    if not getattr(args, "skip_qa", False):
+        need_qa = (
+            not qa_jsonl.exists()
+            or not qa_sum.exists()
+            or qa_jsonl.stat().st_mtime < bt_path.stat().st_mtime
+        )
+        if need_qa:
+            qa_cmd = [
+                args.python_bin,
+                str(SCRIPTS_DIR / "autonomous_qa_engine.py"),
+                "--iso", iso,
+                "--mode", "audit-bible",
+                "--run-dir", str(run_dir),
+                "--input", bt_path.name,
+                "--out-prefix", "qa_audit_v1",
+            ]
+            if sync_hub:
+                qa_cmd.append("--sync-hub")
+            try:
+                run_step(qa_cmd, f"qa-{iso}")
+                did_work = True
+            except Exception as exc:
+                print(f"[qa-warn] {iso}: non-fatal QA audit error ({exc})", flush=True)
+
+    if not getattr(args, "skip_captcha", False) and qa_jsonl.exists():
+        need_captcha = (
+            not captcha_rep.exists()
+            or captcha_rep.stat().st_mtime < qa_jsonl.stat().st_mtime
+        )
+        if need_captcha:
+            cap_cmd = [
+                args.python_bin,
+                str(SCRIPTS_DIR / "rosetta_captcha.py"),
+                "--iso", iso,
+                "--qa-jsonl", str(qa_jsonl),
+                "--sample-n", "2000",
+            ]
+            blind_url = getattr(args, "blind_auditor_url", None)
+            if blind_url:
+                cap_cmd.extend([
+                    "--blind-auditor-url", str(blind_url),
+                    "--blind-sample-n", str(getattr(args, "blind_sample_n", 80)),
+                ])
+            if sync_hub:
+                cap_cmd.append("--sync-hub")
+            try:
+                run_step(cap_cmd, f"captcha-{iso}")
+                did_work = True
+            except Exception as exc:
+                print(f"[captcha-warn] {iso}: non-fatal CAPTCHA error ({exc})", flush=True)
+    return did_work
+
+
 def maybe_sync_to_aquilla(iso: str, args: argparse.Namespace) -> None:
     """Push completed drafts into Aquilla if an Aquilla token + project exist (human-edit-safe)."""
     cred_dir = Path.home() / ".config" / "project-rosetta"
@@ -275,6 +435,30 @@ def maybe_sync_to_aquilla(iso: str, args: argparse.Namespace) -> None:
         print(f"[aquilla-warn] push({iso}->{pid}): {exc}", flush=True)
 
 
+def _maybe_filter_opus(iso: str, args: argparse.Namespace) -> None:
+    """Filter OPUS slices on human-spine purity before QLoRA training when not yet audited."""
+    lang_dir = ROOT / "data" / "languages" / iso
+    report_path = lang_dir / "opus_purity_report.json"
+    fwd_gguf = ROOT / "runs" / f"{iso}_pilot" / "checkpoints" / f"{iso}_fwd.gguf"
+    if report_path.exists() or fwd_gguf.exists():
+        return
+    if not (lang_dir / "seed_parallel.jsonl").exists():
+        return
+    try:
+        run_step(
+            [
+                args.python_bin,
+                str(SCRIPTS_DIR / "filter_opus_with_fastnat.py"),
+                "--iso", iso,
+                "--apply",
+                "--rebuild-splits",
+            ],
+            f"opus-purity-{iso}",
+        )
+    except Exception as exc:
+        print(f"[opus-purity-warn] {iso}: non-fatal OPUS filter error ({exc})", flush=True)
+
+
 def process_language(iso: str, args: argparse.Namespace, state: dict[str, Any]) -> str:
     iso = iso.strip().lower()
     meta = resolve_lang_meta(iso)
@@ -287,25 +471,43 @@ def process_language(iso: str, args: argparse.Namespace, state: dict[str, Any]) 
 
     train_count = ensure_language_prepared(iso, args)
     ensure_data_exhausted(iso, args, sync_hub)
+    _maybe_filter_opus(iso, args)
+    playbook = load_or_init_playbook(iso, save=True)
+    base_model = (playbook.get("models") or {}).get("draft_gguf") or "qwen3-4b"
+    qlora_threshold = int((playbook.get("strategy") or {}).get("qlora_threshold_pairs") or 500)
+    mtob_target_verses = max(
+        int(args.mtob_max_verses),
+        int((playbook.get("strategy") or {}).get("mtob_max_verses") or 100),
+    )
+    seed_hash = compute_seed_pack_hash(iso, base_model=base_model)["seed_pack_hash"]
+
     train_count = count_lines(ROOT / "data" / "languages" / iso / "splits" / "train.jsonl")
     if train_count == 0:
         msg = f"No zero-leakage parallel pairs found yet for {meta['name']} ({iso}); needs corpus harvest."
         print(f"[skip] {msg}", flush=True)
-        if sync_hub:
+        if sync_hub and not stage_matches_hash(run_dir, "needs_corpus_logged", seed_hash):
             push_language_progress(iso, stage="needs_corpus", status="queued", progress_pct=15.0, summary=msg)
             log_trace(stage="harvest", action="needs_corpus", iso3=iso, status="warn", summary=msg)
+            write_run_manifest_stage(run_dir, "needs_corpus_logged", seed_hash)
         return "needs_corpus"
 
-    # Regime A: Low-resource MTOB Bootstrap (< 500 parallel pairs)
-    if train_count < 500:
+    # Regime A: Low-resource MTOB Bootstrap (< qlora_threshold parallel pairs)
+    if train_count < qlora_threshold:
         wb_path = run_dir / "whole_bible_v1.jsonl"
         ckpt_count = count_lines(run_dir / "mtob_draft_ckpt.jsonl")
-        if ckpt_count >= args.mtob_max_verses and wb_path.exists():
-            print(f"[done] {iso}: MTOB starter already has {ckpt_count} AI verses; skipping GPU re-run.", flush=True)
+        hash_fresh = stage_matches_hash(run_dir, "mtob_draft", seed_hash)
+        if hash_fresh and ckpt_count >= mtob_target_verses and wb_path.exists():
             _maybe_run_shunt_audit(iso, args, sync_hub, wb_path)
-            maybe_sync_to_aquilla(iso, args)
-            return "mtob_complete"
+            if not stage_matches_hash(run_dir, "aquilla_pushed", seed_hash):
+                maybe_sync_to_aquilla(iso, args)
+                write_run_manifest_stage(run_dir, "aquilla_pushed", seed_hash)
+            return "mtob_up_to_date"
 
+        if not hash_fresh and ckpt_count > 0:
+            print(
+                f"[upgrade] {iso}: seed_pack_hash changed ({seed_hash}); re-running MTOB starter ({mtob_target_verses}v, model={base_model})",
+                flush=True,
+            )
         gpu = wait_for_gpu(
             args.min_vram_infer,
             task_label=f"mtob-starter:{iso}",
@@ -317,10 +519,11 @@ def process_language(iso: str, args: argparse.Namespace, state: dict[str, Any]) 
             args.python_bin,
             str(SCRIPTS_DIR / "mtob_draft_starter.py"),
             "--iso", iso,
-            "--max-verses", str(args.mtob_max_verses),
+            "--max-verses", str(mtob_target_verses),
             "--port", str(args.port),
             "--parallel", str(args.parallel),
             "--gpu", gpu,
+            "--base-model", str(base_model),
         ]
         if getattr(args, "skip_shunt_audit", False):
             cmd.append("--skip-shunt-audit")
@@ -329,9 +532,11 @@ def process_language(iso: str, args: argparse.Namespace, state: dict[str, Any]) 
         run_step(cmd, f"mtob-{iso}")
         _maybe_run_shunt_audit(iso, args, sync_hub, wb_path)
         maybe_sync_to_aquilla(iso, args)
-        return "mtob_complete"
+        write_run_manifest_stage(run_dir, "aquilla_pushed", seed_hash)
+        return "mtob_upgraded"
 
-    # Regime B: Full Dual QLoRA + Held-Out Eval + Whole-Bible Draft + Blind BT (>= 500 pairs)
+    # Regime B: Full Dual QLoRA + Held-Out Eval + Whole-Bible Draft + Blind BT + QA + Repair (>= 500 pairs)
+    did_work = False
     fwd_gguf = ckpt_dir / f"{iso}_fwd.gguf"
     rev_gguf = ckpt_dir / f"{iso}_rev.gguf"
     if not (fwd_gguf.exists() and rev_gguf.exists()):
@@ -351,6 +556,8 @@ def process_language(iso: str, args: argparse.Namespace, state: dict[str, Any]) 
         if sync_hub:
             cmd.append("--sync-hub")
         run_step(cmd, f"qlora-{iso}")
+        write_run_manifest_stage(run_dir, "qlora_train", seed_hash)
+        did_work = True
 
     eval_summary = run_dir / "eval_summary.json"
     if not eval_summary.exists():
@@ -369,10 +576,12 @@ def process_language(iso: str, args: argparse.Namespace, state: dict[str, Any]) 
             "--port", str(args.port),
             "--parallel", str(args.parallel),
             "--gpu", gpu,
+            "--base-model", str(base_model),
         ]
         if sync_hub:
             cmd.append("--sync-hub")
         run_step(cmd, f"eval-{iso}")
+        did_work = True
 
     wb_path = run_dir / "whole_bible_v1.jsonl"
     if not wb_path.exists() or count_lines(wb_path) < 30000:
@@ -391,10 +600,12 @@ def process_language(iso: str, args: argparse.Namespace, state: dict[str, Any]) 
             "--port", str(args.port),
             "--parallel", str(args.parallel),
             "--gpu", gpu,
+            "--base-model", str(base_model),
         ]
         if sync_hub:
             cmd.append("--sync-hub")
         run_step(cmd, f"draft-{iso}")
+        did_work = True
 
     bt_path = run_dir / "whole_bible_v1_bt.jsonl"
     if not bt_path.exists() or count_lines(bt_path) < 30000:
@@ -413,12 +624,15 @@ def process_language(iso: str, args: argparse.Namespace, state: dict[str, Any]) 
             "--port", str(args.port),
             "--parallel", str(args.parallel),
             "--gpu", gpu,
+            "--base-model", str(base_model),
         ]
         if sync_hub:
             cmd.append("--sync-hub")
         run_step(cmd, f"bt-{iso}")
+        did_work = True
 
-    if sync_hub:
+    # Log whole_bible_complete to hub ONCE per seed_pack_hash (stops infinite trace spam!)
+    if sync_hub and (did_work or not stage_matches_hash(run_dir, "hub_complete_logged", seed_hash)):
         human_count = count_lines(ROOT / "data" / "languages" / iso / "seed_scripture.jsonl")
         total_lines = count_lines(wb_path)
         ai_count = max(0, total_lines - human_count)
@@ -437,11 +651,19 @@ def process_language(iso: str, args: argparse.Namespace, state: dict[str, Any]) 
             iso3=iso,
             status="ok",
             summary=f"Whole Bible + Blind BT finished for {meta['name']} ({iso})",
-            payload={"human_verses": human_count, "ai_verses": ai_count, "total_verses": total_lines},
+            payload={"human_verses": human_count, "ai_verses": ai_count, "total_verses": total_lines, "seed_pack_hash": seed_hash},
         )
+        write_run_manifest_stage(run_dir, "hub_complete_logged", seed_hash)
+
+    qa_did = _maybe_run_qa_and_captcha(iso, args, sync_hub, bt_path)
+    did_work = did_work or qa_did
     _maybe_run_shunt_audit(iso, args, sync_hub, wb_path)
-    maybe_sync_to_aquilla(iso, args)
-    return "whole_bible_complete"
+    rep_did = _maybe_run_repair_v2(iso, args, sync_hub, playbook, seed_hash)
+    did_work = did_work or rep_did
+    if did_work or not stage_matches_hash(run_dir, "aquilla_pushed", seed_hash):
+        maybe_sync_to_aquilla(iso, args)
+        write_run_manifest_stage(run_dir, "aquilla_pushed", seed_hash)
+    return "whole_bible_updated" if did_work else "whole_bible_up_to_date"
 
 
 def discover_queue(base_queue: list[str]) -> list[str]:
@@ -476,6 +698,43 @@ def main() -> None:
         help="Disable automatic Macro Shunting audit (rosetta_shunt_controller.py --mode audit-shunt)",
     )
     ap.add_argument(
+        "--skip-qa",
+        action="store_true",
+        help="Disable automatic 7-Layer QA audit after backtranslate-all",
+    )
+    ap.add_argument(
+        "--skip-captcha",
+        action="store_true",
+        help="Disable automatic Objective Falsification CAPTCHA v2 after QA audit",
+    )
+    ap.add_argument(
+        "--skip-repair",
+        action="store_true",
+        help="Disable automatic Layer 6 closed-loop monotonic repair (v1 -> v2)",
+    )
+    ap.add_argument(
+        "--max-repair",
+        type=int,
+        default=1500,
+        help="Default max RED/hard-defect verses per language for Layer 6 repair",
+    )
+    ap.add_argument(
+        "--skip-community-contributions",
+        action="store_true",
+        help="Disable pulling & Locked-Judge verifying pending_qa community contributions",
+    )
+    ap.add_argument(
+        "--blind-auditor-url",
+        default=None,
+        help="Optional independent OpenAI-compatible LLM endpoint for blind MTOB auditing (e.g. http://127.0.0.1:5801/v1/chat/completions)",
+    )
+    ap.add_argument(
+        "--blind-sample-n",
+        type=int,
+        default=80,
+        help="Number of AI verses per language to sample for independent blind auditing",
+    )
+    ap.add_argument(
         "--enable-shunt-audit",
         action="store_true",
         help=argparse.SUPPRESS,
@@ -505,6 +764,7 @@ def main() -> None:
 
     while True:
         state["cycles"] += 1
+        cycle_did_work = _maybe_process_community_contributions(args, sync_hub)
         queue = discover_queue(base_queue)
         state["queue"] = queue
         save_state(state)
@@ -512,6 +772,8 @@ def main() -> None:
         for iso in queue:
             try:
                 outcome = process_language(iso, args, state)
+                if outcome not in ("mtob_up_to_date", "whole_bible_up_to_date", "needs_corpus"):
+                    cycle_did_work = True
                 state["results"][iso] = {"outcome": outcome, "at": utc_now()}
                 state["errors"].pop(iso, None)
             except Exception as exc:
@@ -537,12 +799,13 @@ def main() -> None:
             print("[daemon] Completed --once pass; exiting cleanly.", flush=True)
             break
 
+        sleep_s = args.poll_seconds if cycle_did_work else max(args.poll_seconds, 180)
         if sync_hub:
             heartbeat_agent(
-                current_task=f"Cycle {state['cycles']} complete; polling {args.poll_seconds}s for new work",
+                current_task=f"Cycle {state['cycles']} complete; polling {sleep_s}s for new work",
                 status="idle",
             )
-        time.sleep(args.poll_seconds)
+        time.sleep(sleep_s)
 
 
 if __name__ == "__main__":

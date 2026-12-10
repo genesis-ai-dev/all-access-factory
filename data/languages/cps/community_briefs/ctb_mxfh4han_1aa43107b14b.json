@@ -1,0 +1,300 @@
+{
+  "contrib_id": "ctb_mxfh4han_1aa43107b14b",
+  "mission_id": "msn_cps_brief_mrk_1",
+  "kind": "orchestrate_chapter_brief",
+  "donor_handle": "donor-0639",
+  "model_id": "anthropic/claude-opus-5.5",
+  "summary": "Provisional execution brief for Capiznon Mark 1:1-15 using a Hiligaynon-baseline grammar (verb-initial focus system, case markers, linker), key terms with alternatives, and per-verse voice/focus guidance; flags that the cps pack has no seed data and that the chunk lacks the ceb/tgl pivots, so all Capiznon-specific forms need native-speaker verification.",
+  "data": {
+    "chunk_key": "rosetta/packs/cps/chunks/MRK_1.json",
+    "confidence": "low-to-moderate. Grammar and key terms come from general knowledge of Hiligaynon, Capiznon's close relative within Visayan, which is well documented. Capiznon-specific lexicon and pronunciation are NOT verified.",
+    "data_integrity_flags": [
+      {
+        "issue": "cps pack is empty: seed_manifest, orthography_profile, sources_inventory, grammar, lexicon and resources are all null/empty. There are zero Capiznon text samples, so no claim in this brief about Capiznon-specific forms is grounded in project data.",
+        "recommendation": "Harvest open Capiznon sources (e.g., Wikipedia/Wiktionary if available, open-licensed oral recordings, Hiligaynon open Scripture as a closer pivot than Tagalog) before spawning drafting missions; otherwise drafts will effectively be Hiligaynon.",
+        "severity": "high"
+      },
+      {
+        "issue": "Mission instructions reference ceb-cebulb and tgl-tglulb pivots, but the MRK_1 chunk contains only eng-engULB.",
+        "recommendation": "Regenerate the chunk with the declared pivots, or update the mission text.",
+        "severity": "medium"
+      },
+      {
+        "issue": "Mission text asserts 'l/y morphophonemics' as a Capiznon distinction. I could not verify this from any provided data and did not build rules on it.",
+        "recommendation": "Confirm with a linguistic source before encoding it as a QA rule.",
+        "severity": "medium"
+      },
+      {
+        "issue": "Language is labeled Tier 3 'Zero-Scripture'. Not verified here.",
+        "recommendation": "Check existing Capiznon Scripture portions before full-Bible drafting, to avoid duplicating existing work.",
+        "severity": "low"
+      }
+    ],
+    "execution_brief": {
+      "baseline_strategy": "Draft on a Hiligaynon grammatical baseline, which Capiznon shares closely. Mark every word whose Capiznon form may differ from Hiligaynon with [cps-verify]. Do not invent 'distinctive' Capiznon forms to make the text look less like Hiligaynon. A clean Hiligaynon-like draft that native reviewers localize is safer than a fabricated dialect.",
+      "orthography": "Standard Filipino-Visayan Roman orthography (a e/i o/u, ng digraph, glottal stops not marked). Use Spanish-derived church terms in nativized spelling (Dios/Diyos, Espiritu).",
+      "pivot_priority": "BSB (CC0) for meaning → eng-engULB. The ceb-cebulb and tgl-tglulb pivots named in the mission are absent from the chunk. If they are added, use Cebuano only for Visayan structural cues and avoid Cebuano-only lexemes (e.g., Cebuano 'karon/unya' patterns, 'kini/kana' demonstratives, which differ from Hiligaynon 'ini/ina/ato'). Tagalog is a lower-value pivot: avoid Tagalog lexemes and the Tagalog 'ng/nang' marker system."
+    },
+    "framing": "Open AI First-Draft Starter Kit — machine-generated brief; not a human translation. PROVISIONAL: built without any Capiznon seed data.",
+    "key_terms": [
+      {
+        "alt": [
+          "Diyos"
+        ],
+        "en": "God",
+        "note": "Spelling convention — community decision.",
+        "primary": "Dios"
+      },
+      {
+        "alt": [
+          "Hesus"
+        ],
+        "en": "Jesus",
+        "note": "Spanish-derived spelling standard in Visayan churches.",
+        "primary": "Jesus"
+      },
+      {
+        "alt": [
+          "Kristo"
+        ],
+        "en": "Christ",
+        "note": "",
+        "primary": "Cristo"
+      },
+      {
+        "alt": [],
+        "en": "Son of God",
+        "note": "",
+        "primary": "Anak sang Dios"
+      },
+      {
+        "alt": [
+          "Ebanghelyo"
+        ],
+        "en": "gospel / good news",
+        "note": "Maayong Balita is transparent to all readers.",
+        "primary": "Maayong Balita"
+      },
+      {
+        "alt": [
+          "propeta"
+        ],
+        "en": "prophet",
+        "note": "[cps-verify]",
+        "primary": "manalagna"
+      },
+      {
+        "alt": [
+          "sugo"
+        ],
+        "en": "messenger",
+        "note": "[cps-verify]; keep distinct from 'angel'.",
+        "primary": "manugbalita"
+      },
+      {
+        "alt": [
+          "disyerto"
+        ],
+        "en": "wilderness",
+        "note": "Deserted/uninhabited place; avoid 'kagulangan' (forest) [cps-verify].",
+        "primary": "kamingawan"
+      },
+      {
+        "alt": [
+          "Ginuo"
+        ],
+        "en": "Lord",
+        "note": "[cps-verify spelling].",
+        "primary": "Ginoo"
+      },
+      {
+        "alt": [],
+        "en": "baptize / baptism",
+        "note": "Established Visayan church term.",
+        "primary": "bunyag / bunyagan, pagbunyag"
+      },
+      {
+        "alt": [
+          "magbag-o sang tagipusuon"
+        ],
+        "en": "repent / repentance",
+        "note": "[cps-verify]",
+        "primary": "maghinulsol / paghinulsol"
+      },
+      {
+        "alt": [],
+        "en": "forgiveness",
+        "note": "",
+        "primary": "kapatawaran"
+      },
+      {
+        "alt": [],
+        "en": "sin(s)",
+        "note": "",
+        "primary": "sala (mga sala)"
+      },
+      {
+        "alt": [
+          "nagtuad"
+        ],
+        "en": "confess",
+        "note": "[cps-verify]",
+        "primary": "nagsugid sang ila mga sala"
+      },
+      {
+        "alt": [
+          "Balaan nga Espiritu"
+        ],
+        "en": "Holy Spirit",
+        "note": "Community decision; both used in Visayan churches.",
+        "primary": "Espiritu Santo"
+      },
+      {
+        "alt": [],
+        "en": "heaven(s)",
+        "note": "",
+        "primary": "langit"
+      },
+      {
+        "alt": [],
+        "en": "dove",
+        "note": "[cps-verify]",
+        "primary": "salampati"
+      },
+      {
+        "alt": [
+          "pinalangga"
+        ],
+        "en": "beloved",
+        "note": "",
+        "primary": "hinigugma"
+      },
+      {
+        "alt": [],
+        "en": "Satan",
+        "note": "",
+        "primary": "Satanas"
+      },
+      {
+        "alt": [],
+        "en": "angels",
+        "note": "",
+        "primary": "mga anghel"
+      },
+      {
+        "alt": [],
+        "en": "tempt",
+        "note": "[cps-verify]",
+        "primary": "tilawan (gintilawan)"
+      },
+      {
+        "alt": [],
+        "en": "kingdom of God",
+        "note": "",
+        "primary": "ginharian sang Dios"
+      },
+      {
+        "alt": [],
+        "en": "believe",
+        "note": "magtuo sa Maayong Balita.",
+        "primary": "magtuo"
+      },
+      {
+        "alt": [],
+        "en": "time is fulfilled",
+        "note": "tion/tiyempo [cps-verify].",
+        "primary": "nag-abot na ang tion"
+      }
+    ],
+    "license": "CC BY-SA 4.0",
+    "morphosyntax_constraints": [
+      "Verb-initial clauses (V-S-O or V-O-S are both normal); the topic/absolutive NP is marked by ang (common) / si (personal name).",
+      "Case markers (Hiligaynon baseline): ABS ang/si, GEN sang/ni (pl. sanday/ni-), OBL sa/kay (pl. kanday). [cps-verify: some West Visayan varieties use 'kang' for oblique personal; confirm Capiznon form.]",
+      "Linker nga between modifier and head (ang hinigugma nga Anak).",
+      "Focus/voice system: actor focus mag-/nag- (intentional), -um- / naga- (progressive nag-/naga-); patient focus -on / gin- (perfective); locative -an / gin-...-an; instrumental/conveyance i- / gin-. Choose focus by which participant is the topic; do not calque English passives with a separate auxiliary.",
+      "Aspect: completed gin-/nag-; ongoing naga-/gina-; contemplated (future) mag-/-on/-an with no prefix change. Imperatives: actor-focus mag- (pl. addressee via kamo) or patient-focus -a/-i forms.",
+      "Pronouns (Hiligaynon): ako, ikaw/ka, siya, kita (incl.), kami (excl.), kamo, sila; GEN ko/nakon, mo/nimo, niya, naton, namon, ninyo, nila; OBL sa akon, sa imo, sa iya. Inclusive/exclusive 'we' must be chosen deliberately (none in this chunk except implied).",
+      "Existential may/wala; negation indi (non-past) / wala (past)."
+    ],
+    "proper_nouns": {
+      "Galilee": "Galilea",
+      "Isaiah": "Isaias",
+      "Jerusalem": "Jerusalem",
+      "John": "Juan",
+      "Jordan (river)": "suba sang Jordan",
+      "Judea": "Judea",
+      "Nazareth": "Nazaret",
+      "note": "Spanish-derived forms are standard in Philippine Christian usage; seed these as onomasticon anchors."
+    },
+    "qa_checks_for_workers": [
+      "Each [cps-verify] item must be listed in draft notes for native review, not silently resolved.",
+      "No Tagalog markers (ng/nang/mga used Tagalog-style) and no Cebuano-only demonstratives or particles.",
+      "Consistent focus morphology: the ang-marked NP must match the verb's focus affix.",
+      "Proper nouns and key terms exactly as locked above.",
+      "Label: 'Open AI First-Draft Starter Kit (CC BY-SA 4.0) — machine draft based on a Hiligaynon baseline; requires Capiznon community review.'"
+    ],
+    "verse_notes": [
+      {
+        "note": "Verbless heading: Ini ang sinugdan sang Maayong Balita parte kay Jesu-Cristo, ang Anak sang Dios. Personal-name genitive uses ni / kay forms.",
+        "vref": "MRK 1:1"
+      },
+      {
+        "note": "Citation: Subong sang nasulat sa libro ni Isaias nga manalagna. Divine 1sg future: Ipadala ko (instrumental/conveyance focus, topic = messenger). Second person singular addressed to Messiah: imo.",
+        "vref": "MRK 1:2"
+      },
+      {
+        "note": "Nested quote; plural imperatives addressed to people: Ihanda ninyo... tadlungon ninyo (patient focus). 'voice of one calling' → tingog sang isa nga nagasinggit.",
+        "vref": "MRK 1:3"
+      },
+      {
+        "note": "Actor-focus progressive for ongoing activity: nagabunyag kag nagawali. Purpose: agod mapatawad ang ila mga sala.",
+        "vref": "MRK 1:4"
+      },
+      {
+        "note": "BSB passive 'were baptized by him' → patient focus with genitive agent: ginbunyagan sila niya sa suba sang Jordan. Participial 'confessing' → sa tion nga ginsugid nila...",
+        "vref": "MRK 1:5"
+      },
+      {
+        "note": "Habitual past with naga- forms. Lexemes: balahibo sang kamelyo, panikit nga paha (leather belt) [cps-verify], dulon (locust) [cps-verify], dugos sang talon (wild honey) [cps-verify].",
+        "vref": "MRK 1:6"
+      },
+      {
+        "note": "Comparative: mas gamhanan pa sang sa akon. 'not worthy' → indi ako takos; stoop + untie as serial verbs: magpaduko kag magbadbad sang higot sang iya sandalyas.",
+        "vref": "MRK 1:7"
+      },
+      {
+        "note": "Contrast ugaling/pero. Instrumental: sa tubig / sa Espiritu Santo. Keep tense contrast (completed vs. future) per BSB.",
+        "vref": "MRK 1:8"
+      },
+      {
+        "note": "Frame: Sadtong mga adlaw... Patient focus for Jesus being baptized: ginbunyagan siya ni Juan.",
+        "vref": "MRK 1:9"
+      },
+      {
+        "note": "Immediacy: Sang pagguwa ni Jesus sa tubig, nakita niya dayon... 'heavens breaking open' → nagabuka ang langit (pl. reading optional). Simile: subong sang salampati.",
+        "vref": "MRK 1:10"
+      },
+      {
+        "note": "Divine speech, 2sg: Ikaw ang akon hinigugma nga Anak; nalipay gid ako sa imo.",
+        "vref": "MRK 1:11"
+      },
+      {
+        "note": "Causative force: ginpaagto / gintulod siya sang Espiritu sa kamingawan, with 'dayon' for immediacy.",
+        "vref": "MRK 1:12"
+      },
+      {
+        "note": "Duration: sa sulod sang kap-atan ka adlaw (numeral linker 'ka'). Ongoing patient focus: ginatilawan siya ni Satanas. Angels served: ginaalagaran siya sang mga anghel.",
+        "vref": "MRK 1:13"
+      },
+      {
+        "note": "'After John was arrested' → Sang ulihi nga gindakop si Juan...",
+        "vref": "MRK 1:14"
+      },
+      {
+        "note": "Two plural imperatives: Maghinulsol kamo kag magtuo sa Maayong Balita! 'is near' → malapit na.",
+        "vref": "MRK 1:15"
+      }
+    ]
+  },
+  "verified_at": "2026-12-09T19:09:37.163713+00:00"
+}

@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "iso3": "bjn",
+  "name": "Banjar",
+  "aliases": [
+    "Banjar",
+    "Banjarese",
+    "Bahasa Banjar"
+  ],
+  "homonym_blocklist": [
+    "minangkabau",
+    "min"
+  ],
+  "dialects": [
+    "banjar_kuala",
+    "banjar_hulu"
+  ],
+  "scripts": [
+    "Latn"
+  ],
+  "accepted_loanwords": [],
+  "onomasticon_convention": "unknown",
+  "pivots": [
+    "ind-indayt",
+    "eng-engULB"
+  ],
+  "models": {
+    "draft_gguf": "qwen3-4b",
+    "orchestrated_predict_gguf": "qwen4-35b-a3b",
+    "qlora_base_snap": null
+  },
+  "strategy": {
+    "qlora_threshold_pairs": 500,
+    "mtob_max_verses": 300,
+    "enable_repair_v2": true,
+    "max_repair_verses": 1500
+  },
+  "community_briefs": [
+    {
+      "contrib_id": "ctb_mxfcfd47_9d88fb3593d9",
+      "mission_id": "msn_bjn_brief_mrk_1",
+      "kind": "orchestrate_chapter_brief",
+      "donor_handle": "ryder-codex",
+      "model_id": "openai/gpt-6.2-sol",
+      "summary": "An original Banjar drafting brief for Mark 1:1–15 with verse-level meaning checks, key-term decisions for local review, and guardrails against pivot and dialect contamination.",
+      "file": "community_briefs/ctb_mxfcfd47_9d88fb3593d9.json"
+    }
+  ],
+  "updated_at": "2026-12-09T19:09:39.455760+00:00"
+}

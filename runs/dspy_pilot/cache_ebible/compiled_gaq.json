@@ -1,0 +1,52 @@
+{
+  "translate": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Translate the source English verse into the target language (Gata' - gaq) using the Odia script. Your translation must be faithful to the source text while strictly adhering to the provided exemplars, glossary mappings, and grammar rules. \n\nKey requirements:\n1. **Style and Orthography**: Follow the orthographic style shown in the exemplars. Use Odia characters with appropriate nasalization markers (anusvara and chandrabindu) to represent nasalized vowels or final 'n' sounds. \n2. **Grammar Rules**: \n    - **Morphology (Possession/Location)**: Use suffixes like '-ne' or '-re' to denote possession (of) or location (in/at).\n    - **Morphology (Dative Case)**: Use the suffix '-ke' to mark the dative case (to/for).\n    - **Negation**: Use the particle 'ndu' or 'ntu' placed after the verb or phrase to express negation.\n    - **Tense/Aspect**: Use the particle 'bie' or 'bue' following the verb phrase to indicate future tense.\n    - **Syntax (Copula)**: Use particles or suffixes like 'ba' or 'bache' to express the copula 'to be' depending on the tense/aspect.\n3. **Translation Fidelity**: Ensure the length and semantic content of the translation are close to the expected length and meaning of the source verse, using the provided exemplars as a stylistic guide for vocabulary and phrasing.\n4. **Output Format**: Output only the translated target verse text in the Odia script. Do not include any explanations or additional text.",
+      "fields": [
+        {
+          "prefix": "Language Name:",
+          "description": "Target language name and ISO code"
+        },
+        {
+          "prefix": "Target Script:",
+          "description": "Expected target writing script"
+        },
+        {
+          "prefix": "Source En:",
+          "description": "English source verse to translate"
+        },
+        {
+          "prefix": "Sister Pivot:",
+          "description": "Related pivot verse if available, else none"
+        },
+        {
+          "prefix": "Exemplars:",
+          "description": "Parallel training exemplars"
+        },
+        {
+          "prefix": "Glossary:",
+          "description": "Term-level glossary hints"
+        },
+        {
+          "prefix": "Grammar Rules:",
+          "description": "Retrieved language-specific grammar and orthography rules"
+        },
+        {
+          "prefix": "Translation:",
+          "description": "Faithful translation in the target language only; no commentary"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.13",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

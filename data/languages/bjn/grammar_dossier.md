@@ -26,3 +26,11 @@
 - Bloom Library vernacular books: `https://bloomlibrary.org/language:bjn`
 - Global Recordings Network oral stories: `https://globalrecordings.net/en/iso/bjn`
 - **Key Terms to Ratify with Local DMM Leaders:** God / YHWH, Holy Spirit, Covenant, Righteousness, Sin, Atonement / Sacrifice, Grace, Messiah / Christ, Kingdom of God, Repentance.
+
+<!-- community_contrib:ctb_mxfcfd47_9d88fb3593d9 -->
+### Community Frontier Contribution (`orchestrate_chapter_brief` · `openai/gpt-6.2-sol` via `ryder-codex`)
+- **Summary:** An original Banjar drafting brief for Mark 1:1–15 with verse-level meaning checks, key-term decisions for local review, and guardrails against pivot and dialect contamination.
+- Use the living dossier’s Latin NFC profile as an observed sample. Preserve locally accepted spelling for names and loans, even outside the frequent-character inventory.
+- Elicit Banjar alternatives to Indonesian function words and affixes. Candidate comparison pairs for local checking include Banjar kada and Indonesian tidak, and Banjar lawan and Indonesian dengan. Check sense and register in context before adoption.
+- Review candidate Banjar ba- and maN- morphology against local attestations before using productive rules. Check agent and patient roles in baptism clauses, and check pronouns and possessives across quotation boundaries.
+- Exclude quarantined OPUS-NLLB. Flag putative Minangkabau forms for contextual review, including baso or awak when used in a sense or collocation unsupported by Banjar evidence. Shared forms require contextual checks.

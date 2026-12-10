@@ -1,0 +1,105 @@
+{
+  "iso": "usa",
+  "language_name": "Usarufa",
+  "rules": [
+    {
+      "rule_id": "syntax_verb_say",
+      "category": "syntax",
+      "english_triggers": [
+        "said",
+        "replied",
+        "answered"
+      ],
+      "rule_text": "Verbs for 'say' or 'answer' (e.g., yímikaiye, tiráiye) typically follow the subject and object.",
+      "examples": [
+        "Îtuma timá yímikaiye",
+        "Îtuma yauwéqma tiráiye"
+      ]
+    },
+    {
+      "rule_id": "morph_genitive",
+      "category": "morphology",
+      "english_triggers": [
+        "of",
+        "son of",
+        "father of"
+      ],
+      "rule_text": "The suffix '-ma' or '-ima' is used to denote possession or relationship (genitive case).",
+      "examples": [
+        "Bóáatima aboáé",
+        "Tébitima minnâ"
+      ]
+    },
+    {
+      "rule_id": "morph_dative",
+      "category": "morphology",
+      "english_triggers": [
+        "to",
+        "for"
+      ],
+      "rule_text": "The particle 'timá' or suffixes like '-nakoma' indicate direction or recipient (dative/allative).",
+      "examples": [
+        "timá yímikaiye",
+        "móra-nakoma"
+      ]
+    },
+    {
+      "rule_id": "negation_particle",
+      "category": "negation",
+      "english_triggers": [
+        "not",
+        "do not"
+      ],
+      "rule_text": "Negation is expressed using particles like 'téna' or 'tín-naqa' before the verb or phrase.",
+      "examples": [
+        "téna atábááma",
+        "tín-naqa kanaaráqíbo"
+      ]
+    },
+    {
+      "rule_id": "case_locative",
+      "category": "case_postposition",
+      "english_triggers": [
+        "in",
+        "at",
+        "from"
+      ],
+      "rule_text": "The suffix '-qa' or '-baqa' functions as a locative or ablative marker (in, at, from).",
+      "examples": [
+        "Yúríabaqa",
+        "Keqtêmanibaq"
+      ]
+    },
+    {
+      "rule_id": "tense_future",
+      "category": "morphology",
+      "english_triggers": [
+        "will",
+        "shall"
+      ],
+      "rule_text": "Future tense is often indicated by specific verb forms or particles like 'waéqma'.",
+      "examples": [
+        "waéqma wenamáárîq",
+        "yímikaiye"
+      ]
+    },
+    {
+      "rule_id": "proper_noun_case",
+      "category": "proper_noun",
+      "english_triggers": [],
+      "rule_text": "Proper nouns often take case endings (e.g., -ni for allative, -ma for genitive) depending on context.",
+      "examples": [
+        "Áánûqtuni",
+        "Îtuma"
+      ]
+    }
+  ],
+  "loanwords": [
+    "Bóáat",
+    "Pórom",
+    "Pítaan",
+    "Yúríaba",
+    "Keqtêmaniba"
+  ],
+  "orthography_notes": "The script uses Latin characters with extensive use of acute (á), grave (à), and circumflex (â) accents to denote vowel quality and stress. Double vowels (aa, ee) are common for long sounds, and certain consonants like 'q' and 'k' are used frequently."
+}

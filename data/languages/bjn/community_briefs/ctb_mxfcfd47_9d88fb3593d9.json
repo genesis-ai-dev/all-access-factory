@@ -1,0 +1,104 @@
+{
+  "contrib_id": "ctb_mxfcfd47_9d88fb3593d9",
+  "mission_id": "msn_bjn_brief_mrk_1",
+  "kind": "orchestrate_chapter_brief",
+  "donor_handle": "ryder-codex",
+  "model_id": "openai/gpt-6.2-sol",
+  "summary": "An original Banjar drafting brief for Mark 1:1–15 with verse-level meaning checks, key-term decisions for local review, and guardrails against pivot and dialect contamination.",
+  "data": {
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "artifact": "Open AI First-Draft Starter Kit",
+    "chunk_key": "rosetta/packs/bjn/chunks/MRK_1.json",
+    "key_terms": {
+      "gospel": "Good news. Review a locally recognized term or transparent phrase across verses 1, 14 and 15.",
+      "Christ": "Messiah title. Check comprehension and local convention.",
+      "Son_of_God": "Preserve sonship and continuity between verses 1 and 11. Review local religious register.",
+      "God_Lord": "Track the referents separately. Seek local review of divine titles and capitalization.",
+      "Holy_Spirit": "Maintain continuity with Spirit in verses 10 and 12.",
+      "baptism": "Use one concept consistently and review voice alternations for John, the crowds and Jesus.",
+      "repentance": "Express turning away from sin. Confirm the noun and command convey the same action.",
+      "forgiveness": "Preserve the release from sins and distinguish it from the confession in verse 5.",
+      "kingdom_of_God": "Review a phrase that conveys God’s reign and preserves the nearness claim."
+    },
+    "execution_brief": {
+      "scope": "Banjar (bjn), Mark 1:1–15. Starter guidance for local translator review.",
+      "provenance": [
+        "Rosetta MRK_1 pack BSB source (CC0 as identified by pack)",
+        "ind-indayt and eng-engULB for comparison of meaning only",
+        "Rosetta bjn_grammar_v2 and Banjar dossier for orthography observations and corpus status"
+      ],
+      "dialect_and_orthography": [
+        "Use the living dossier’s Latin NFC profile as an observed sample. Preserve locally accepted spelling for names and loans, even outside the frequent-character inventory.",
+        "Elicit Banjar alternatives to Indonesian function words and affixes. Candidate comparison pairs for local checking include Banjar kada and Indonesian tidak, and Banjar lawan and Indonesian dengan. Check sense and register in context before adoption.",
+        "Review candidate Banjar ba- and maN- morphology against local attestations before using productive rules. Check agent and patient roles in baptism clauses, and check pronouns and possessives across quotation boundaries.",
+        "Exclude quarantined OPUS-NLLB. Flag putative Minangkabau forms for contextual review, including baso or awak when used in a sense or collocation unsupported by Banjar evidence. Shared forms require contextual checks.",
+        "Keep a locally reviewed names list for Jesus, John, Isaiah, Judea, Jerusalem, Jordan, Nazareth, Galilee and Satan. Compare each verse for meaning and have a Banjar speaker read it aloud."
+      ],
+      "zero_cloning": "Draft independently from meaning. Use pivots for interpretation only. Exclude existing target-language Scripture wording and avoid adapting pivot sentences.",
+      "verse_notes": [
+        {
+          "vref": "MRK 1:1",
+          "note": "Introduce the good news with Jesus as its subject. Treat Christ as a title and preserve the relationship conveyed by Son of God."
+        },
+        {
+          "vref": "MRK 1:2",
+          "note": "Flag the attribution difference between BSB/ULB and ind-indayt for source-policy review. Track the sender, messenger and person addressed."
+        },
+        {
+          "vref": "MRK 1:3",
+          "note": "Keep the voice in the wilderness and the summons to prepare the Lord’s way. Preserve the parallel road imagery."
+        },
+        {
+          "vref": "MRK 1:4",
+          "note": "Distinguish John’s activity, the call to turn from sin and forgiveness. Review the relationship between the three with a local translator."
+        },
+        {
+          "vref": "MRK 1:5",
+          "note": "Preserve Judea and Jerusalem, John as baptizer, the Jordan as location and confession as the people’s action. Check collective scope."
+        },
+        {
+          "vref": "MRK 1:6",
+          "note": "Keep camel hair as clothing material and leather as belt material. Preserve locusts and wild honey as distinct foods."
+        },
+        {
+          "vref": "MRK 1:7",
+          "note": "Mark John as speaker. Keep the stronger one’s arrival and John’s unworthiness to stoop and untie the sandal strap."
+        },
+        {
+          "vref": "MRK 1:8",
+          "note": "Use the same baptism term on both sides of the water and Holy Spirit contrast. Keep John and the coming one distinct."
+        },
+        {
+          "vref": "MRK 1:9",
+          "note": "Distinguish Nazareth, Galilee and Jordan. Keep Jesus as the person baptized and John as agent."
+        },
+        {
+          "vref": "MRK 1:10",
+          "note": "Keep Jesus as the observer. Preserve immediate timing, the heavens opening and the dove comparison."
+        },
+        {
+          "vref": "MRK 1:11",
+          "note": "Keep the heavenly voice’s direct address to Jesus, beloved Son and the speaker’s approval. Maintain consistency with verse 1."
+        },
+        {
+          "vref": "MRK 1:12",
+          "note": "Preserve immediate timing, the Spirit as agent and the force of the action. Review softer pivot wording against the source."
+        },
+        {
+          "vref": "MRK 1:13",
+          "note": "Keep forty days, Satan as tempter, wild animals as companions in the setting and angels as those who serve. Keep these roles distinct."
+        },
+        {
+          "vref": "MRK 1:14",
+          "note": "Use John’s arrest as the temporal anchor. Keep Galilee and God as the referent in good news of God."
+        },
+        {
+          "vref": "MRK 1:15",
+          "note": "Keep fulfillment, nearness of God’s reign and both imperatives. Align repentance with verse 4 and good news with verses 1 and 14."
+        }
+      ]
+    }
+  },
+  "verified_at": "2026-12-09T19:09:39.455269+00:00"
+}

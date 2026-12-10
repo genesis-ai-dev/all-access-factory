@@ -1,0 +1,73 @@
+{
+  "project_id": "3c4a6438-b27e-44a4-b2dc-07299554950c",
+  "project_name": "Anglish Bible",
+  "org_id": "8",
+  "lanes": [
+    {
+      "id": "ad7f316b",
+      "name": "Biblical Greek/Hebrew",
+      "language": "Biblical Greek/Hebrew",
+      "role": "source"
+    },
+    {
+      "id": "86c4e1d7",
+      "name": "Anglish (modernized Anglo Saxon with no Greco-Roman roots)",
+      "language": "Anglish (modernized Anglo Saxon with no Greco-Roman roots)",
+      "role": "target"
+    }
+  ],
+  "file_count": 26,
+  "total_source_cells": 7939,
+  "total_translated_cells": 84,
+  "total_ai_drafted": 0,
+  "total_validated": 16,
+  "files_with_translations": [
+    {
+      "file": "Matthew",
+      "fileId": "01a22eca-2644-72e8-8098-7a77e86e796b",
+      "sourceVirtual": false,
+      "source_cells": 1068,
+      "target_nonempty": 24,
+      "ai_drafted": 0,
+      "validated": 3
+    },
+    {
+      "file": "Luke",
+      "fileId": "01a22eca-615e-75fb-a47b-f0d5116ef22d",
+      "sourceVirtual": false,
+      "source_cells": 1149,
+      "target_nonempty": 24,
+      "ai_drafted": 0,
+      "validated": 4
+    },
+    {
+      "file": "Acts",
+      "fileId": "01a22eca-9cb5-7132-a7d9-1d127b5c72b5",
+      "sourceVirtual": false,
+      "source_cells": 1002,
+      "target_nonempty": 1,
+      "ai_drafted": 0,
+      "validated": 0
+    },
+    {
+      "file": "SBL Greek NT (grc_sbl)",
+      "fileId": "019fbf26-c310-7449-b774-a180cf1aafcf",
+      "sourceVirtual": false,
+      "source_cells": 778,
+      "target_nonempty": 20,
+      "ai_drafted": 0,
+      "validated": 8
+    },
+    {
+      "file": "John",
+      "fileId": "01a22eca-811a-7542-802c-3ec4d2c9fa8e",
+      "sourceVirtual": false,
+      "source_cells": 878,
+      "target_nonempty": 15,
+      "ai_drafted": 0,
+      "validated": 1
+    }
+  ],
+  "terms_count": 57,
+  "style_rules_count": 0
+}

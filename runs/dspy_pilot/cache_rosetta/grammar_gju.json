@@ -1,0 +1,107 @@
+{
+  "iso": "gju",
+  "language_name": "Gujari",
+  "rules": [
+    {
+      "rule_id": "syntax_dative_suffix",
+      "category": "syntax",
+      "english_triggers": [
+        "to",
+        "for"
+      ],
+      "rule_text": "Use the suffix '-tah' or '-naḷ' to indicate the dative case (to/towards).",
+      "examples": [
+        "bāp-tah kahiyō",
+        "naukarā̃-tah kahiyō"
+      ]
+    },
+    {
+      "rule_id": "morph_past_participle",
+      "category": "morphology",
+      "english_triggers": [
+        "did",
+        "has",
+        "was"
+      ],
+      "rule_text": "Use the suffix '-vī' or '-vī thō' to denote completed actions or past states.",
+      "examples": [
+        "kharch kar-chhōṛiō",
+        "mariō-vī thō"
+      ]
+    },
+    {
+      "rule_id": "morph_future_suffix",
+      "category": "morphology",
+      "english_triggers": [
+        "will"
+      ],
+      "rule_text": "Express future intent or upcoming actions using the '-ga' or '-ala' suffixes.",
+      "examples": [
+        "chalanga",
+        "pauchanyala"
+      ]
+    },
+    {
+      "rule_id": "case_locative_ma",
+      "category": "case_postposition",
+      "english_triggers": [
+        "in",
+        "inside"
+      ],
+      "rule_text": "Use the postposition '-mā' to denote location or being 'in' something.",
+      "examples": [
+        "us-mulk-mā",
+        "pairā̃-mā"
+      ]
+    },
+    {
+      "rule_id": "negation_nih",
+      "category": "negation",
+      "english_triggers": [
+        "not",
+        "no"
+      ],
+      "rule_text": "Use 'nī̃h' or 'nai' before the verb or predicate to express negation.",
+      "examples": [
+        "nī̃h rĕhō̃",
+        "nī̃h dēē-thō"
+      ]
+    },
+    {
+      "rule_id": "syntax_conjunction_kyunki",
+      "category": "syntax",
+      "english_triggers": [
+        "because",
+        "since"
+      ],
+      "rule_text": "Use 'kyū̃ki' as a subordinating conjunction to introduce causal clauses.",
+      "examples": [
+        "kyū̃ki mērō yū gadrō mariō-vī thō"
+      ]
+    },
+    {
+      "rule_id": "morph_possessive_pronouns",
+      "category": "morphology",
+      "english_triggers": [
+        "my",
+        "me"
+      ],
+      "rule_text": "Differentiate between 'minā' (to me), 'mērō' (my), and 'apṇā' (one's own).",
+      "examples": [
+        "minā",
+        "mērō",
+        "apṇā"
+      ]
+    }
+  ],
+  "loanwords": [
+    "mulk",
+    "kharch",
+    "ghunāh",
+    "khōshī",
+    "maals",
+    "bājī",
+    "sabun"
+  ],
+  "orthography_notes": "The language uses a mix of Nastaliq (Perso-Arabic) and Devanagari scripts. When transliterating, use long vowels (ā, ī, ū) and nasalization markers (ñ) to bridge the two scripts and maintain phonetic consistency."
+}

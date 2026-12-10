@@ -1,0 +1,107 @@
+{
+  "iso": "aii",
+  "language_name": "Assyrian Neo-Aramaic",
+  "rules": [
+    {
+      "rule_id": "syntax_conditional",
+      "category": "syntax",
+      "english_triggers": [
+        "if",
+        "when"
+      ],
+      "rule_text": "Use 'ܐܸܢ' (in) for 'if' and 'ܟܲܕ' (kad) for 'when' to introduce subordinate clauses.",
+      "examples": [
+        "ܐܸܢ ܗܵܕܟ݂ܵܐ",
+        "ܟܲܕ ܐܬܹ‌ܐ ܠܗܘܿܢ"
+      ]
+    },
+    {
+      "rule_id": "negation_la_le",
+      "category": "negation",
+      "english_triggers": [
+        "not",
+        "no"
+      ],
+      "rule_text": "Use 'ܠܵܐ' (la) for general negation and 'ܠܹܐ' (le) for 'is not' or specific denials.",
+      "examples": [
+        "ܠܵܐ ܬܒ݂ܝܼܪܵܝ",
+        "ܠܹܐ ܝܠܹܗ"
+      ]
+    },
+    {
+      "rule_id": "morph_dative_preposition",
+      "category": "morphology",
+      "english_triggers": [
+        "to",
+        "him",
+        "them"
+      ],
+      "rule_text": "The preposition 'ܐܸܠ' (el) is used for 'to', often suffixed with pronouns like '-ܗ' (him) or '-ܝܗܝ' (them).",
+      "examples": [
+        "ܐܸܠܵܝܗ‌ܝ",
+        "ܐܸܠܹܗ"
+      ]
+    },
+    {
+      "rule_id": "morph_possessive_suffixes",
+      "category": "morphology",
+      "english_triggers": [
+        "my",
+        "your",
+        "his"
+      ],
+      "rule_text": "Possession is expressed via suffixes: '-ܝ' (my), '-ܟ݂' (your), '-ܗ' (his), '-ܗܘܿܢ' (their).",
+      "examples": [
+        "ܒܵܒܵܘܟ݂ܘܿܢ",
+        "ܫܡܘܼܟ݂",
+        "ܪܘܼܚܝܼ"
+      ]
+    },
+    {
+      "rule_id": "tense_copula",
+      "category": "tense_aspect",
+      "english_triggers": [
+        "is",
+        "are",
+        "was"
+      ],
+      "rule_text": "Use 'ܝܠܹܗ/ܝܠܵܐ' for 'is', 'ܗܘܵܐ' for 'was', and 'ܝܬܘܿܢ' for 'are' (plural).",
+      "examples": [
+        "ܝܬܘܿܢ",
+        "ܗܘܵܐ",
+        "ܝܠܹܗ"
+      ]
+    },
+    {
+      "rule_id": "case_preposition_genitive",
+      "category": "case_postposition",
+      "english_triggers": [
+        "from",
+        "of"
+      ],
+      "rule_text": "Use 'ܡ̣ܢ' (min) for 'from' and the prefix 'ܕ-' (d-) to indicate 'of' or genitive relationships.",
+      "examples": [
+        "ܡ̣ܢ ܩܲܕܡ",
+        "ܕܡܝܼ̈ܬܹ‌ܐ"
+      ]
+    },
+    {
+      "rule_id": "morph_plural_markers",
+      "category": "morphology",
+      "english_triggers": [
+        "plural"
+      ],
+      "rule_text": "Plurality is marked by suffixes like '-ܹ̈ܐ' or '-ܹ̈‌ܐ' for nouns and '-ܘܿܢ' for certain verb/pronoun forms.",
+      "examples": [
+        "ܒܢܘܿܢܵܘ̈ܟ݂ܘܿܢ",
+        "ܡܵܘܗܒ݂ܵܬܹ̈‌ܐ"
+      ]
+    }
+  ],
+  "loanwords": [
+    "ܣܵܛܵܢܵܐ",
+    "ܦܝܼܠܵܛܘܿܣ",
+    "ܡܵܩܹܕܘܿܢܝܼܵܐ"
+  ],
+  "orthography_notes": "The text uses the East Syriac script with full vocalization (vowel points). Punctuation includes the Syriac colon (:) for dialogue and standard commas/periods."
+}

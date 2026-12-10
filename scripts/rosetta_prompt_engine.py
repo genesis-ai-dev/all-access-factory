@@ -8,6 +8,7 @@ Zero pretrained weights. Pure CPU. Strict zero-leakage chapter filtering.
 from __future__ import annotations
 
 import csv
+import json
 import math
 import re
 import unicodedata
@@ -544,4 +545,152 @@ def load_compact_grammar_notes(lang_dir: Path, max_chars: int = 1100) -> str:
         return joined
     cut = joined[:max_chars].rsplit("\n", 1)[0].strip()
     return cut
+
+
+class ShuntContext:
+    """In-memory index of Macro Shunt locks, span flags, and epistemic gaps for LLM prompts."""
+
+    def __init__(
+        self,
+        plan: dict[str, Any] | None = None,
+        brief_text: str = "",
+    ) -> None:
+        self.has_plan = bool(plan and plan.get("books"))
+        self.brief_text = brief_text.strip()
+        self.aggregate: dict[str, Any] = dict((plan or {}).get("aggregate") or {})
+        self.locks_by_book: dict[str, dict[str, str]] = {}
+        self.targets_by_vref: dict[str, dict[str, Any]] = {}
+        targets: list[dict[str, Any]] = []
+
+        for bk_entry in (plan or {}).get("books") or []:
+            bk = (bk_entry.get("book") or "").strip()
+            if bk:
+                self.locks_by_book[bk] = dict(bk_entry.get("passage_locks") or {})
+            for t in bk_entry.get("remask_targets") or []:
+                vr = (t.get("vref") or "").strip()
+                if not vr:
+                    continue
+                self.targets_by_vref[vr] = t
+                targets.append(t)
+
+        targets.sort(key=lambda t: -float(t.get("priority", 0.0)))
+        self.targets_sorted = targets
+
+    def flagged_vrefs(self) -> list[str]:
+        """Return flagged verse references ordered highest shunt priority first."""
+        return [t["vref"] for t in self.targets_sorted if t.get("vref")]
+
+    def book_locks(self, book: str, limit: int = 8) -> list[tuple[str, str]]:
+        """Return dominant chapter/book lexical locks for `book`."""
+        locks = self.locks_by_book.get(book.strip(), {})
+        return list(locks.items())[:limit]
+
+    def verse_guidance(
+        self,
+        vref: str,
+        book: str = "",
+        source_en: str = "",
+    ) -> tuple[list[tuple[str, str]], str | None]:
+        """Return `(extra_glossary_pairs, shunt_note)` for a verse prompt."""
+        bk = book.strip() or (vref.split(" ", 1)[0].strip() if vref else "")
+        src_tokens = set(re.findall(r"[a-z]+", norm_nfc(source_en).lower())) if source_en else set()
+
+        glossary_pairs: list[tuple[str, str]] = []
+        seen_src: set[str] = set()
+
+        def _add_pair(src: str, tgt: str) -> None:
+            s = (src or "").strip()
+            t = (tgt or "").strip()
+            if not s or not t or s.lower() in seen_src:
+                return
+            seen_src.add(s.lower())
+            glossary_pairs.append((s, t))
+
+        target = self.targets_by_vref.get(vref)
+        notes: list[str] = []
+
+        if target:
+            reasons = [r for r in (target.get("reasons") or []) if r]
+            if reasons:
+                notes.append("Shunt flags: " + ", ".join(reasons[:4]))
+
+            lock_fixes = target.get("term_lock_fixes") or []
+            if lock_fixes:
+                fix_strs: list[str] = []
+                for fx in lock_fixes[:4]:
+                    sw = fx.get("source", "")
+                    dom = fx.get("expected_lock", "")
+                    _add_pair(sw, dom)
+                    if sw and dom:
+                        fix_strs.append(f"'{sw}'->'{dom}'")
+                if fix_strs:
+                    notes.append("Keep chapter term locks: " + ", ".join(fix_strs))
+
+            nat_flags = target.get("nat_flags") or []
+            if nat_flags:
+                flag_strs = [
+                    f"{fl.get('kind', 'span')}('{str(fl.get('span', ''))[:32]}')"
+                    for fl in nat_flags[:3]
+                ]
+                notes.append("Rewrite unnatural spans: " + ", ".join(flag_strs))
+
+            if target.get("safe_masked_template"):
+                tmpl = str(target["safe_masked_template"]).strip()
+                if len(tmpl) > 160:
+                    tmpl = tmpl[:157].rstrip() + "..."
+                notes.append(f"Preserve safe spans, replace [...] in: {tmpl}")
+
+            ungrounded: list[str] = []
+            for g in target.get("epistemic_gaps") or []:
+                term = (g.get("term") or "").strip()
+                hint = (g.get("hint") or "").strip()
+                if hint:
+                    _add_pair(term, hint)
+                elif g.get("status") == "ungrounded_needs_dmm_review" and term:
+                    ungrounded.append(term)
+            if ungrounded:
+                notes.append(
+                    "Rare/ungrounded concepts (avoid guessing wild loans; translate clearly): "
+                    + ", ".join(ungrounded[:4])
+                )
+
+        # Also reinforce matching chapter locks for this book even on fresh/non-flagged verses
+        book_lock_map = self.locks_by_book.get(bk, {})
+        matched_book_locks: list[str] = []
+        for sw, dom in book_lock_map.items():
+            if not src_tokens or sw.lower() in src_tokens:
+                _add_pair(sw, dom)
+                if len(matched_book_locks) < 4:
+                    matched_book_locks.append(f"'{sw}'->'{dom}'")
+            if len(glossary_pairs) >= 8:
+                break
+        if matched_book_locks and not target:
+            notes.append("Book term locks: " + ", ".join(matched_book_locks))
+
+        shunt_note = "; ".join(notes) if notes else None
+        return glossary_pairs[:8], shunt_note
+
+
+def load_shunt_context(run_dir: Path | None) -> ShuntContext:
+    """Load `shunt_plan.json` + `shunt_brief.md` from `run_dir`, or return an empty no-op context."""
+    if run_dir is None:
+        return ShuntContext()
+    brief_path = run_dir / "shunt_brief.md"
+    brief_text = ""
+    if brief_path.exists():
+        try:
+            brief_text = brief_path.read_text(encoding="utf-8")
+        except OSError:
+            brief_text = ""
+
+    plan_path = run_dir / "shunt_plan.json"
+    if not plan_path.exists():
+        return ShuntContext(plan=None, brief_text=brief_text)
+
+    try:
+        plan = json.loads(plan_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return ShuntContext(plan=None, brief_text=brief_text)
+
+    return ShuntContext(plan=plan, brief_text=brief_text)
 

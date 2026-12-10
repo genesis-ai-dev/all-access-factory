@@ -18,6 +18,7 @@ import sys
 import time
 import urllib.error
 import urllib.request
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -102,6 +103,66 @@ SISTER_PIVOT_LABELS: dict[str, tuple[str, str]] = {
     "spa": ("Spanish", "SPA"),
     "arb": ("Arabic", "ARB"),
 }
+
+
+def _timing_ledger_path(iso3: str, run_dir: Path | None = None) -> Path:
+    iso = iso3.strip().lower()
+    base = run_dir or (ROOT / "runs" / f"{iso}_pilot")
+    return base / "timing_ledger.json"
+
+
+def get_timing_totals(iso3: str, run_dir: Path | None = None) -> tuple[float, float]:
+    """Return cumulative (wall_hours, gpu_hours) recorded across stages for a language."""
+    path = _timing_ledger_path(iso3, run_dir)
+    if not path.exists():
+        return (0.0, 0.0)
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        stages = data.get("stages") or {}
+        wall_s = sum(max(0.0, float(v.get("wall_s") or 0.0)) for v in stages.values() if isinstance(v, dict))
+        gpu_s = sum(max(0.0, float(v.get("gpu_s") or 0.0)) for v in stages.values() if isinstance(v, dict))
+        return (round(wall_s / 3600.0, 2), round(gpu_s / 3600.0, 2))
+    except Exception:
+        return (0.0, 0.0)
+
+
+def record_stage_duration(
+    iso3: str,
+    stage_key: str,
+    wall_seconds: float,
+    gpu_seconds: float = 0.0,
+    *,
+    run_dir: Path | None = None,
+) -> tuple[float, float]:
+    """Persist a stage's measured wall/GPU seconds in timing_ledger.json and return cumulative (wall_h, gpu_h)."""
+    iso = iso3.strip().lower()
+    path = _timing_ledger_path(iso, run_dir)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    ledger: dict[str, Any] = {"iso3": iso, "stages": {}}
+    if path.exists():
+        try:
+            loaded = json.loads(path.read_text(encoding="utf-8"))
+            if isinstance(loaded, dict) and isinstance(loaded.get("stages"), dict):
+                ledger = loaded
+        except Exception:
+            ledger = {"iso3": iso, "stages": {}}
+
+    stages = ledger.setdefault("stages", {})
+    prev = stages.get(stage_key) if isinstance(stages.get(stage_key), dict) else {}
+    prev_wall = float(prev.get("wall_s") or 0.0)
+    prev_gpu = float(prev.get("gpu_s") or 0.0)
+    stages[stage_key] = {
+        "wall_s": round(max(prev_wall, max(0.0, float(wall_seconds))), 3),
+        "gpu_s": round(max(prev_gpu, max(0.0, float(gpu_seconds))), 3),
+        "updated_at": datetime.now(timezone.utc).isoformat(),
+    }
+    ledger["updated_at"] = datetime.now(timezone.utc).isoformat()
+    wall_s = sum(max(0.0, float(v.get("wall_s") or 0.0)) for v in stages.values() if isinstance(v, dict))
+    gpu_s = sum(max(0.0, float(v.get("gpu_s") or 0.0)) for v in stages.values() if isinstance(v, dict))
+    ledger["total_wall_hours"] = round(wall_s / 3600.0, 2)
+    ledger["total_gpu_hours"] = round(gpu_s / 3600.0, 2)
+    path.write_text(json.dumps(ledger, indent=2), encoding="utf-8")
+    return (ledger["total_wall_hours"], ledger["total_gpu_hours"])
 
 
 def load_team_token() -> str | None:

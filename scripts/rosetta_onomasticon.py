@@ -229,13 +229,24 @@ def classify_convention_systems(observed: dict[str, list[tuple[str, int]]]) -> d
     }
 
 
+def _extract_target_for_fission(r: dict[str, Any]) -> str:
+    if r.get("target"):
+        return str(r["target"])
+    if r.get("mgh"):
+        return str(r["mgh"])
+    for k, v in r.items():
+        if len(k) == 3 and k not in ("iso", "src") and isinstance(v, str) and v.strip():
+            return v
+    return ""
+
+
 def audit_corpus_name_fission(rows: list[dict[str, Any]], observed_human: dict[str, list[tuple[str, int]]]) -> list[dict[str, Any]]:
     """Detect cross-book proper-noun spelling fission (e.g. Sennacheribi vs Sennaceribee, Nluku vs Nlhuku)."""
     tok_re = re.compile(r"\b([A-Z][a-z]{3,})\b")
     cap_counts: Counter[str] = Counter()
     for r in rows:
         # Skip sentence-initial words to isolate true proper nouns
-        txt = r.get("mgh", r.get("target", ""))
+        txt = _extract_target_for_fission(r)
         for m in tok_re.finditer(txt):
             if m.start() > 2 and txt[m.start() - 2] not in ".!?\"“":
                 cap_counts[m.group(1)] += 1

@@ -19,4 +19,8 @@ Execute Frontier R&D's autonomous full-Bible pipeline while working in public on
 5. **Phase 3 — 7-Layer QA & Pre-Owner Proof Path:** Run `autonomous_qa_engine.py`, monotonic repair (`autonomous_repair_and_export.py`), `rosetta_onomasticon.py`, and blind 4-way `rosetta_captcha.py` against a sealed 100-verse Golden-Path vault.
 6. **Phase 4 — Aquilla & DMM Ownership Flywheel:** Import virtualized BSB source cells + target translations into Aquilla via MCP, ship the 30-story DBS Starter Kit, and run the 15-minute LoRA refresh when local DMM leaders revise ~500–1,000 verses.
 
+## Default Macro Shunting Controller (`rosetta_shunt_controller.py`)
+- Runs **by default** after drafting in `rosetta_factory_daemon.py` and `mtob_draft_starter.py` (opt out with `--skip-shunt-audit`), writing `runs/<iso>_pilot/shunt_plan.json`, `shunt_report.md`, and `shunt_brief.md`.
+- LLM prompt builders (`rosetta_prompt_engine.py`, `pilot_translate_and_bt.py`, `mtob_draft_starter.py`, `autonomous_repair_and_export.py`) automatically consume `ShuntContext` for chapter term locks, span flags, and epistemic-gap cautions, and `launch_neon_orchestrator` injects `shuntSummary` + `shunt_brief.md` into Neon orchestration prompts.
+
 For full metrics and script details, see [REFERENCE.md](REFERENCE.md).

@@ -619,6 +619,7 @@ def main() -> None:
     ap.add_argument("--download-media", action="store_true", help="Download & convert open audio/video clips to 16kHz MP3")
     ap.add_argument("--max-clips", type=int, default=6, help="Max open media clips to download per source")
     ap.add_argument("--job-file", type=Path, default=None, help="Optional launcher job JSON file")
+    ap.add_argument("--sync-hub", action="store_true", help="Sync harvested corpus & provenance index to R2 via ai.frontierrnd.com")
     args = ap.parse_args()
 
     iso = args.iso.strip().lower()
@@ -731,6 +732,15 @@ def main() -> None:
         delta=f"{len(merged)} sources",
         agent=agent,
     )
+    if args.sync_hub:
+        try:
+            import sys as _sys
+            if str(Path(__file__).resolve().parent) not in _sys.path:
+                _sys.path.insert(0, str(Path(__file__).resolve().parent))
+            from sync_corpus_to_r2 import sync_language as sync_corpus_language
+            sync_corpus_language(iso, register_resources=True, agent_id=agent)
+        except Exception as exc:
+            print(f"[creative-warn] R2 corpus sync failed for {iso}: {exc}", flush=True)
 
 
 if __name__ == "__main__":

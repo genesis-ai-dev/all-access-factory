@@ -24,7 +24,15 @@ from pathlib import Path
 from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from rosetta_hub_client import heartbeat_agent, log_trace, push_language_progress, resolve_lang_meta
+from rosetta_hub_client import (
+    get_timing_totals,
+    heartbeat_agent,
+    log_trace,
+    push_language_progress,
+    record_stage_duration,
+    resolve_lang_meta,
+)
+from rosetta_playbook import resolve_model_gguf
 from rosetta_prompt_engine import (
     AQU2727Retriever,
     Char4GramNonCloningGuard,
@@ -77,11 +85,19 @@ def compute_chrf_score(hyps: list[str], refs: list[str], max_n: int = 6, beta: f
 
 
 class LlamaServerContext:
-    def __init__(self, lora_gguf: Path | None, port: int = 18081, parallel: int = 8, gpu: str = "1"):
+    def __init__(
+        self,
+        lora_gguf: Path | None,
+        port: int = 18081,
+        parallel: int = 8,
+        gpu: str = "1",
+        base_gguf: Path | None = None,
+    ):
         self.lora_gguf = lora_gguf
         self.port = port
         self.parallel = parallel
         self.gpu = gpu
+        self.base_gguf = base_gguf or BASE_GGUF
         self.proc: subprocess.Popen[bytes] | None = None
 
     def __enter__(self) -> "LlamaServerContext":
@@ -90,7 +106,7 @@ class LlamaServerContext:
         ctx_total = max(16384, self.parallel * 2048)
         cmd = [
             str(LLAMA_SERVER),
-            "--model", str(BASE_GGUF),
+            "--model", str(self.base_gguf),
             "--host", "127.0.0.1",
             "--port", str(self.port),
             "--n-gpu-layers", "99",
@@ -104,7 +120,7 @@ class LlamaServerContext:
         log_dir = self.lora_gguf.parent if self.lora_gguf is not None else (ROOT / "runs")
         log_dir.mkdir(parents=True, exist_ok=True)
         log_path = log_dir / f"llama_server_{self.port}.log"
-        label = self.lora_gguf.name if self.lora_gguf is not None else f"base:{BASE_GGUF.name}"
+        label = self.lora_gguf.name if self.lora_gguf is not None else f"base:{self.base_gguf.name}"
         self._log_f = log_path.open("wb")
         self.proc = subprocess.Popen(cmd, env=env, stdout=self._log_f, stderr=subprocess.STDOUT)
         url = f"http://127.0.0.1:{self.port}/health"
@@ -195,6 +211,20 @@ def load_canonical_pivots(sister_pivot: str = "swh-swhulb") -> tuple[list[str], 
     return canon, eng_map, sister_map
 
 
+def _row_vref(r: dict[str, Any], idx: int) -> str:
+    vr = str(r.get("vref") or "").strip()
+    return vr if vr else f"GEN_PAR:{idx + 1}"
+
+
+def _row_book(r: dict[str, Any], vr: str) -> str:
+    bk = str(r.get("book") or "").strip()
+    if bk:
+        return bk
+    if " " in vr and ":" in vr:
+        return vr.split()[0]
+    return str(r.get("domain") or "general").strip() or "general"
+
+
 def run_eval_test(iso: str, run_dir: Path, port: int, parallel: int, gpu: str = "1", sync_hub: bool = False) -> None:
     lang_meta = resolve_lang_meta(iso)
     run_dir.mkdir(parents=True, exist_ok=True)
@@ -280,14 +310,23 @@ def run_eval_test(iso: str, run_dir: Path, port: int, parallel: int, gpu: str = 
     bt_gold_chrf = compute_chrf_score(bt_gold, en_refs)
     bt_hyp_chrf = compute_chrf_score(bt_hyp, en_refs)
 
+    scrip_idx = [i for i, r in enumerate(test_rows) if r.get("domain") == "scripture" or bool(r.get("vref"))]
+    gen_idx = [i for i in range(len(test_rows)) if i not in set(scrip_idx)]
+    scripture_chrf = compute_chrf_score([hyp_tgt[i] for i in scrip_idx], [gold_refs[i] for i in scrip_idx]) if scrip_idx else None
+    general_chrf = compute_chrf_score([hyp_tgt[i] for i in gen_idx], [gold_refs[i] for i in gen_idx]) if gen_idx else None
+
     out_path = run_dir / f"eval_test_{len(test_rows)}.jsonl"
     with out_path.open("w", encoding="utf-8") as f:
         for i, r in enumerate(test_rows):
+            vr = _row_vref(r, i)
+            bk = _row_book(r, vr)
+            dom = str(r.get("domain") or ("scripture" if r.get("vref") else "general"))
             stat_gold = ibm1.literal_backtranslate(r["target"])
             stat_hyp = ibm1.literal_backtranslate(hyp_tgt[i])
             rec = {
-                "vref": r["vref"],
-                "book": r.get("book", r["vref"].split()[0]),
+                "vref": vr,
+                "book": bk,
+                "domain": dom,
                 "source_en": r["source_en"],
                 "source_sister": r.get("source_sister", ""),
                 "gold_target": r["target"],
@@ -304,17 +343,28 @@ def run_eval_test(iso: str, run_dir: Path, port: int, parallel: int, gpu: str = 
     summary_data = {
         "iso3": iso,
         "test_verses": len(test_rows),
+        "scripture_verses": len(scrip_idx),
+        "general_pairs": len(gen_idx),
         "heldout_chrf": fwd_chrf,
+        "scripture_chrf": scripture_chrf,
+        "general_chrf": general_chrf,
         "bt_gold_en_chrf": bt_gold_chrf,
         "bt_hyp_en_chrf": bt_hyp_chrf,
     }
     summary_path.write_text(json.dumps(summary_data, indent=2), encoding="utf-8")
-    print(f"Saved held-out eval receipts -> {out_path} (heldout chrF={fwd_chrf}, BT hyp->EN chrF={bt_hyp_chrf})", flush=True)
+    print(
+        f"Saved held-out eval receipts -> {out_path} "
+        f"(heldout chrF={fwd_chrf}, scripture={scripture_chrf}, general={general_chrf}, BT hyp->EN chrF={bt_hyp_chrf})",
+        flush=True,
+    )
 
+    eval_elapsed_s = time.time() - t0
+    wall_h, gpu_h = record_stage_duration(iso, "eval_test", eval_elapsed_s, gpu_seconds=eval_elapsed_s, run_dir=run_dir)
     if sync_hub:
         samples = [
             {
-                "vref": test_rows[idx]["vref"],
+                "vref": _row_vref(test_rows[idx], idx),
+                "domain": str(test_rows[idx].get("domain") or ("scripture" if test_rows[idx].get("vref") else "general")),
                 "en": test_rows[idx]["source_en"],
                 "gold": test_rows[idx]["target"],
                 "target": hyp_tgt[idx],
@@ -328,15 +378,20 @@ def run_eval_test(iso: str, run_dir: Path, port: int, parallel: int, gpu: str = 
             status="active",
             progress_pct=62.0,
             heldout_chrf=fwd_chrf,
-            summary=f"Zero-leakage held-out eval on {len(test_rows)} verses: chrF={fwd_chrf:.2f} (BT chrF={bt_hyp_chrf:.2f}).",
+            elapsed_wall_hours=wall_h,
+            elapsed_gpu_hours=gpu_h,
+            summary=(
+                f"Zero-leakage held-out eval on {len(test_rows)} items: "
+                f"chrF={fwd_chrf:.2f} (scripture={scripture_chrf}, general={general_chrf}, BT chrF={bt_hyp_chrf:.2f})."
+            ),
         )
         log_trace(
             stage="qa",
             action="heldout_eval",
             iso3=iso,
             status="ok",
-            duration_ms=int((time.time() - t0) * 1000),
-            summary=f"Held-out eval {iso}: chrF={fwd_chrf:.2f} over {len(test_rows)} verses",
+            duration_ms=int(eval_elapsed_s * 1000),
+            summary=f"Held-out eval {iso}: chrF={fwd_chrf:.2f} over {len(test_rows)} items",
             payload={**summary_data, "sample_verses": samples},
         )
 
@@ -360,6 +415,9 @@ def run_draft_ot(iso: str, run_dir: Path, port: int, parallel: int, gpu: str = "
     )
     cloning_guard = Char4GramNonCloningGuard(lang_dir / "reference_only" / "cloning_guard_sentences.txt", threshold=0.35)
     grammar_notes = load_compact_grammar_notes(lang_dir, max_chars=900) or None
+    from rosetta_prompt_engine import load_shunt_context
+
+    shunt_ctx = load_shunt_context(run_dir)
     fwd_gguf = run_dir / "checkpoints" / f"{iso}_fwd.gguf"
 
     ckpt_path = run_dir / "draft_ot_ckpt.jsonl"
@@ -395,6 +453,16 @@ def run_draft_ot(iso: str, run_dir: Path, port: int, parallel: int, gpu: str = "
                                 if src_h.lower() not in seen_src:
                                     gloss.append((src_h, tgt_h))
                                     seen_src.add(src_h.lower())
+                        bk = vr.split(" ", 1)[0].strip() if vr else ""
+                        shunt_gloss, shunt_note = shunt_ctx.verse_guidance(
+                            vr, book=bk, source_en=en
+                        )
+                        merged_gloss = list(gloss[:10])
+                        if shunt_gloss:
+                            seen_src = {s.lower() for s, _ in shunt_gloss}
+                            merged_gloss = shunt_gloss + [
+                                (s, t) for s, t in merged_gloss if s.lower() not in seen_src
+                            ]
                         prompts.append(
                             (
                                 vr,
@@ -402,12 +470,13 @@ def run_draft_ot(iso: str, run_dir: Path, port: int, parallel: int, gpu: str = "
                                     en,
                                     sis,
                                     ex,
-                                    gloss[:10],
+                                    merged_gloss[:12],
                                     target_name=lang_meta["name"],
                                     target_iso=iso,
                                     sister_name=lang_meta["sister_name"],
                                     sister_tag=lang_meta["sister_tag"],
                                     grammar_notes=grammar_notes,
+                                    repair_note=shunt_note,
                                 ),
                             )
                         )
@@ -449,6 +518,8 @@ def run_draft_ot(iso: str, run_dir: Path, port: int, parallel: int, gpu: str = "
                     )
                     if sync_hub:
                         pct = 62.0 + 23.0 * (len(done_map) / max(len(missing_vrefs), 1))
+                        base_wall_h, base_gpu_h = get_timing_totals(iso, run_dir)
+                        cur_h = elapsed_s / 3600.0
                         heartbeat_agent(
                             current_iso3=iso,
                             current_task=f"Drafting verses ({len(done_map):,}/{len(missing_vrefs):,}, last {chunk[-1]})",
@@ -461,6 +532,8 @@ def run_draft_ot(iso: str, run_dir: Path, port: int, parallel: int, gpu: str = "
                             progress_pct=round(min(85.0, pct), 1),
                             verses_human_spine=len(human_by_vref),
                             verses_ai_drafted=len(done_map),
+                            elapsed_wall_hours=round(base_wall_h + cur_h, 2),
+                            elapsed_gpu_hours=round(base_gpu_h + cur_h, 2),
                             verses_per_hour=round(rate * 3600.0, 1),
                             summary=f"Drafting {lang_meta['name']} ({iso}) Whole Bible: {len(done_map):,}/{len(missing_vrefs):,} AI verses ({rate:.1f} v/s, last={chunk[-1]}).",
                         )
@@ -479,6 +552,15 @@ def run_draft_ot(iso: str, run_dir: Path, port: int, parallel: int, gpu: str = "
                                 ]
                             },
                         )
+
+        draft_elapsed_s = time.time() - t0
+        wall_h, gpu_h = record_stage_duration(iso, "draft_ot", draft_elapsed_s, gpu_seconds=draft_elapsed_s, run_dir=run_dir)
+        if sync_hub:
+            push_language_progress(
+                iso,
+                elapsed_wall_hours=wall_h,
+                elapsed_gpu_hours=gpu_h,
+            )
 
     # Assemble unified whole_bible_v1.jsonl
     out_path = run_dir / "whole_bible_v1.jsonl"
@@ -557,6 +639,8 @@ def run_backtranslate_all(iso: str, run_dir: Path, port: int, parallel: int, gpu
                     )
                     if sync_hub:
                         pct = 85.0 + 10.0 * (len(bt_map) / max(len(rows), 1))
+                        base_wall_h, base_gpu_h = get_timing_totals(iso, run_dir)
+                        cur_h = (time.time() - t0) / 3600.0
                         heartbeat_agent(
                             current_iso3=iso,
                             current_task=f"Blind back-translation ({len(bt_map):,}/{len(rows):,})",
@@ -567,9 +651,20 @@ def run_backtranslate_all(iso: str, run_dir: Path, port: int, parallel: int, gpu
                             stage="backtranslating_qa",
                             status="active",
                             progress_pct=round(min(95.0, pct), 1),
+                            elapsed_wall_hours=round(base_wall_h + cur_h, 2),
+                            elapsed_gpu_hours=round(base_gpu_h + cur_h, 2),
                             verses_per_hour=round(rate * 3600.0, 1),
                             summary=f"Blind back-translating {lang_meta['name']} ({iso}): {len(bt_map):,}/{len(rows):,} verses ({rate:.1f} v/s).",
                         )
+
+        bt_elapsed_s = time.time() - t0
+        wall_h, gpu_h = record_stage_duration(iso, "backtranslate_all", bt_elapsed_s, gpu_seconds=bt_elapsed_s, run_dir=run_dir)
+        if sync_hub:
+            push_language_progress(
+                iso,
+                elapsed_wall_hours=wall_h,
+                elapsed_gpu_hours=gpu_h,
+            )
 
     out_path = run_dir / "whole_bible_v1_bt.jsonl"
     with out_path.open("w", encoding="utf-8") as f:
@@ -587,8 +682,14 @@ def main() -> None:
     ap.add_argument("--port", type=int, default=18081)
     ap.add_argument("--parallel", type=int, default=8)
     ap.add_argument("--gpu", default="1")
+    ap.add_argument("--base-model", default=None, help="Optional GGUF model alias or path (e.g. qwen3-4b, qwen4-35b-a3b)")
     ap.add_argument("--sync-hub", action="store_true")
     args = ap.parse_args()
+
+    global BASE_GGUF
+    if args.base_model:
+        BASE_GGUF = resolve_model_gguf(args.base_model)
+        print(f"Using configured base GGUF: {BASE_GGUF}", flush=True)
 
     iso = args.iso.strip().lower()
     run_dir = args.run_dir or (ROOT / "runs" / f"{iso}_pilot")

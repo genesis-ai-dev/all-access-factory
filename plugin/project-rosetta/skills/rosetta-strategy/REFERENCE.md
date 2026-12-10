@@ -15,6 +15,7 @@
 - `autonomous_qa_engine.py` — 7-layer beyond-consultant QA engine + OT parallel consistency audit.
 - `autonomous_repair_and_export.py` — Layer 6 closed-loop monotonic repair + USFM 3.0 + Aquilla QA heatmap + DMM DBS kit exporter.
 - `rosetta_onomasticon.py` — 6-system proper-noun convention classifier + spelling fission detector.
+- `rosetta_shunt_controller.py` — Default Macro UP / Micro DOWN Shunting Controller (`FastIso` + `FastNat` WASM via `rosetta_shunt_fast_bridge.mjs`, `EpistemicGapAuditor`, `Char4GramNonCloningGuard`); writes `shunt_plan.json`, `shunt_report.md`, and `shunt_brief.md` consumed by LLM prompt builders and Neon orchestrator.
 - `rosetta_captcha.py` — Blind 4-way adversarial CAPTCHA suite (polarity-flip, omission, same-book neighbor).
 - `aquilla_mcp_push.py` — RFC 8628 + Streamable HTTP pusher onto Aquilla virtualized BSB cells.
 - `sync_rosetta_hub.py` & `rosetta_cli.py` — Sync artifacts to R2/SQLite and log authenticated MCP traces.

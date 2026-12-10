@@ -1,0 +1,121 @@
+{
+  "iso": "tzo",
+  "language_name": "Tzotzil",
+  "rules": [
+    {
+      "rule_id": "syntax_copula_omission",
+      "category": "syntax",
+      "english_triggers": [
+        "is",
+        "was",
+        "are"
+      ],
+      "rule_text": "The copula 'to be' is often omitted in simple identity statements (e.g., 'Boaz is the father' becomes 'Boaz sbi').",
+      "examples": [
+        "Boaz sbi",
+        "Isaí sbi"
+      ]
+    },
+    {
+      "rule_id": "morph_possessive_prefix",
+      "category": "morphology",
+      "english_triggers": [
+        "my",
+        "your",
+        "his",
+        "our"
+      ],
+      "rule_text": "Possessive pronouns are expressed via prefixes attached to the noun (e.g., 's-' for his/her, 'c-' for our).",
+      "examples": [
+        "smul cuꞌunticotique",
+        "scꞌop Rioxe"
+      ]
+    },
+    {
+      "rule_id": "r3",
+      "category": "syntax",
+      "english_triggers": [],
+      "rule_text": "syntax",
+      "examples": []
+    },
+    {
+      "rule_id": "morph_past_marker",
+      "category": "morphology",
+      "english_triggers": [
+        "said",
+        "replied",
+        "spoke"
+      ],
+      "rule_text": "The prefix 'x-' or 'xi-' is used to denote completed actions in the past tense.",
+      "examples": [
+        "xut",
+        "xi la"
+      ]
+    },
+    {
+      "rule_id": "case_locative_preposition",
+      "category": "case_postposition",
+      "english_triggers": [
+        "to",
+        "in",
+        "at"
+      ],
+      "rule_text": "The preposition 'ta' is used to indicate location, direction, or 'in/at/to'.",
+      "examples": [
+        "ta Belén",
+        "ta jteclum"
+      ]
+    },
+    {
+      "rule_id": "negation_particles",
+      "category": "negation",
+      "english_triggers": [
+        "not",
+        "no"
+      ],
+      "rule_text": "Negation is achieved using particles like 'maꞌuc' (not/there is not) or 'mu' (not/does not).",
+      "examples": [
+        "maꞌuc",
+        "mu"
+      ]
+    },
+    {
+      "rule_id": "morph_genitive_ablative",
+      "category": "morphology",
+      "english_triggers": [
+        "of",
+        "from"
+      ],
+      "rule_text": "The particle 'yuꞌun' or 'ta' is used to express possession or origin ('of' or 'from').",
+      "examples": [
+        "yuꞌun",
+        "ta"
+      ]
+    },
+    {
+      "rule_id": "proper_noun_suffix",
+      "category": "proper_noun",
+      "english_triggers": [
+        "names"
+      ],
+      "rule_text": "Proper nouns often take an '-e' suffix, likely indicating a specific or definite reference.",
+      "examples": [
+        "Jesuse",
+        "Pabloe"
+      ]
+    }
+  ],
+  "loanwords": [
+    "Salmone",
+    "Booz",
+    "Raav",
+    "Ruth",
+    "Jeremías",
+    "Capernaum",
+    "Israelale",
+    "Cristoe",
+    "Pabloe",
+    "anjel"
+  ],
+  "orthography_notes": "The script uses Latin characters with specific glottalized consonants (e.g., cꞌ, kꞌ, pꞌ, tꞌ). It also utilizes the apostrophe/glottal stop symbol (ꞌ) and specific vowel markings to represent the Tzotzil phonology."
+}

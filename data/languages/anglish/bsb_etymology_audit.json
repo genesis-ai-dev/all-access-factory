@@ -1,0 +1,2510 @@
+{
+  "pivot_source": "data/pivots/bsb_vref_map.json",
+  "generated_at": "2026-12-10T04:06:58.993807+00:00",
+  "totals": {
+    "verses": 31086,
+    "tokens": 729480,
+    "unique_word_forms": 13975
+  },
+  "stratum_tokens": {
+    "germanic": 547232,
+    "non_germanic_post_1066": 121827,
+    "unlisted": 22793,
+    "proper_noun_or_name": 34220,
+    "pre_1066_christian_loan": 3408
+  },
+  "stratum_types": {
+    "germanic": 3407,
+    "non_germanic_post_1066": 5809,
+    "unlisted": 1944,
+    "proper_noun_or_name": 2792,
+    "pre_1066_christian_loan": 23
+  },
+  "origin_tokens": {
+    "Germanic": 491338,
+    "Latin": 6178,
+    "Unlisted": 22568,
+    "Romance": 57829,
+    "Old English": 41584,
+    "French": 6538,
+    "Mixed": 59793,
+    "Norse": 8741,
+    "ProperName": 34220,
+    "Unknown": 357,
+    "Greek": 111,
+    "German": 223
+  },
+  "shares_over_etymologized_common_tokens_pct": {
+    "strict_germanic_pct": 81.38,
+    "germanic_plus_pre1066_christian_pct": 81.88,
+    "post_1066_non_germanic_pct": 18.12
+  },
+  "pre_1066_christian_loans": [
+    {
+      "word": "offering",
+      "lemma": "offering",
+      "count": 721,
+      "oe_form": "offrung",
+      "deep_calque": "gift / laid-gift / bloodgift",
+      "lane1_candidates": [
+        "tiver",
+        "gift, handout"
+      ]
+    },
+    {
+      "word": "priest",
+      "lemma": "priest",
+      "count": 503,
+      "oe_form": "prēost",
+      "deep_calque": "elder / altarwarden / offerer",
+      "lane1_candidates": []
+    },
+    {
+      "word": "temple",
+      "lemma": "temple",
+      "count": 408,
+      "oe_form": "tempel",
+      "deep_calque": "halidom / Godhouse / shrinehouse",
+      "lane1_candidates": [
+        "harrow",
+        "bedehouse, worship stow, herry, ''body part'': tending (Dan. tinding)"
+      ]
+    },
+    {
+      "word": "altar",
+      "lemma": "altar",
+      "count": 382,
+      "oe_form": "alter / wēofod",
+      "deep_calque": "weved / offeringstone",
+      "lane1_candidates": [
+        "giftboard, worship boardglowstead, gleedstead (<OE glédstede)waybed (<OE wigbed)\\nharrow (<OE hearg, cf. OHG harug)",
+        "weeved"
+      ]
+    },
+    {
+      "word": "wine",
+      "lemma": "wine",
+      "count": 235,
+      "oe_form": "wīn",
+      "deep_calque": "grapewater / must",
+      "lane1_candidates": [
+        "lithe"
+      ]
+    },
+    {
+      "word": "ark",
+      "lemma": "ark",
+      "count": 227,
+      "oe_form": "arc",
+      "deep_calque": "chest / covenantchest / shipchest",
+      "lane1_candidates": []
+    },
+    {
+      "word": "angel",
+      "lemma": "angel",
+      "count": 215,
+      "oe_form": "engel",
+      "deep_calque": "errandghost / bode / heavenbode",
+      "lane1_candidates": [
+        "errandghost",
+        "ingel",
+        "ore",
+        "boder",
+        "rotherer, errandghost (<OE ærendgást)"
+      ]
+    },
+    {
+      "word": "offer",
+      "lemma": "offer",
+      "count": 134,
+      "oe_form": "offrian",
+      "deep_calque": "bring / lay before / giftgive",
+      "lane1_candidates": [
+        "n: bid\\nvb: bequeath, agive",
+        "bid"
+      ]
+    },
+    {
+      "word": "sabbath",
+      "lemma": "sabbath",
+      "count": 132,
+      "oe_form": "sabat",
+      "deep_calque": "restday / seventhday",
+      "lane1_candidates": []
+    },
+    {
+      "word": "cross",
+      "lemma": "cross",
+      "count": 93,
+      "oe_form": "crūc / rōd",
+      "deep_calque": "rood / gallows / crossbeam",
+      "lane1_candidates": [
+        "crouch",
+        "rood",
+        "overgo",
+        "overthwart",
+        "thwire"
+      ]
+    },
+    {
+      "word": "church",
+      "lemma": "church",
+      "count": 76,
+      "oe_form": "cirice",
+      "deep_calque": "gathering / Godhouse / folkhouse",
+      "lane1_candidates": [
+        "sammening"
+      ]
+    },
+    {
+      "word": "psalm",
+      "lemma": "psalm",
+      "count": 63,
+      "oe_form": "psealm",
+      "deep_calque": "harpsong / praisesong",
+      "lane1_candidates": [
+        "loavesong",
+        "psalm"
+      ]
+    },
+    {
+      "word": "synagogue",
+      "lemma": "synagogue",
+      "count": 45,
+      "oe_form": "synagoga",
+      "deep_calque": "meetinghouse / mootstead",
+      "lane1_candidates": [
+        "sammening",
+        "sinagog"
+      ]
+    },
+    {
+      "word": "preach",
+      "lemma": "preach",
+      "count": 44,
+      "oe_form": "prēdician (late OE)",
+      "deep_calque": "bodian / foretell / speak out",
+      "lane1_candidates": [
+        "athelbid",
+        "bode",
+        "predic"
+      ]
+    },
+    {
+      "word": "palm",
+      "lemma": "palm",
+      "count": 41,
+      "oe_form": "palm",
+      "deep_calque": "palm-bough / handbreadth",
+      "lane1_candidates": []
+    },
+    {
+      "word": "devil",
+      "lemma": "devil",
+      "count": 35,
+      "oe_form": "dēofol",
+      "deep_calque": "fiend / foulghost / accuser",
+      "lane1_candidates": [
+        "fiend",
+        "shuck"
+      ]
+    },
+    {
+      "word": "apostle",
+      "lemma": "apostle",
+      "count": 19,
+      "oe_form": "apostol",
+      "deep_calque": "sendling / errandsend",
+      "lane1_candidates": [
+        "boder",
+        "errand-bearer",
+        "errander, errand-wakener (OE ærendwrecca), sendling (cf. NHG 'Sendling'),fro-sent (Sir John Cheke)"
+      ]
+    },
+    {
+      "word": "shrine",
+      "lemma": "shrine",
+      "count": 14,
+      "oe_form": "scrīn",
+      "deep_calque": "chest / holybox",
+      "lane1_candidates": [
+        "harrow",
+        "waybed (<OE wigbed)"
+      ]
+    },
+    {
+      "word": "priestly",
+      "lemma": "priest",
+      "count": 12,
+      "oe_form": "prēost",
+      "deep_calque": "elder / altarwarden / offerer",
+      "lane1_candidates": []
+    },
+    {
+      "word": "hymn",
+      "lemma": "hymn",
+      "count": 3,
+      "oe_form": "ymen",
+      "deep_calque": "lovesong / Godsong",
+      "lane1_candidates": [
+        "imen",
+        "loavesong",
+        "hymn (<OE ymen) Churchsong (<OE Ciricsang)",
+        "hymn, Churchsong"
+      ]
+    },
+    {
+      "word": "paradise",
+      "lemma": "paradise",
+      "count": 3,
+      "oe_form": "paradis",
+      "deep_calque": "heavenfield / blissgarden",
+      "lane1_candidates": [
+        "narxenwong",
+        "c.f. dark < OE deorc)",
+        "fairgarden",
+        "heaven, the afterlife",
+        "narxenwong (newtiding of OE neorxnawang"
+      ]
+    },
+    {
+      "word": "alms",
+      "lemma": "alms",
+      "count": 2,
+      "oe_form": "ælmesse",
+      "deep_calque": "charitygift / freehand / ruthgift",
+      "lane1_candidates": []
+    },
+    {
+      "word": "deacon",
+      "lemma": "deacon",
+      "count": 1,
+      "oe_form": "dīacon",
+      "deep_calque": "helper / servant / boardwaiter",
+      "lane1_candidates": [
+        "deeken"
+      ]
+    }
+  ],
+  "top_150_non_germanic_biblical_words": [
+    {
+      "word": "said",
+      "lemma": "said",
+      "count": 2572,
+      "origin": "Mixed",
+      "sub_origins": [
+        "French",
+        "Latin",
+        "Old English",
+        "Germanic"
+      ],
+      "lane1_candidates": []
+    },
+    {
+      "word": "people",
+      "lemma": "people",
+      "count": 2029,
+      "origin": "Romance",
+      "sub_origins": [
+        "French",
+        "Latin"
+      ],
+      "lane1_candidates": [
+        "dright",
+        "folk",
+        "theedship",
+        "lede(<OE lēod, cf. NHG Leute, cf. Du. lieden)",
+        "mannish",
+        "throng (group of people)"
+      ]
+    },
+    {
+      "word": "place",
+      "lemma": "place",
+      "count": 823,
+      "origin": "Mixed",
+      "sub_origins": [
+        "French",
+        "Latin",
+        "Greek",
+        "Old English"
+      ],
+      "lane1_candidates": [
+        "lough",
+        "stead",
+        "stow",
+        "ord, stead, stow,lough (<OE lóh)",
+        "spot, berth",
+        "put"
+      ]
+    },
+    {
+      "word": "city",
+      "lemma": "city",
+      "count": 807,
+      "origin": "Romance",
+      "sub_origins": [
+        "French",
+        "Latin"
+      ],
+      "lane1_candidates": [
+        "borough",
+        "stead, borough, burgh, town"
+      ]
+    },
+    {
+      "word": "put",
+      "lemma": "put",
+      "count": 760,
+      "origin": "Mixed",
+      "sub_origins": [
+        "French",
+        "Unknown",
+        "Old English",
+        "Germanic"
+      ],
+      "lane1_candidates": []
+    },
+    {
+      "word": "see",
+      "lemma": "see",
+      "count": 741,
+      "origin": "Mixed",
+      "sub_origins": [
+        "French",
+        "Latin",
+        "Old English",
+        "Germanic"
+      ],
+      "lane1_candidates": []
+    },
+    {
+      "word": "says",
+      "lemma": "says",
+      "count": 681,
+      "origin": "Mixed",
+      "sub_origins": [
+        "French",
+        "Latin",
+        "Old English",
+        "Germanic"
+      ],
+      "lane1_candidates": []
+    },
+    {
+      "word": "set",
+      "lemma": "set",
+      "count": 673,
+      "origin": "Mixed",
+      "sub_origins": [
+        "French",
+        "Latin",
+        "Old English",
+        "Germanic"
+      ],
+      "lane1_candidates": [
+        "stell"
+      ]
+    },
+    {
+      "word": "say",
+      "lemma": "say",
+      "count": 658,
+      "origin": "Mixed",
+      "sub_origins": [
+        "French",
+        "Latin",
+        "Old English",
+        "Germanic"
+      ],
+      "lane1_candidates": [
+        "queath",
+        "utter"
+      ]
+    },
+    {
+      "word": "replied",
+      "lemma": "replied",
+      "count": 655,
+      "origin": "Romance",
+      "sub_origins": [
+        "French",
+        "Latin"
+      ],
+      "lane1_candidates": []
+    },
+    {
+      "word": "saw",
+      "lemma": "saw",
+      "count": 602,
+      "origin": "Mixed",
+      "sub_origins": [
+        "French",
+        "Latin",
+        "Old English",
+        "Germanic"
+      ],
+      "lane1_candidates": []
+    },
+    {
+      "word": "spirit",
+      "lemma": "spirit",
+      "count": 557,
+      "origin": "Romance",
+      "sub_origins": [
+        "French",
+        "Latin"
+      ],
+      "lane1_candidates": [
+        "gast, gost, ghost, breath, soul, mind"
+      ]
+    },
+    {
+      "word": "nations",
+      "lemma": "nations",
+      "count": 543,
+      "origin": "Romance",
+      "sub_origins": [
+        "French",
+        "Latin"
+      ],
+      "lane1_candidates": []
+    },
+    {
+      "word": "servant",
+      "lemma": "servant",
+      "count": 538,
+      "origin": "French",
+      "sub_origins": [
+        "French"
+      ],
+      "lane1_candidates": [
+        "hew",
+        "thane",
+        "thew",
+        "besteader\\nhousekeeper, maid (fm.), dey (fm.), bondsman, loaf-eater, knight, shalk, boy, thane (<OE þegn)",
+        "thew (obs.)\\ntheener, theen (<OE þēonest cf. NHG Diener)\\nambight (<OE ambiht)"
+      ]
+    },
+    {
+      "word": "descendants",
+      "lemma": "descendants",
+      "count": 490,
+      "origin": "Romance",
+      "sub_origins": [
+        "French",
+        "Latin"
+      ],
+      "lane1_candidates": []
+    },
+    {
+      "word": "saying",
+      "lemma": "saying",
+      "count": 484,
+      "origin": "Mixed",
+      "sub_origins": [
+        "French",
+        "Latin",
+        "Old English",
+        "Germanic"
+      ],
+      "lane1_candidates": [
+        "saw"
+      ]
+    },
+    {
+      "word": "just",
+      "lemma": "just",
+      "count": 447,
+      "origin": "Romance",
+      "sub_origins": [
+        "French",
+        "Latin"
+      ],
+      "lane1_candidates": [
+        "alsuch",
+        "barely, hardly, slightly",
+        "but",
+        "but, only",
+        "fair",
+        "fully, rightly, sharply"
+      ]
+    },
+    {
+      "word": "priests",
+      "lemma": "priests",
+      "count": 417,
+      "origin": "Mixed",
+      "sub_origins": [
+        "French",
+        "Latin",
+        "Greek",
+        "Old English"
+      ],
+      "lane1_candidates": []
+    },
+    {
+      "word": "servants",
+      "lemma": "servants",
+      "count": 410,
+      "origin": "French",
+      "sub_origins": [
+        "French"
+      ],
+      "lane1_candidates": []
+    },
+    {
+      "word": "surely",
+      "lemma": "sure",
+      "count": 401,
+      "origin": "Romance",
+      "sub_origins": [
+        "French",
+        "Latin"
+      ],
+      "lane1_candidates": [
+        "couthly",
+        "readly",
+        "sickerly",
+        "wiss",
+        "wissly",
+        "with wiss"
+      ]
+    },
+    {
+      "word": "according",
+      "lemma": "according",
+      "count": 396,
+      "origin": "Romance",
+      "sub_origins": [
+        "French",
+        "Latin"
+      ],
+      "lane1_candidates": []
+    },
+    {
+      "word": "cities",
+      "lemma": "cities",
+      "count": 390,
+      "origin": "Romance",
+      "sub_origins": [
+        "French",
+        "Latin"
+      ],
+      "lane1_candidates": []
+    },
+    {
+      "word": "declares",
+      "lemma": "declares",
+      "count": 376,
+      "origin": "Romance",
+      "sub_origins": [
+        "French",
+        "Latin"
+      ],
+      "lane1_candidates": []
+    },
+    {
+      "word": "long",
+      "lemma": "long",
+      "count": 373,
+      "origin": "Mixed",
+      "sub_origins": [
+        "French",
+        "Latin",
+        "Old English",
+        "Germanic"
+      ],
+      "lane1_candidates": [
+        "yearn"
+      ]
+    },
+    {
+      "word": "found",
+      "lemma": "found",
+      "count": 359,
+      "origin": "Mixed",
+      "sub_origins": [
+        "French",
+        "Latin",
+        "Old English",
+        "Germanic"
+      ],
+      "lane1_candidates": [
+        "ground, build, begin, settle"
+      ]
+    },
+    {
+      "word": "peace",
+      "lemma": "peace",
+      "count": 352,
+      "origin": "Romance",
+      "sub_origins": [
+        "French",
+        "Latin"
+      ],
+      "lane1_candidates": [
+        "frith, bliss",
+        "grith",
+        "leeth",
+        "roo",
+        "sib (<OE sibbe), grith (<OE griþ)",
+        "smiltness"
+      ]
+    },
+    {
+      "word": "wicked",
+      "lemma": "wicked",
+      "count": 349,
+      "origin": "Mixed",
+      "sub_origins": [
+        "Latin",
+        "Norse",
+        "Unknown",
+        "Old English",
+        "Germanic"
+      ],
+      "lane1_candidates": [
+        "firenful",
+        "lither",
+        "mone",
+        "quead"
+      ]
+    },
+    {
+      "word": "face",
+      "lemma": "face",
+      "count": 320,
+      "origin": "Romance",
+      "sub_origins": [
+        "French",
+        "Latin"
+      ],
+      "lane1_candidates": [
+        "anlet",
+        "ansen",
+        "leer",
+        "neb",
+        "anatomy: \\nleer (<OE hléor)neb (<OE nebb), anleth (<ME anleth, onlete)leer, hue, blee, mug, forefeeler (that which shows feeling at the front), besight, ysight (calque of many Germanic languages. NHG. Gesicht), beseer, andwliter (<OE andwlita) pl: andwliten",
+        "shell, cast, side, foreside"
+      ]
+    },
+    {
+      "word": "commanded",
+      "lemma": "commanded",
+      "count": 320,
+      "origin": "Romance",
+      "sub_origins": [
+        "French",
+        "Latin"
+      ],
+      "lane1_candidates": []
+    },
+    {
+      "word": "return",
+      "lemma": "return",
+      "count": 320,
+      "origin": "Romance",
+      "sub_origins": [
+        "French",
+        "Latin"
+      ],
+      "lane1_candidates": [
+        "edwharft",
+        "yencome",
+        "come back",
+        "edwhirve (<OE edhwirfan), edwend, andgive",
+        "edwend",
+        "eftcome"
+      ]
+    },
+    {
+      "word": "glory",
+      "lemma": "glory",
+      "count": 317,
+      "origin": "Romance",
+      "sub_origins": [
+        "French",
+        "Latin"
+      ],
+      "lane1_candidates": [
+        "oar (<OE ár), merth (<OE mærþ)\\nwulder (<OE wuldor)\\nreeth (<OE hrēþ)\\nin war: ashtire (<OE æsctīr)\\nhoariness, hoarlihood (cf. NHG herrlichkeit)",
+        "thrum",
+        "tire",
+        "torghtness",
+        "wolder"
+      ]
+    },
+    {
+      "word": "rest",
+      "lemma": "rest",
+      "count": 313,
+      "origin": "Mixed",
+      "sub_origins": [
+        "French",
+        "Latin",
+        "Old English",
+        "Germanic"
+      ],
+      "lane1_candidates": [
+        "empt"
+      ]
+    },
+    {
+      "word": "voice",
+      "lemma": "voice",
+      "count": 312,
+      "origin": "Romance",
+      "sub_origins": [
+        "French",
+        "Latin"
+      ],
+      "lane1_candidates": [
+        "leether",
+        "steven",
+        "steven, (<OE stefn)(\"With dreary heart andsorrowful steven ..\")one of the few words torhyme with 'heaven' steaven(so the way it is written doesindeed rhyme with heaven)\\nstevvon",
+        "stimm (<OE, cf. NHG Stimme)pl: stimmen (Cf. NHG Stimmen) \\nreard, Sc. reird, raird (<OE reord)\\nleathor (<OE hlēoðor)\\nsweyleathor (<OE swēġhlēoðor)pl: sweyleathru\\nswey (<OE swēġ),pl: sweyäs(<OE swēġas)\\nof thunder: thunderradestefen(<OE þunnorrādstefn)pl: thunderradestefna(<OE þunnorrādstefna)\\nof water: watersteven (<OE wæterstefn)\\nheadwooth (<OE hēafodwōþ)"
+      ]
+    },
+    {
+      "word": "covenant",
+      "lemma": "covenant",
+      "count": 308,
+      "origin": "Romance",
+      "sub_origins": [
+        "French",
+        "Latin"
+      ],
+      "lane1_candidates": [
+        "bond",
+        "forthward",
+        "oneness",
+        "wear",
+        "oath, deal, bond, binding"
+      ]
+    },
+    {
+      "word": "turn",
+      "lemma": "turn",
+      "count": 304,
+      "origin": "Mixed",
+      "sub_origins": [
+        "French",
+        "Latin",
+        "Greek",
+        "Old English"
+      ],
+      "lane1_candidates": [
+        "hilk",
+        "wend",
+        "wharf",
+        "bye",
+        "char",
+        "trend"
+      ]
+    },
+    {
+      "word": "tent",
+      "lemma": "tent",
+      "count": 296,
+      "origin": "Romance",
+      "sub_origins": [
+        "French",
+        "Latin"
+      ],
+      "lane1_candidates": [
+        "fieldhouse",
+        "tield",
+        "tilt, roof"
+      ]
+    },
+    {
+      "word": "hosts",
+      "lemma": "hosts",
+      "count": 290,
+      "origin": "Romance",
+      "sub_origins": [
+        "French",
+        "Latin"
+      ],
+      "lane1_candidates": []
+    },
+    {
+      "word": "die",
+      "lemma": "die",
+      "count": 288,
+      "origin": "Mixed",
+      "sub_origins": [
+        "French",
+        "Latin",
+        "Norse",
+        "Old English",
+        "Germanic"
+      ],
+      "lane1_candidates": [
+        "ago",
+        "dead",
+        "forthfare",
+        "queal",
+        "rime",
+        "swelt"
+      ]
+    },
+    {
+      "word": "pharaoh",
+      "lemma": "pharaoh",
+      "count": 275,
+      "origin": "Mixed",
+      "sub_origins": [
+        "Latin",
+        "Greek",
+        "Old English"
+      ],
+      "lane1_candidates": [
+        "king (of Egypt)",
+        "Sunking"
+      ]
+    },
+    {
+      "word": "grain",
+      "lemma": "grain",
+      "count": 269,
+      "origin": "Mixed",
+      "sub_origins": [
+        "French",
+        "Latin",
+        "Norse"
+      ],
+      "lane1_candidates": [
+        "corn"
+      ]
+    },
+    {
+      "word": "faith",
+      "lemma": "faith",
+      "count": 262,
+      "origin": "Romance",
+      "sub_origins": [
+        "French",
+        "Latin"
+      ],
+      "lane1_candidates": [
+        "belief, troth, trow",
+        "lief (<OE lēafa)",
+        "troth"
+      ]
+    },
+    {
+      "word": "disciples",
+      "lemma": "disciples",
+      "count": 262,
+      "origin": "Mixed",
+      "sub_origins": [
+        "Latin",
+        "Old English"
+      ],
+      "lane1_candidates": []
+    },
+    {
+      "word": "cubits",
+      "lemma": "cubit",
+      "count": 259,
+      "origin": "Latin",
+      "sub_origins": [
+        "Latin"
+      ],
+      "lane1_candidates": []
+    },
+    {
+      "word": "enemies",
+      "lemma": "enemies",
+      "count": 255,
+      "origin": "Romance",
+      "sub_origins": [
+        "French",
+        "Latin"
+      ],
+      "lane1_candidates": []
+    },
+    {
+      "word": "turned",
+      "lemma": "turned",
+      "count": 254,
+      "origin": "Mixed",
+      "sub_origins": [
+        "French",
+        "Latin",
+        "Greek",
+        "Old English"
+      ],
+      "lane1_candidates": []
+    },
+    {
+      "word": "serve",
+      "lemma": "serve",
+      "count": 250,
+      "origin": "Romance",
+      "sub_origins": [
+        "French",
+        "Latin"
+      ],
+      "lane1_candidates": [
+        "help, dish, hye, bestead, give",
+        "onþéowian)",
+        "theen (<OE þeġnian cf. NHG/Du. dienen)\\nthew, ambight (<OE geambihtan",
+        "thane",
+        "thew"
+      ]
+    },
+    {
+      "word": "prophet",
+      "lemma": "prophet",
+      "count": 250,
+      "origin": "Mixed",
+      "sub_origins": [
+        "French",
+        "Latin",
+        "Greek"
+      ],
+      "lane1_candidates": [
+        "foreboder",
+        "seer",
+        "soothsayer",
+        "witier",
+        "seer, soothsayer, foresayer (Sir John Cheke)",
+        "spae"
+      ]
+    },
+    {
+      "word": "tribe",
+      "lemma": "tribe",
+      "count": 242,
+      "origin": "Romance",
+      "sub_origins": [
+        "French",
+        "Latin"
+      ],
+      "lane1_candidates": [
+        "maith",
+        "theed",
+        "feeth",
+        "kindred, stem",
+        "mathe, kneeris (<OE cnēoris)"
+      ]
+    },
+    {
+      "word": "prophets",
+      "lemma": "prophets",
+      "count": 242,
+      "origin": "Mixed",
+      "sub_origins": [
+        "French",
+        "Latin",
+        "Greek"
+      ],
+      "lane1_candidates": []
+    },
+    {
+      "word": "comes",
+      "lemma": "comes",
+      "count": 241,
+      "origin": "Mixed",
+      "sub_origins": [
+        "Latin",
+        "Old English",
+        "Germanic"
+      ],
+      "lane1_candidates": []
+    },
+    {
+      "word": "died",
+      "lemma": "died",
+      "count": 237,
+      "origin": "Mixed",
+      "sub_origins": [
+        "French",
+        "Latin",
+        "Norse",
+        "Old English",
+        "Germanic"
+      ],
+      "lane1_candidates": []
+    },
+    {
+      "word": "philistines",
+      "lemma": "philistines",
+      "count": 235,
+      "origin": "Mixed",
+      "sub_origins": [
+        "Latin",
+        "German"
+      ],
+      "lane1_candidates": []
+    },
+    {
+      "word": "far",
+      "lemma": "far",
+      "count": 235,
+      "origin": "Mixed",
+      "sub_origins": [
+        "Latin",
+        "Old English",
+        "Germanic"
+      ],
+      "lane1_candidates": []
+    },
+    {
+      "word": "please",
+      "lemma": "please",
+      "count": 234,
+      "origin": "Mixed",
+      "sub_origins": [
+        "French",
+        "Latin",
+        "German"
+      ],
+      "lane1_candidates": [
+        "gladden, list",
+        "kindly",
+        "queme",
+        "queem"
+      ]
+    },
+    {
+      "word": "presence",
+      "lemma": "presence",
+      "count": 233,
+      "origin": "Romance",
+      "sub_origins": [
+        "French",
+        "Latin"
+      ],
+      "lane1_candidates": [
+        "bybe (cf. Du. bijzijn),onbe-hood, theresomeness",
+        "look, outside",
+        "sight"
+      ]
+    },
+    {
+      "word": "army",
+      "lemma": "army",
+      "count": 226,
+      "origin": "Romance",
+      "sub_origins": [
+        "French",
+        "Latin"
+      ],
+      "lane1_candidates": [
+        "heer",
+        "trum",
+        "cf. MnE trim), here (<OE ​here), herg",
+        "fyrd, ferd, landfyrd",
+        "hera, landferd, dright, weremight, ganghere (foot men), thrim (<OE þrymm"
+      ]
+    },
+    {
+      "word": "seen",
+      "lemma": "seen",
+      "count": 223,
+      "origin": "Mixed",
+      "sub_origins": [
+        "French",
+        "Latin",
+        "Old English",
+        "Germanic"
+      ],
+      "lane1_candidates": []
+    },
+    {
+      "word": "returned",
+      "lemma": "returned",
+      "count": 222,
+      "origin": "Romance",
+      "sub_origins": [
+        "French",
+        "Latin"
+      ],
+      "lane1_candidates": []
+    },
+    {
+      "word": "power",
+      "lemma": "power",
+      "count": 221,
+      "origin": "Romance",
+      "sub_origins": [
+        "French",
+        "Latin"
+      ],
+      "lane1_candidates": [
+        "avel",
+        "drive, feed",
+        "main",
+        "might",
+        "thirth",
+        "thrake"
+      ]
+    },
+    {
+      "word": "enter",
+      "lemma": "enter",
+      "count": 220,
+      "origin": "Romance",
+      "sub_origins": [
+        "French",
+        "Latin"
+      ],
+      "lane1_candidates": [
+        "go into, come into, step into, begin, in faredata entry: key in, input",
+        "ingo, intread, betread (calque of Ger. speeches)",
+        "income",
+        "infare"
+      ]
+    },
+    {
+      "word": "oil",
+      "lemma": "oil",
+      "count": 217,
+      "origin": "Mixed",
+      "sub_origins": [
+        "French",
+        "Latin",
+        "Greek"
+      ],
+      "lane1_candidates": [
+        "eal",
+        "lime, fattybree",
+        "ream",
+        "slick, wax, fat"
+      ]
+    },
+    {
+      "word": "joy",
+      "lemma": "joy",
+      "count": 214,
+      "origin": "Romance",
+      "sub_origins": [
+        "French",
+        "Latin"
+      ],
+      "lane1_candidates": [
+        "blitheness",
+        "fea",
+        "gladness, warm fuzzles, mirth, lust, blitheness, glee",
+        "glee",
+        "win",
+        "winne, faining, listing"
+      ]
+    },
+    {
+      "word": "full",
+      "lemma": "full",
+      "count": 211,
+      "origin": "Mixed",
+      "sub_origins": [
+        "French",
+        "Latin",
+        "Old English",
+        "Germanic"
+      ],
+      "lane1_candidates": []
+    },
+    {
+      "word": "longer",
+      "lemma": "longer",
+      "count": 210,
+      "origin": "Mixed",
+      "sub_origins": [
+        "French",
+        "Latin",
+        "Old English",
+        "Germanic"
+      ],
+      "lane1_candidates": []
+    },
+    {
+      "word": "praise",
+      "lemma": "praise",
+      "count": 208,
+      "origin": "Romance",
+      "sub_origins": [
+        "French",
+        "Latin"
+      ],
+      "lane1_candidates": [
+        "herry (<ME heryan)",
+        "loave",
+        "herry"
+      ]
+    },
+    {
+      "word": "battle",
+      "lemma": "battle",
+      "count": 207,
+      "origin": "Mixed",
+      "sub_origins": [
+        "French",
+        "Latin",
+        "Unknown",
+        "Old English"
+      ],
+      "lane1_candidates": [
+        "camp",
+        "badow",
+        "gouth",
+        "gouth (OE gūð), stride (cf. OE stridan, Du. strijd), bede (cf. OE beadu)",
+        "hurly-burly, clash"
+      ]
+    },
+    {
+      "word": "soul",
+      "lemma": "soul",
+      "count": 206,
+      "origin": "Mixed",
+      "sub_origins": [
+        "French",
+        "Old English",
+        "Germanic"
+      ],
+      "lane1_candidates": []
+    },
+    {
+      "word": "destroy",
+      "lemma": "destroy",
+      "count": 202,
+      "origin": "Romance",
+      "sub_origins": [
+        "French",
+        "Latin"
+      ],
+      "lane1_candidates": [
+        "fordo, toshend, do in, pull down, shatter, tear down, unmake, break down",
+        "shend",
+        "breet",
+        "fell",
+        "forspill",
+        "pull down"
+      ]
+    },
+    {
+      "word": "appointed",
+      "lemma": "appointed",
+      "count": 200,
+      "origin": "Romance",
+      "sub_origins": [
+        "French",
+        "Latin"
+      ],
+      "lane1_candidates": [
+        "witted"
+      ]
+    },
+    {
+      "word": "second",
+      "lemma": "second",
+      "count": 199,
+      "origin": "Romance",
+      "sub_origins": [
+        "French",
+        "Latin"
+      ],
+      "lane1_candidates": [
+        "next, other, after (obsolete), twithe (twi- + th as in four-th)",
+        "twoth"
+      ]
+    },
+    {
+      "word": "fell",
+      "lemma": "fell",
+      "count": 198,
+      "origin": "Mixed",
+      "sub_origins": [
+        "Latin",
+        "Norse",
+        "Old English",
+        "Germanic"
+      ],
+      "lane1_candidates": []
+    },
+    {
+      "word": "master",
+      "lemma": "master",
+      "count": 196,
+      "origin": "Mixed",
+      "sub_origins": [
+        "French",
+        "Latin",
+        "Old English"
+      ],
+      "lane1_candidates": [
+        "frea",
+        "lord",
+        "maister",
+        "head, lord",
+        "reeve"
+      ]
+    },
+    {
+      "word": "jordan",
+      "lemma": "jordan",
+      "count": 196,
+      "origin": "Latin",
+      "sub_origins": [
+        "Latin"
+      ],
+      "lane1_candidates": []
+    },
+    {
+      "word": "devotion",
+      "lemma": "devotion",
+      "count": 195,
+      "origin": "Romance",
+      "sub_origins": [
+        "French",
+        "Latin"
+      ],
+      "lane1_candidates": [
+        "willsomeness"
+      ]
+    },
+    {
+      "word": "present",
+      "lemma": "present",
+      "count": 193,
+      "origin": "Romance",
+      "sub_origins": [
+        "French",
+        "Latin"
+      ],
+      "lane1_candidates": [
+        "gift",
+        "loke",
+        "yeft",
+        "anward",
+        "foredraw/foredrag(calque of all Ger. speeches),forthset, forthput, overreach(cf. Ger. überreichnen)\\nsubmit: forelay (cf. NHG vorlegen)",
+        "give, bestow, furnish,put forth, set forth, bring forth"
+      ]
+    },
+    {
+      "word": "fruit",
+      "lemma": "fruit",
+      "count": 190,
+      "origin": "Romance",
+      "sub_origins": [
+        "French",
+        "Latin"
+      ],
+      "lane1_candidates": [
+        "ovet",
+        "-apple, -berry, seed, spawn",
+        "blead",
+        "blead, ovest (cf. Du. ooft, NHG Obst)\\nwastum (<OE wæstm), ovet (<OE Ofett)",
+        "output, work, yield"
+      ]
+    },
+    {
+      "word": "male",
+      "lemma": "male",
+      "count": 187,
+      "origin": "Romance",
+      "sub_origins": [
+        "French",
+        "Latin"
+      ],
+      "lane1_candidates": [
+        "he",
+        "were",
+        "-werman (O.E wermann)",
+        "man, buck, chap, fellow, ladstate: manhood",
+        "werely"
+      ]
+    },
+    {
+      "word": "camp",
+      "lemma": "camp",
+      "count": 186,
+      "origin": "Mixed",
+      "sub_origins": [
+        "French",
+        "Latin",
+        "Unknown",
+        "Old English",
+        "Germanic"
+      ],
+      "lane1_candidates": [
+        "atstall",
+        "leaguer (from Dutch),lair, haltstead"
+      ]
+    },
+    {
+      "word": "deliver",
+      "lemma": "deliver",
+      "count": 184,
+      "origin": "Romance",
+      "sub_origins": [
+        "French",
+        "Latin"
+      ],
+      "lane1_candidates": [
+        "alease (<OE aliesan}",
+        "bear",
+        "aleese",
+        "beteach"
+      ]
+    },
+    {
+      "word": "afraid",
+      "lemma": "afraid",
+      "count": 183,
+      "origin": "Mixed",
+      "sub_origins": [
+        "French",
+        "Germanic"
+      ],
+      "lane1_candidates": [
+        "adread",
+        "afeared",
+        "aghast, fearful, frightened"
+      ]
+    },
+    {
+      "word": "command",
+      "lemma": "command",
+      "count": 183,
+      "origin": "Romance",
+      "sub_origins": [
+        "French",
+        "Latin"
+      ],
+      "lane1_candidates": [
+        "behest",
+        "bidding",
+        "bode",
+        "hest",
+        "bid, lead, behest",
+        "spearhead"
+      ]
+    },
+    {
+      "word": "peter",
+      "lemma": "peter",
+      "count": 181,
+      "origin": "Mixed",
+      "sub_origins": [
+        "French",
+        "Latin",
+        "Greek",
+        "Unknown"
+      ],
+      "lane1_candidates": []
+    },
+    {
+      "word": "delivered",
+      "lemma": "delivered",
+      "count": 179,
+      "origin": "Romance",
+      "sub_origins": [
+        "French",
+        "Latin"
+      ],
+      "lane1_candidates": []
+    },
+    {
+      "word": "iniquity",
+      "lemma": "iniquity",
+      "count": 178,
+      "origin": "Romance",
+      "sub_origins": [
+        "French",
+        "Latin"
+      ],
+      "lane1_candidates": []
+    },
+    {
+      "word": "judgment",
+      "lemma": "judgment",
+      "count": 176,
+      "origin": "Romance",
+      "sub_origins": [
+        "French",
+        "Latin"
+      ],
+      "lane1_candidates": [
+        "belief, eye, mind",
+        "call",
+        "doom",
+        "doom, finding, holding",
+        "fix, deemship",
+        "ordeal (<OE ordāl)"
+      ]
+    },
+    {
+      "word": "throne",
+      "lemma": "throne",
+      "count": 171,
+      "origin": "Mixed",
+      "sub_origins": [
+        "French",
+        "Latin",
+        "Greek",
+        "Old English"
+      ],
+      "lane1_candidates": [
+        "highseld",
+        "kinbench",
+        "kinsettle",
+        "kinstool",
+        "seld",
+        "thrumsettle"
+      ]
+    },
+    {
+      "word": "mountain",
+      "lemma": "mountain",
+      "count": 170,
+      "origin": "Romance",
+      "sub_origins": [
+        "French",
+        "Latin"
+      ],
+      "lane1_candidates": [
+        "barrow",
+        "firrow",
+        "mount",
+        "barrow, berrya mountainous region: Highland(s)",
+        "berg, highberg (not to mistake it for \"burg\"), fell\\npeak (OE pīc, Du. piek, Dan. pik)"
+      ]
+    },
+    {
+      "word": "carried",
+      "lemma": "carried",
+      "count": 169,
+      "origin": "Romance",
+      "sub_origins": [
+        "French",
+        "Latin"
+      ],
+      "lane1_candidates": []
+    },
+    {
+      "word": "sanctuary",
+      "lemma": "sanctuary",
+      "count": 169,
+      "origin": "Romance",
+      "sub_origins": [
+        "French",
+        "Latin"
+      ],
+      "lane1_candidates": [
+        "harbour",
+        "haven",
+        "nerstead",
+        "grith",
+        "haven, grith, holyroom, hallow, holystead, frithhouse, frithstow",
+        "ner"
+      ]
+    },
+    {
+      "word": "war",
+      "lemma": "war",
+      "count": 168,
+      "origin": "Mixed",
+      "sub_origins": [
+        "French",
+        "Latin",
+        "Old English",
+        "Germanic"
+      ],
+      "lane1_candidates": [
+        "wye",
+        "awin",
+        "gouth",
+        "orley"
+      ]
+    },
+    {
+      "word": "valley",
+      "lemma": "valley",
+      "count": 167,
+      "origin": "Romance",
+      "sub_origins": [
+        "French",
+        "Latin"
+      ],
+      "lane1_candidates": [
+        "dale",
+        "dean",
+        "swire",
+        "comb, deneland, earthdene",
+        "daledeep, of a stream: denewide, grassy: sladenarrow, steep: clove"
+      ]
+    },
+    {
+      "word": "cry",
+      "lemma": "cry",
+      "count": 166,
+      "origin": "Mixed",
+      "sub_origins": [
+        "French",
+        "Latin",
+        "Germanic"
+      ],
+      "lane1_candidates": [
+        "reard",
+        "roop",
+        "woop",
+        "chy (<OE cigan)",
+        "weep, shout, wail, yell, howl, sob, roup, cleep, wail",
+        "weep"
+      ]
+    },
+    {
+      "word": "idols",
+      "lemma": "idols",
+      "count": 165,
+      "origin": "Mixed",
+      "sub_origins": [
+        "French",
+        "Latin",
+        "Greek"
+      ],
+      "lane1_candidates": []
+    },
+    {
+      "word": "poor",
+      "lemma": "poor",
+      "count": 165,
+      "origin": "Romance",
+      "sub_origins": [
+        "French",
+        "Latin"
+      ],
+      "lane1_candidates": [
+        "arm",
+        "arm (<ENG dialectal ety. 2,ME, <OE earm)\\narmthy (see armth)",
+        "haveless",
+        "heen",
+        "in need, on the breadline,wretched, ill-stared, needy",
+        "nough"
+      ]
+    },
+    {
+      "word": "judge",
+      "lemma": "judge",
+      "count": 164,
+      "origin": "Romance",
+      "sub_origins": [
+        "French",
+        "Latin"
+      ],
+      "lane1_candidates": [
+        "deemer",
+        "doomsman",
+        "deemer (<OE dēma), deemster",
+        "lawlord, hilerand",
+        "deem"
+      ]
+    },
+    {
+      "word": "save",
+      "lemma": "save",
+      "count": 164,
+      "origin": "Romance",
+      "sub_origins": [
+        "French",
+        "Latin"
+      ],
+      "lane1_candidates": [
+        "keep, spare",
+        "nere (<OE nerian, akin to NHG nähren)redd (<OE hreddan 'to free from recover rescue save take away')berg/barrow (<OE beorgan 'to save, preserve', Goth bairgan, OHG bergan, ON bjarga)hain, stow, hoard, heal",
+        "aleese",
+        "ner",
+        "redd",
+        "speal"
+      ]
+    },
+    {
+      "word": "wall",
+      "lemma": "wall",
+      "count": 164,
+      "origin": "Mixed",
+      "sub_origins": [
+        "Latin",
+        "Old English",
+        "Germanic"
+      ],
+      "lane1_candidates": [
+        "wough"
+      ]
+    },
+    {
+      "word": "mountains",
+      "lemma": "mountains",
+      "count": 162,
+      "origin": "Romance",
+      "sub_origins": [
+        "French",
+        "Latin"
+      ],
+      "lane1_candidates": []
+    },
+    {
+      "word": "nation",
+      "lemma": "nation",
+      "count": 162,
+      "origin": "Romance",
+      "sub_origins": [
+        "French",
+        "Latin"
+      ],
+      "lane1_candidates": [
+        "rich",
+        "theed",
+        "folk, stock",
+        "theed/thede (<OE þeod), leedship (<OE léodscipe, from lede), theid, landleed, kinrike (<OE), folk, folkstead (<OE), folkship (<OE) folcscipe), Leedred (<OE)"
+      ]
+    },
+    {
+      "word": "commandments",
+      "lemma": "commandments",
+      "count": 161,
+      "origin": "French",
+      "sub_origins": [
+        "French"
+      ],
+      "lane1_candidates": []
+    },
+    {
+      "word": "salvation",
+      "lemma": "salvation",
+      "count": 161,
+      "origin": "Romance",
+      "sub_origins": [
+        "French",
+        "Latin"
+      ],
+      "lane1_candidates": [
+        "aleesedness",
+        "lifeline",
+        "redding (<OE hreddung)\\nhalwendness (<OE hālwendnes)"
+      ]
+    },
+    {
+      "word": "believe",
+      "lemma": "believe",
+      "count": 160,
+      "origin": "Mixed",
+      "sub_origins": [
+        "Latin",
+        "Old English",
+        "Germanic"
+      ],
+      "lane1_candidates": []
+    },
+    {
+      "word": "remember",
+      "lemma": "remember",
+      "count": 159,
+      "origin": "Romance",
+      "sub_origins": [
+        "French",
+        "Latin"
+      ],
+      "lane1_candidates": [
+        "edcall, eftcall, amone (<OE ġemunan), mind back, umbethink (<dialectal North & Scots English)memorize: inmind, stockmind, inkeep",
+        "hark back, mind, think of, call to mind, bethink, mark, withcall, beholdmemorize: bear in mind",
+        "mimmer",
+        "umbethink"
+      ]
+    },
+    {
+      "word": "mount",
+      "lemma": "mount",
+      "count": 159,
+      "origin": "Mixed",
+      "sub_origins": [
+        "French",
+        "Latin",
+        "Old English"
+      ],
+      "lane1_candidates": [
+        "barrow, berry",
+        "hill",
+        "oversty"
+      ]
+    },
+    {
+      "word": "rejoice",
+      "lemma": "rejoice",
+      "count": 159,
+      "origin": "French",
+      "sub_origins": [
+        "French"
+      ],
+      "lane1_candidates": [
+        "driem (<OE drīeman)",
+        "fea",
+        "glew"
+      ]
+    },
+    {
+      "word": "bronze",
+      "lemma": "bronze",
+      "count": 158,
+      "origin": "Mixed",
+      "sub_origins": [
+        "French",
+        "Unknown"
+      ],
+      "lane1_candidates": [
+        "redore"
+      ]
+    },
+    {
+      "word": "destruction",
+      "lemma": "destruction",
+      "count": 158,
+      "origin": "Romance",
+      "sub_origins": [
+        "French",
+        "Latin"
+      ],
+      "lane1_candidates": [
+        "bane",
+        "breakdown, downfall, undoing, unmaking",
+        "downbusting, fornaughting (cf. NHG vernichtung)",
+        "forwird",
+        "lur",
+        "wrake"
+      ]
+    },
+    {
+      "word": "justice",
+      "lemma": "justice",
+      "count": 156,
+      "origin": "Romance",
+      "sub_origins": [
+        "French",
+        "Latin"
+      ],
+      "lane1_candidates": [
+        "evenhood",
+        "fair shake, fairness, rightfulness, rightness",
+        "righthood",
+        "rightwiseness"
+      ]
+    },
+    {
+      "word": "clans",
+      "lemma": "clans",
+      "count": 155,
+      "origin": "Latin",
+      "sub_origins": [
+        "Latin"
+      ],
+      "lane1_candidates": []
+    },
+    {
+      "word": "reigned",
+      "lemma": "reigned",
+      "count": 155,
+      "origin": "Romance",
+      "sub_origins": [
+        "French",
+        "Latin"
+      ],
+      "lane1_candidates": []
+    },
+    {
+      "word": "order",
+      "lemma": "order",
+      "count": 154,
+      "origin": "Romance",
+      "sub_origins": [
+        "French",
+        "Latin"
+      ],
+      "lane1_candidates": [
+        "behest",
+        "bidding",
+        "endbirdness",
+        "grad",
+        "hest",
+        "bebid (<OE bebod), behight (<OE behatan)\\ncommand: befeal (<OE befēolan, cf. Du bevelen, NHG. befehlen),\\nfor delivery: bestell (cf. NHG/Du. bestellen)\\narrange: fade"
+      ]
+    },
+    {
+      "word": "lay",
+      "lemma": "lay",
+      "count": 152,
+      "origin": "Mixed",
+      "sub_origins": [
+        "French",
+        "Latin",
+        "Greek",
+        "Old English",
+        "Germanic"
+      ],
+      "lane1_candidates": []
+    },
+    {
+      "word": "chief",
+      "lemma": "chief",
+      "count": 152,
+      "origin": "Latin",
+      "sub_origins": [
+        "Latin"
+      ],
+      "lane1_candidates": [
+        "alder",
+        "drighten",
+        "folktow",
+        "reasower",
+        "headly",
+        "main"
+      ]
+    },
+    {
+      "word": "remain",
+      "lemma": "remain",
+      "count": 150,
+      "origin": "Romance",
+      "sub_origins": [
+        "French",
+        "Latin"
+      ],
+      "lane1_candidates": [
+        "belive (<OE belifan, cf. NHG bleiben, Du. blijven)\\nbide, linger",
+        "abide",
+        "bide",
+        "blive",
+        "dwell",
+        "lend"
+      ]
+    },
+    {
+      "word": "assembly",
+      "lemma": "assembly",
+      "count": 150,
+      "origin": "French",
+      "sub_origins": [
+        "French"
+      ],
+      "lane1_candidates": [
+        "day",
+        "methel",
+        "moot",
+        "samming",
+        "church,get-together, huddle",
+        "ingathering, meeting"
+      ]
+    },
+    {
+      "word": "peoples",
+      "lemma": "peoples",
+      "count": 148,
+      "origin": "Romance",
+      "sub_origins": [
+        "French",
+        "Latin"
+      ],
+      "lane1_candidates": []
+    },
+    {
+      "word": "honor",
+      "lemma": "honor",
+      "count": 147,
+      "origin": "Romance",
+      "sub_origins": [
+        "French",
+        "Latin"
+      ],
+      "lane1_candidates": []
+    },
+    {
+      "word": "entered",
+      "lemma": "entered",
+      "count": 145,
+      "origin": "Romance",
+      "sub_origins": [
+        "French",
+        "Latin"
+      ],
+      "lane1_candidates": []
+    },
+    {
+      "word": "destroyed",
+      "lemma": "destroyed",
+      "count": 144,
+      "origin": "Romance",
+      "sub_origins": [
+        "French",
+        "Latin"
+      ],
+      "lane1_candidates": []
+    },
+    {
+      "word": "reign",
+      "lemma": "reign",
+      "count": 144,
+      "origin": "Romance",
+      "sub_origins": [
+        "French",
+        "Latin"
+      ],
+      "lane1_candidates": [
+        "(cf. regulate)",
+        "rix (<OE rīxian, rīcsian), overbebeed (<OE oferbebēodan)",
+        "wield",
+        "rix"
+      ]
+    },
+    {
+      "word": "carry",
+      "lemma": "carry",
+      "count": 143,
+      "origin": "Romance",
+      "sub_origins": [
+        "French",
+        "Latin"
+      ],
+      "lane1_candidates": [
+        "bear, weigh, ferry, take",
+        "bear"
+      ]
+    },
+    {
+      "word": "statutes",
+      "lemma": "statutes",
+      "count": 142,
+      "origin": "Romance",
+      "sub_origins": [
+        "French",
+        "Latin"
+      ],
+      "lane1_candidates": []
+    },
+    {
+      "word": "received",
+      "lemma": "received",
+      "count": 142,
+      "origin": "Romance",
+      "sub_origins": [
+        "French",
+        "Latin"
+      ],
+      "lane1_candidates": []
+    },
+    {
+      "word": "officials",
+      "lemma": "officials",
+      "count": 141,
+      "origin": "Romance",
+      "sub_origins": [
+        "French",
+        "Latin"
+      ],
+      "lane1_candidates": []
+    },
+    {
+      "word": "palace",
+      "lemma": "palace",
+      "count": 141,
+      "origin": "Romance",
+      "sub_origins": [
+        "French",
+        "Latin"
+      ],
+      "lane1_candidates": [
+        "highhall",
+        "hoff",
+        "kinbottle",
+        "kinhove",
+        "raked",
+        "hall"
+      ]
+    },
+    {
+      "word": "sacrifice",
+      "lemma": "sacrifice",
+      "count": 141,
+      "origin": "Romance",
+      "sub_origins": [
+        "French",
+        "Latin"
+      ],
+      "lane1_candidates": [
+        "tiver",
+        "bloot",
+        "bloot (<OE blotan)",
+        "give, give up"
+      ]
+    },
+    {
+      "word": "fine",
+      "lemma": "fine",
+      "count": 139,
+      "origin": "Romance",
+      "sub_origins": [
+        "French",
+        "Latin"
+      ],
+      "lane1_candidates": [
+        "wite",
+        "\\nadv: all right, good, middlingly",
+        "dusty, finespun, hairline",
+        "four-star",
+        "keen, sharp",
+        "lonk"
+      ]
+    },
+    {
+      "word": "charge",
+      "lemma": "charge",
+      "count": 139,
+      "origin": "Romance",
+      "sub_origins": [
+        "French",
+        "Latin"
+      ],
+      "lane1_candidates": [
+        "fill, load, outlay",
+        "lading",
+        "Uplast, Onlast\\nmilitary: angriff, forthlout (<OE to fall forth), onrush, hildrass/rush/rash (<OE), wite, onwite, astal/astale (<OE astlaen - to lay at one's charge, to blame) (legal charges)",
+        "atwite"
+      ]
+    },
+    {
+      "word": "mercy",
+      "lemma": "mercy",
+      "count": 139,
+      "origin": "Romance",
+      "sub_origins": [
+        "French",
+        "Latin"
+      ],
+      "lane1_candidates": [
+        "grith",
+        "kindness, ruth",
+        "leeth",
+        "mildheartness",
+        "milse",
+        "milth"
+      ]
+    },
+    {
+      "word": "country",
+      "lemma": "country",
+      "count": 138,
+      "origin": "Romance",
+      "sub_origins": [
+        "French",
+        "Latin"
+      ],
+      "lane1_candidates": [
+        "rich",
+        "land, weald, upland (countryside), kith, fatherland, homeland, motherland, rike",
+        "native: ethel (<OE æþel), folkland, erd (<ME)",
+        "upland"
+      ]
+    },
+    {
+      "word": "entrance",
+      "lemma": "entrance",
+      "count": 138,
+      "origin": "French",
+      "sub_origins": [
+        "French"
+      ],
+      "lane1_candidates": [
+        "infare",
+        "ingang",
+        "instep",
+        "bewitch, spellbind"
+      ]
+    },
+    {
+      "word": "placed",
+      "lemma": "placed",
+      "count": 136,
+      "origin": "Mixed",
+      "sub_origins": [
+        "French",
+        "Latin",
+        "Greek",
+        "Old English"
+      ],
+      "lane1_candidates": []
+    },
+    {
+      "word": "pass",
+      "lemma": "pass",
+      "count": 136,
+      "origin": "Romance",
+      "sub_origins": [
+        "French",
+        "Latin"
+      ],
+      "lane1_candidates": [
+        "rake",
+        "overtake, overstep\\nhand over, give",
+        "go by"
+      ]
+    },
+    {
+      "word": "message",
+      "lemma": "message",
+      "count": 136,
+      "origin": "Romance",
+      "sub_origins": [
+        "French",
+        "Latin"
+      ],
+      "lane1_candidates": [
+        "bode",
+        "errand",
+        "errandwrit",
+        "sand",
+        "earful, tiding, wire, word",
+        "errandwrit, boding, errandbook (<OE ǽrendbóc)\\nberight (cf. Du. berecht)"
+      ]
+    },
+    {
+      "word": "sound",
+      "lemma": "sound",
+      "count": 136,
+      "origin": "Mixed",
+      "sub_origins": [
+        "French",
+        "Latin",
+        "Old English",
+        "Germanic"
+      ],
+      "lane1_candidates": [
+        "leether",
+        "swey",
+        "woom",
+        "altew",
+        "ring, clink, cling\\nsound like:\\nto be heard like...",
+        "to sound like: onhear/ hear on (NHG. anhören)"
+      ]
+    },
+    {
+      "word": "grace",
+      "lemma": "grace",
+      "count": 136,
+      "origin": "Romance",
+      "sub_origins": [
+        "French",
+        "Latin"
+      ],
+      "lane1_candidates": [
+        "beare (calque of NHG beehren)",
+        "hield"
+      ]
+    },
+    {
+      "word": "incense",
+      "lemma": "incense",
+      "count": 134,
+      "origin": "Romance",
+      "sub_origins": [
+        "French",
+        "Latin"
+      ],
+      "lane1_candidates": [
+        "reekle",
+        "stoor"
+      ]
+    },
+    {
+      "word": "laid",
+      "lemma": "laid",
+      "count": 133,
+      "origin": "Mixed",
+      "sub_origins": [
+        "French",
+        "Latin",
+        "Greek",
+        "Old English",
+        "Germanic"
+      ],
+      "lane1_candidates": []
+    },
+    {
+      "word": "arrived",
+      "lemma": "arrived",
+      "count": 132,
+      "origin": "Romance",
+      "sub_origins": [
+        "French",
+        "Latin"
+      ],
+      "lane1_candidates": []
+    },
+    {
+      "word": "favor",
+      "lemma": "favor",
+      "count": 131,
+      "origin": "Romance",
+      "sub_origins": [
+        "French",
+        "Latin"
+      ],
+      "lane1_candidates": [
+        "hild, milts (<OE)",
+        "kindness, blessing",
+        "one-sideness, shine"
+      ]
+    },
+    {
+      "word": "large",
+      "lemma": "large",
+      "count": 131,
+      "origin": "Romance",
+      "sub_origins": [
+        "French",
+        "Latin"
+      ],
+      "lane1_candidates": [
+        "big, broad, mickle, great",
+        "much"
+      ]
+    },
+    {
+      "word": "royal",
+      "lemma": "royal",
+      "count": 131,
+      "origin": "Romance",
+      "sub_origins": [
+        "French",
+        "Latin"
+      ],
+      "lane1_candidates": [
+        "kin",
+        "kingly",
+        "kingly, cweenly"
+      ]
+    },
+    {
+      "word": "troops",
+      "lemma": "troops",
+      "count": 130,
+      "origin": "Mixed",
+      "sub_origins": [
+        "French",
+        "Latin",
+        "Germanic"
+      ],
+      "lane1_candidates": []
+    },
+    {
+      "word": "feast",
+      "lemma": "feast",
+      "count": 129,
+      "origin": "Romance",
+      "sub_origins": [
+        "French",
+        "Latin"
+      ],
+      "lane1_candidates": [
+        "simble",
+        "feed, spread",
+        "simble (<OE symbel)",
+        "wealth"
+      ]
+    },
+    {
+      "word": "number",
+      "lemma": "number",
+      "count": 129,
+      "origin": "Romance",
+      "sub_origins": [
+        "French",
+        "Latin"
+      ],
+      "lane1_candidates": [
+        "rime",
+        "tale",
+        "mark, reckon",
+        "tell (up), Itell"
+      ]
+    },
+    {
+      "word": "receive",
+      "lemma": "receive",
+      "count": 127,
+      "origin": "Romance",
+      "sub_origins": [
+        "French",
+        "Latin"
+      ],
+      "lane1_candidates": [
+        "beget, thedge (<OE thicgan), fang (<OE fōn)",
+        "get, win, earn, take",
+        "underfang"
+      ]
+    },
+    {
+      "word": "guard",
+      "lemma": "guard",
+      "count": 124,
+      "origin": "Mixed",
+      "sub_origins": [
+        "French",
+        "Latin",
+        "Germanic"
+      ],
+      "lane1_candidates": [
+        "ward",
+        "wardman",
+        "watchman",
+        "watch",
+        "weer"
+      ]
+    },
+    {
+      "word": "obey",
+      "lemma": "obey",
+      "count": 123,
+      "origin": "Romance",
+      "sub_origins": [
+        "French",
+        "Latin"
+      ],
+      "lane1_candidates": [
+        "heed, fulfill, follow, bow, give in, give way, meet",
+        "eathmood"
+      ]
+    },
+    {
+      "word": "portion",
+      "lemma": "portion",
+      "count": 122,
+      "origin": "Romance",
+      "sub_origins": [
+        "French",
+        "Latin"
+      ],
+      "lane1_candidates": [
+        "deal",
+        "dealth",
+        "lot",
+        "deal, lot, share, dole"
+      ]
+    },
+    {
+      "word": "tabernacle",
+      "lemma": "tabernacle",
+      "count": 120,
+      "origin": "Romance",
+      "sub_origins": [
+        "French",
+        "Latin"
+      ],
+      "lane1_candidates": [
+        "earding",
+        "tilding (<OE geteldung)shifthouse, worshiphut, worshipbooth"
+      ]
+    }
+  ]
+}

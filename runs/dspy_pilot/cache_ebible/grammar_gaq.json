@@ -1,0 +1,110 @@
+{
+  "iso": "gaq",
+  "language_name": "Gata'",
+  "rules": [
+    {
+      "rule_id": "syntax_copula",
+      "category": "syntax",
+      "english_triggers": [
+        "is",
+        "was",
+        "are"
+      ],
+      "rule_text": "The copula 'to be' is often expressed via suffixes or particles like 'ba' or 'bache' depending on tense/aspect.",
+      "examples": [
+        "ଜିସୁ ବାସଙ୍ଗ୍‍ବକେ",
+        "ପର୍‍ମେସର୍‍ ବାଚେ"
+      ]
+    },
+    {
+      "rule_id": "morph_genitive_locative",
+      "category": "morphology",
+      "english_triggers": [
+        "of",
+        "from",
+        "in"
+      ],
+      "rule_text": "Use suffixes like '-ne' or '-re' to denote possession (of) or location (in/at).",
+      "examples": [
+        "ଇସ୍‌ପର୍‌ନେ ବପୁରେ",
+        "ମେଁ ଇସ୍‌ପର୍‍ ଡିଙ୍ଗ୍‌ଲା"
+      ]
+    },
+    {
+      "rule_id": "morph_dative",
+      "category": "morphology",
+      "english_triggers": [
+        "to",
+        "for"
+      ],
+      "rule_text": "The dative case (to/for) is marked by the suffix '-ke' attached to the noun.",
+      "examples": [
+        "ଆମେଇଂକେ",
+        "ସିସ୍‍କେ"
+      ]
+    },
+    {
+      "rule_id": "negation_particle",
+      "category": "negation",
+      "english_triggers": [
+        "not",
+        "no"
+      ],
+      "rule_text": "Negation is typically handled by the particle 'ndu' or 'ntu' placed after the verb or phrase.",
+      "examples": [
+        "ଣ୍ଡୁ",
+        "ଣ୍ଡୁ"
+      ]
+    },
+    {
+      "rule_id": "tense_future",
+      "category": "tense_aspect",
+      "english_triggers": [
+        "will",
+        "shall"
+      ],
+      "rule_text": "Future tense is indicated by the particle 'bie' or 'bue' following the verb phrase.",
+      "examples": [
+        "ବିଏ",
+        "ବିଏ"
+      ]
+    },
+    {
+      "rule_id": "morph_relative_pronoun",
+      "category": "morphology",
+      "english_triggers": [
+        "who",
+        "that"
+      ],
+      "rule_text": "Relative clauses are introduced using 'jande' or 'jandeki' to mean 'the one who'.",
+      "examples": [
+        "ଜାଣ୍ଡେକି",
+        "ଜାଣ୍ଡେ"
+      ]
+    },
+    {
+      "rule_id": "case_comitative",
+      "category": "case_postposition",
+      "english_triggers": [
+        "with"
+      ],
+      "rule_text": "The particle 'sache' is used to denote accompaniment or 'with'.",
+      "examples": [
+        "ସାଚେ",
+        "ସାଚେ"
+      ]
+    }
+  ],
+  "loanwords": [
+    "ଜିସୁ (Jesus)",
+    "ମରିୟମ୍ (Mary)",
+    "ଇଶ୍ରାଏଲ୍ (Israel)",
+    "ଯୋସେଫ୍‌ (Joseph)",
+    "ପର୍‌ମେସର୍ (Performer/God/Lord)",
+    "ଗ୍ରିକ୍‌ (Greek)",
+    "ଏବ୍ରୀ (Hebrew)",
+    "ପାପ୍‍ (Sin/Pap)",
+    "ପୁରସ୍‌କାର୍‌ (Reward/Prasakar)"
+  ],
+  "orthography_notes": "The script uses Odia characters with heavy use of nasalization markers (anusvara) and specific vowel modifiers. Frequent use of the 'chandrabindu' and 'anusvara' indicates nasalized vowels or final 'n' sounds. Punctuation follows standard Western conventions (comma, period, question mark)."
+}

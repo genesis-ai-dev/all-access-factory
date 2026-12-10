@@ -9,7 +9,7 @@ Using `qwen3_4b_q4_k_m.gguf` via `llama-server` on the best available GPU:
   (Guardrail #2: zero leakage from `dev.jsonl` or `test.jsonl`)
 - Augments IBM1 glossary hints with `data/languages/<iso>/lexicon.tsv` if present
 - Drafts priority starter passages (`LUK 15:1..10`, `MRK 1-2`, `GEN 1`, `JHN 1`, etc.)
-  up to `--max-verses` (default 100) as an Open AI First-Draft Starter Kit (CC BY-SA 4.0)
+  up to `--max-verses` (default 100) as an Open AI First-Draft Starter Kit (CC0 1.0)
 - Checkpoints every 25 verses to `runs/<iso>_pilot/mtob_draft_ckpt.jsonl`,
   assembles `runs/<iso>_pilot/whole_bible_v1.jsonl`, appends ledger events to
   `data/languages/<iso>/harvest_ledger.jsonl`, and streams live progress + sample
@@ -31,7 +31,21 @@ ROOT = SCRIPTS_DIR.parent
 sys.path.insert(0, str(SCRIPTS_DIR))
 
 from pilot_translate_and_bt import LlamaServerContext, load_canonical_pivots
-from rosetta_hub_client import heartbeat_agent, log_trace, push_language_progress, resolve_lang_meta
+from rosetta_hub_client import (
+    get_timing_totals,
+    heartbeat_agent,
+    log_trace,
+    push_language_progress,
+    record_stage_duration,
+    resolve_lang_meta,
+)
+from rosetta_playbook import (
+    compute_seed_pack_hash,
+    load_or_init_playbook,
+    resolve_model_gguf,
+    stage_matches_hash,
+    write_run_manifest_stage,
+)
 from rosetta_prompt_engine import (
     AQU2727Retriever,
     Char4GramNonCloningGuard,
@@ -151,7 +165,7 @@ def _write_starter_output(
             "target": txt,
             iso: txt,
             "provenance": "ai_mtob_starter_v1",
-            "license": "CC BY-SA 4.0",
+            "license": "CC0 1.0",
             "framing": "Open AI First-Draft Starter Kit",
         })
 
@@ -169,11 +183,19 @@ def run_mtob_starter(
     gpu: str = "0",
     sync_hub: bool = False,
     run_dir: Path | None = None,
+    base_model: str | None = None,
+    reset_if_stale: bool = True,
 ) -> Path:
     iso = iso.strip().lower()
     lang_dir = ROOT / "data" / "languages" / iso
     run_dir = run_dir or (ROOT / "runs" / f"{iso}_pilot")
     run_dir.mkdir(parents=True, exist_ok=True)
+
+    pb = load_or_init_playbook(iso, save=True)
+    model_spec = base_model or (pb.get("models") or {}).get("draft_gguf") or "qwen3-4b"
+    base_gguf = resolve_model_gguf(model_spec)
+    pack_info = compute_seed_pack_hash(iso, base_model=model_spec)
+    seed_hash = pack_info["seed_pack_hash"]
 
     lang_meta = resolve_lang_meta(iso)
     train_path = lang_dir / "splits" / "train.jsonl"
@@ -195,6 +217,9 @@ def run_mtob_starter(
     glossary_idx = ResearchGlossaryIndex(lex_path, ref_glossary_path)
     cloning_guard = Char4GramNonCloningGuard(lang_dir / "reference_only" / "cloning_guard_sentences.txt", threshold=0.35)
     dossier_notes = load_compact_grammar_notes(lang_dir, max_chars=950)
+    from rosetta_prompt_engine import load_shunt_context
+
+    shunt_ctx = load_shunt_context(run_dir)
     grammar_notes = (
         f"Regime: MTOB low-resource bootstrap ({len(train_rows)} parallel pairs, {glossary_idx.total_entries:,} glossary entries). "
         "Keep biblical proper nouns consistent and preserve literal faithfulness.\n" + dossier_notes
@@ -215,6 +240,16 @@ def run_mtob_starter(
     target_vrefs = _priority_vrefs(canon_vrefs, human_by_vref, max_verses=max_verses)
 
     ckpt_path = run_dir / "mtob_draft_ckpt.jsonl"
+    if reset_if_stale and ckpt_path.exists() and not stage_matches_hash(run_dir, "mtob_draft", seed_hash):
+        archive_path = run_dir / f"mtob_draft_ckpt_prev_{seed_hash}.jsonl"
+        if not archive_path.exists():
+            ckpt_path.rename(archive_path)
+            print(
+                f"[mtob-stale] {iso}: seed_pack_hash changed ({seed_hash}); archived stale checkpoint -> {archive_path.name}",
+                flush=True,
+            )
+        else:
+            ckpt_path.unlink()
     done_map: dict[str, str] = {}
     if ckpt_path.exists():
         for ln in ckpt_path.read_text(encoding="utf-8").splitlines():
@@ -267,7 +302,7 @@ def run_mtob_starter(
                 f"({len(todo)} starter verses, glossary={glossary_idx.total_entries:,}, guard_docs={len(cloning_guard.doc_ngrams):,})."
             ),
         )
-        with LlamaServerContext(None, port=port, parallel=parallel, gpu=gpu) as srv:
+        with LlamaServerContext(None, port=port, parallel=parallel, gpu=gpu, base_gguf=base_gguf) as srv:
             with ckpt_path.open("a", encoding="utf-8") as ckpt_f:
                 for start in range(0, len(todo), BATCH_SIZE):
                     chunk = todo[start : start + BATCH_SIZE]
@@ -279,6 +314,14 @@ def run_mtob_starter(
                         ex = fwd_ret.retrieve(en, k=5)
                         gloss = list(ibm1.glossary_hints(en, max_terms=6))
                         seen_src = {g[0].lower() for g in gloss}
+                        bk = vr.split(" ", 1)[0].strip() if vr else ""
+                        shunt_gloss, shunt_note = shunt_ctx.verse_guidance(
+                            vr, book=bk, source_en=en
+                        )
+                        for src_h, tgt_h in shunt_gloss:
+                            if src_h.lower() not in seen_src:
+                                gloss.insert(0, (src_h, tgt_h))
+                                seen_src.add(src_h.lower())
                         for src_h, tgt_h in glossary_idx.lookup(en, limit=6):
                             if src_h.lower() not in seen_src:
                                 gloss.append((src_h, tgt_h))
@@ -287,15 +330,16 @@ def run_mtob_starter(
                             en,
                             sis,
                             ex,
-                            gloss[:10],
+                            gloss[:12],
                             target_name=lang_meta["name"],
                             target_iso=iso,
                             sister_name=lang_meta["sister_name"],
                             sister_tag=lang_meta["sister_tag"],
                             grammar_notes=grammar_notes,
+                            repair_note=shunt_note,
                         )
                         prompts.append((vr, prompt, 0.0))
-                        prompt_meta[vr] = (en, sis, ex, gloss[:10])
+                        prompt_meta[vr] = (en, sis, ex, gloss[:12])
 
                     batch_results: dict[str, str] = {}
                     with ThreadPoolExecutor(max_workers=parallel) as pool:
@@ -367,6 +411,8 @@ def run_mtob_starter(
 
                     if sync_hub:
                         pct = 40.0 + 15.0 * (len(done_map) / max(len(target_vrefs), 1))
+                        base_wall_h, base_gpu_h = get_timing_totals(iso, run_dir)
+                        cur_h = (time.time() - t0) / 3600.0
                         heartbeat_agent(
                             current_iso3=iso,
                             current_task=f"MTOB drafting {lang_meta['name']} ({len(done_map)}/{len(target_vrefs)}v)",
@@ -379,9 +425,11 @@ def run_mtob_starter(
                             progress_pct=round(min(54.5, pct), 1),
                             verses_human_spine=len(human_by_vref),
                             verses_ai_drafted=len(done_map),
+                            elapsed_wall_hours=round(base_wall_h + cur_h, 2),
+                            elapsed_gpu_hours=round(base_gpu_h + cur_h, 2),
                             verses_per_hour=round(rate * 3600.0, 1),
                             summary=(
-                                f"Open AI First-Draft Starter Kit (CC BY-SA 4.0) drafting {lang_meta['name']} ({iso}): "
+                                f"Open AI First-Draft Starter Kit (CC0 1.0) drafting {lang_meta['name']} ({iso}): "
                                 f"{len(done_map)}/{len(target_vrefs)} verses complete (last={chunk[-1]})."
                             ),
                         )
@@ -404,14 +452,16 @@ def run_mtob_starter(
                             summary=f"MTOB starter batch for {lang_meta['name']} ({iso}): {len(done_map)}/{len(target_vrefs)} verses",
                             payload={
                                 "regime": "MTOB_BOOTSTRAP",
-                                "license": "CC BY-SA 4.0",
+                                "license": "CC0 1.0",
                                 "sample_verses": samples,
                             },
                         )
     else:
         _write_starter_output(wb_path, iso, target_vrefs, human_by_vref, done_map, eng_map, sister_map)
 
-    total_ms = int((time.time() - t0) * 1000)
+    total_s = time.time() - t0
+    total_ms = int(total_s * 1000)
+    wall_h, gpu_h = record_stage_duration(iso, "mtob_draft", total_s, gpu_seconds=total_s, run_dir=run_dir)
     _append_ledger_event(
         ledger_path,
         "mtob_draft",
@@ -425,7 +475,7 @@ def run_mtob_starter(
                 "vref": vr,
                 "en": eng_map.get(vr, ""),
                 "target": done_map.get(vr, ""),
-                "badge": "MTOB Starter (CC BY-SA 4.0)",
+                "badge": "MTOB Starter (CC0 1.0)",
             }
             for vr in target_vrefs[:3]
             if vr in done_map
@@ -437,8 +487,10 @@ def run_mtob_starter(
             progress_pct=55.0,
             verses_human_spine=len(human_by_vref),
             verses_ai_drafted=len(done_map),
+            elapsed_wall_hours=wall_h,
+            elapsed_gpu_hours=gpu_h,
             summary=(
-                f"Open AI First-Draft Starter Kit (CC BY-SA 4.0) ready for {lang_meta['name']} ({iso}): "
+                f"Open AI First-Draft Starter Kit (CC0 1.0) ready for {lang_meta['name']} ({iso}): "
                 f"{len(human_by_vref)} human spine + {len(done_map)} MTOB AI verses drafted."
             ),
         )
@@ -458,6 +510,18 @@ def run_mtob_starter(
                 "sample_verses": final_samples,
             },
         )
+    write_run_manifest_stage(
+        run_dir,
+        "mtob_draft",
+        seed_hash,
+        {
+            "base_model": model_spec,
+            "base_gguf": base_gguf.name,
+            "ai_verses": len(done_map),
+            "human_spine": len(human_by_vref),
+            "train_pairs": len(train_rows),
+        },
+    )
     return wb_path
 
 
@@ -468,11 +532,18 @@ def main() -> None:
     ap.add_argument("--port", type=int, default=18082)
     ap.add_argument("--parallel", type=int, default=6)
     ap.add_argument("--gpu", default="0")
+    ap.add_argument("--base-model", default=None, help="Optional GGUF model alias or path (default: playbook.json)")
+    ap.add_argument("--no-reset-if-stale", action="store_true", help="Do not archive checkpoint when seed_pack_hash changes")
     ap.add_argument("--run-dir", type=Path, default=None)
     ap.add_argument("--sync-hub", action="store_true")
+    ap.add_argument(
+        "--skip-shunt-audit",
+        action="store_true",
+        help="Skip running rosetta_shunt_controller.py --mode audit-shunt after drafting",
+    )
     args = ap.parse_args()
 
-    run_mtob_starter(
+    wb_path = run_mtob_starter(
         args.iso,
         max_verses=args.max_verses,
         port=args.port,
@@ -480,7 +551,31 @@ def main() -> None:
         gpu=args.gpu,
         sync_hub=args.sync_hub,
         run_dir=args.run_dir,
+        base_model=args.base_model,
+        reset_if_stale=not args.no_reset_if_stale,
     )
+    if not args.skip_shunt_audit:
+        import subprocess
+        import sys
+
+        shunt_cmd = [
+            sys.executable,
+            str(Path(__file__).resolve().parent / "rosetta_shunt_controller.py"),
+            "--iso",
+            args.iso.strip().lower(),
+            "--mode",
+            "audit-shunt",
+            "--draft-path",
+            str(wb_path),
+        ]
+        if args.run_dir is not None:
+            shunt_cmd.extend(["--run-dir", str(args.run_dir)])
+        if args.sync_hub:
+            shunt_cmd.append("--sync-hub")
+        try:
+            subprocess.run(shunt_cmd, check=True)
+        except Exception as exc:
+            print(f"[shunt-audit-warn] {args.iso}: non-fatal shunt audit error ({exc})", flush=True)
 
 
 if __name__ == "__main__":

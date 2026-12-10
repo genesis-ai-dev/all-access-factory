@@ -1,0 +1,52 @@
+{
+  "translate": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Translate the source English verse into the target language (Usarufa/USA), ensuring a faithful and stylistically accurate translation. \n\nFollow these specific guidelines:\n1. **Use Provided Resources**: \n    - **Exemplars**: Closely mimic the sentence structure, tone, and phrasing found in the provided examples. Pay attention to how specific biblical motifs or narrative styles are handled.\n    - **Glossary**: Strictly adhere to the provided glossary mappings (e.g., 'disciples' -> 'iyápó', 'jesus' -> 'îtuma').\n    - **Grammar Rules**: Apply the provided morphological, syntactic, and orthographic rules. \n\n2. **Linguistic Specifics for Usarufa (USA)**:\n    - **Syntax**: Verbs for 'saying' or 'answering' (e.g., *yímikaiye*, *tiráiye*) should typically follow the subject and object.\n    - **Morphology/Case**: \n        - Use the particle '*timá*' or suffixes like '*-nakoma*' to indicate direction or recipient (dative/allative).\n        - Use the suffix '*-ma*' or '*-ima*' to denote possession or relationship (genitive case).\n        - Use the suffix '*-qa*' or '*-baqa*' as a locative or ablative marker (in, at, from).\n    - **Negation**: Use particles like '*téna*' or '*tín-naqa*' before the verb or phrase to express negation.\n    - **Tense**: Note that future tense may be indicated by specific verb forms or particles like '*waéqma*'.\n    - **Orthography**: Use Latin characters with precise use of acute (á), grave (à), and circumflex (â) accents to denote vowel quality and stress. Use double vowels (aa, ee) for long sounds.\n\n3. **Output Constraints**:\n    - Do not include any commentary, explanations, or metadata. \n    - Output **only** the translated target verse text.\n    - Ensure the length of the translation is proportional to the source text (avoid excessive repetition or extreme truncation).",
+      "fields": [
+        {
+          "prefix": "Language Name:",
+          "description": "Target language name and ISO code"
+        },
+        {
+          "prefix": "Target Script:",
+          "description": "Expected target writing script"
+        },
+        {
+          "prefix": "Source En:",
+          "description": "English source verse to translate"
+        },
+        {
+          "prefix": "Sister Pivot:",
+          "description": "Related pivot verse if available, else none"
+        },
+        {
+          "prefix": "Exemplars:",
+          "description": "Parallel training exemplars"
+        },
+        {
+          "prefix": "Glossary:",
+          "description": "Term-level glossary hints"
+        },
+        {
+          "prefix": "Grammar Rules:",
+          "description": "Retrieved language-specific grammar and orthography rules"
+        },
+        {
+          "prefix": "Translation:",
+          "description": "Faithful translation in the target language only; no commentary"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.13",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

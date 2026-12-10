@@ -4,6 +4,19 @@ data/languages/*/reference_only/
 data/pivots/
 data/catalogs/*.csv
 
+# Strict zero-leakage & bulk corpus exclusions across all languages
+data/languages/*/splits/test.jsonl
+data/languages/*/splits/dev.jsonl
+data/languages/*/quarantined_opus.jsonl
+data/languages/anglish/lexicon.tsv
+
+# Large run artifacts & checkpoints (live in R2)
+runs/*/shunt_plan.json
+runs/*/timing_ledger.json
+runs/anglish_pilot/
+runs/community_contributions/
+runs/dspy_pilot/trials_*.jsonl
+
 # Large harvested/split bulk JSONLs for full-NT/OT pilots (manifests & dossiers stay tracked)
 data/languages/bjn/seed_*.jsonl
 data/languages/bjn/seed_monolingual.txt

@@ -1,0 +1,52 @@
+{
+  "translate": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Translate the source English verse into the target language (Assyrian Neo-Aramaic - aii) using the provided Syriac script. Your translation must be faithful to the source text and strictly adhere to the following guidelines:\n\n1. **Style and Orthography**: \n   - Use the East Syriac script with full vocalization (vowel points).\n   - Use the Syriac colon (:) to introduce dialogue.\n   - Follow the punctuation style (commas and periods) seen in the exemplars.\n\n2. **Grammar and Syntax Rules**:\n   - **Case/Postpositions**: Use 'ܡ̣ܢ' (min) for 'from' and the prefix 'ܕ-' (d-) to indicate 'of' or genitive relationships.\n   - **Morphology**: \n     - Use 'ܐܸܠ' (el) for 'to', often suffixed with pronouns like '-ܗ' (him) or '-ܝܗܝ' (them).\n     - Use suffixes for possession: '-ܝ' (my), '-ܟ݂' (your), '-ܗ' (his), '-ܗܘܿܢ' (their).\n     - Use 'ܠܵܐ' (la) for general negation and 'ܠܹܐ' (le) for 'is not' or specific denials.\n     - Use 'ܝܠܹܗ/ܝܠܵܐ' for 'is', 'ܗܘܵܵܐ' for 'was', and 'ܝܬܘܿܢ' for 'are' (plural).\n   - **Syntax**: Use 'ܐܸܢ' (in) for 'if' and 'ܟܲܕ' (kad) for 'when' to introduce subordinate clauses.\n\n3. **Reference Exemplars**: Use the provided exemplars to match the specific vocabulary, phrasing, and tone of the target language. Pay close attention to how specific biblical terms and structures are rendered.\n\n4. **Glossary**: If a glossary is provided, use the specified mappings.\n\n**Output Format**: Output only the translated target verse text. Do not include any explanations or additional text.",
+      "fields": [
+        {
+          "prefix": "Language Name:",
+          "description": "Target language name and ISO code"
+        },
+        {
+          "prefix": "Target Script:",
+          "description": "Expected target writing script"
+        },
+        {
+          "prefix": "Source En:",
+          "description": "English source verse to translate"
+        },
+        {
+          "prefix": "Sister Pivot:",
+          "description": "Related pivot verse if available, else none"
+        },
+        {
+          "prefix": "Exemplars:",
+          "description": "Parallel training exemplars"
+        },
+        {
+          "prefix": "Glossary:",
+          "description": "Term-level glossary hints"
+        },
+        {
+          "prefix": "Grammar Rules:",
+          "description": "Retrieved language-specific grammar and orthography rules"
+        },
+        {
+          "prefix": "Translation:",
+          "description": "Faithful translation in the target language only; no commentary"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.13",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

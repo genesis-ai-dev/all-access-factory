@@ -160,6 +160,19 @@ interface HarvestEvent {
   agent?: string;
 }
 
+interface ShuntSummary {
+  meanWin3Iso: number;
+  meanTermConsistency: number;
+  meanFastNat: number;
+  remaskTargets: number;
+  totalAiVerses: number;
+  remaskPct: number;
+  epistemicGapVerses: number;
+  cloningViolations: number;
+  worstBooks: Array<{ book: string; win3Iso: number; remaskCount: number }>;
+  briefText: string | null;
+}
+
 interface ActiveLanguagePipeline {
   iso3: string;
   name: string;
@@ -211,6 +224,7 @@ interface ActiveLanguagePipeline {
     stage: string;
     updatedAt: string;
   } | null;
+  shuntSummary?: ShuntSummary | null;
 }
 
 interface NeonConversation {
@@ -514,6 +528,52 @@ function fmtCompact(n: number): string {
   return String(n);
 }
 
+export function readShuntSummary(runDir: string): ShuntSummary | null {
+  const plan = readJsonSafe(path.join(runDir, "shunt_plan.json"));
+  const briefPath = path.join(runDir, "shunt_brief.md");
+  let briefText: string | null = null;
+  if (fs.existsSync(briefPath)) {
+    try {
+      const txt = fs.readFileSync(briefPath, "utf8").trim();
+      if (txt) briefText = txt;
+    } catch {
+      briefText = null;
+    }
+  }
+  const agg = (plan?.aggregate || null) as Record<string, unknown> | null;
+  if (!agg && !briefText) return null;
+  const rawBooks = Array.isArray(plan?.books)
+    ? (plan.books as Array<Record<string, unknown>>)
+    : [];
+  const worstBooks = [...rawBooks]
+    .sort((a, b) => {
+      const ma = (a.metrics || {}) as Record<string, unknown>;
+      const mb = (b.metrics || {}) as Record<string, unknown>;
+      return Number(ma.mean_win3_iso || 0) - Number(mb.mean_win3_iso || 0);
+    })
+    .slice(0, 5)
+    .map((b) => {
+      const m = (b.metrics || {}) as Record<string, unknown>;
+      return {
+        book: String(b.book || ""),
+        win3Iso: Number(m.mean_win3_iso || 0),
+        remaskCount: Number(m.remask_target_count || 0),
+      };
+    });
+  return {
+    meanWin3Iso: Number(agg?.mean_win3_iso || 0),
+    meanTermConsistency: Number(agg?.mean_term_consistency || 0),
+    meanFastNat: Number(agg?.mean_fastnat || 0),
+    remaskTargets: Number(agg?.total_remask_targets || 0),
+    totalAiVerses: Number(agg?.total_ai_verses || 0),
+    remaskPct: Number(agg?.remask_pct || 0),
+    epistemicGapVerses: Number(agg?.total_epistemic_gap_verses || 0),
+    cloningViolations: Number(agg?.total_cloning_violations || 0),
+    worstBooks,
+    briefText,
+  };
+}
+
 function buildActivePipelines(
   hubLangs: Map<string, Record<string, unknown>>,
   jobs: JobRecord[],
@@ -557,6 +617,7 @@ function buildActivePipelines(
     const mCounts = ((manifest?.counts || {}) as Record<string, unknown>);
     const qaSummary = readJsonSafe(path.join(runDir, "qa_audit_v2_summary.json"));
     const captchaReport = readJsonSafe(path.join(runDir, "rosetta_captcha_report.json"));
+    const shuntSummary = readShuntSummary(runDir);
 
     const obsStub = isObsStubOnly(langDir);
     const sources = loadSourcesInventory(langDir);
@@ -899,6 +960,7 @@ function buildActivePipelines(
             updatedAt: latestJob.updated_at,
           }
         : null,
+      shuntSummary,
     });
   }
 
@@ -920,7 +982,7 @@ function buildActivePipelines(
   return out;
 }
 
-function buildNeonOrchestrationPrompt(
+export function buildNeonOrchestrationPrompt(
   iso3: string,
   pipeline?: ActiveLanguagePipeline,
 ): string {
@@ -935,11 +997,30 @@ function buildNeonOrchestrationPrompt(
    - Check closest Indo-Aryan/regional sister pivots (e.g., Hindi, Urdu, Punjabi, Rajasthani/Marwari) and build an explicit bilingual seed glossary + orthography profile.
 3. Package any verified clean records into \`data/languages/${cleanIso}/\`, re-run \`build_benchmark_split.py\` & \`rosetta_onomasticon.py\`, and keep \`https://ai.frontierrnd.com/mcp\` updated with \`rosetta_upsert_language\`, \`rosetta_publish_resource\`, \`rosetta_publish_grammar\`, and \`rosetta_log_trace\`.`;
   }
+
+  const shunt =
+    pipeline?.shuntSummary ??
+    readShuntSummary(path.join(FACTORY_ROOT, "runs", `${cleanIso}_pilot`));
+  let shuntSection = "";
+  if (shunt) {
+    const worstStr = shunt.worstBooks
+      .map((b) => `${b.book}(Win3=${b.win3Iso.toFixed(2)}, remask=${b.remaskCount})`)
+      .join(", ");
+    const diagLines = [
+      `- Metrics: Win3=${shunt.meanWin3Iso.toFixed(3)}, TermCons=${shunt.meanTermConsistency.toFixed(3)}, FastNat=${shunt.meanFastNat.toFixed(3)}, Flagged=${shunt.remaskTargets}/${shunt.totalAiVerses} (${shunt.remaskPct.toFixed(1)}%), EpistemicGaps=${shunt.epistemicGapVerses}, CloningViolations=${shunt.cloningViolations}`,
+      worstStr ? `- Worst books: ${worstStr}` : "",
+      shunt.briefText ? `\n${shunt.briefText}` : "",
+    ]
+      .filter(Boolean)
+      .join("\n");
+    shuntSection = `\n\nLIVE MACRO SHUNT DIAGNOSTICS & FLAGGED PROBLEMS:\n${diagLines}`;
+  }
+
   return `Use the rosetta-strategy and rosetta-observability skills to orchestrate a full Project Rosetta autonomous run for ${label}:
-1. Inspect live state via \`rosetta_get_overview\` and \`data/languages/${cleanIso}/seed_manifest.json\`; run \`launch_language_pipeline({ iso3: "${cleanIso}", mode: "harvest_and_prove" })\` if the seed pack is missing or stale.
-2. Audit OPUS/Door43 slices with FastNat for dialect contamination (quarantine dirty slices via \`rosetta_publish_resource\`), refine living grammar + \`rosetta_onomasticon.py\`, and verify \`splits/test.jsonl\` has zero leakage.
-3. Coordinate Dual QLoRA training, whole-Bible drafting, 7-layer QA (\`autonomous_qa_engine.py\`), monotonic repair, and blind CAPTCHA proof on \`hermes-linux\`.
-4. Stream all progress, grammars, resources, and traces to https://ai.frontierrnd.com/mcp via \`rosetta_upsert_language\`, \`rosetta_publish_grammar\`, and \`rosetta_log_trace\`.`;
+1. Inspect live state via \`rosetta_get_overview\`, \`data/languages/${cleanIso}/seed_manifest.json\`, and (when present) \`runs/${cleanIso}_pilot/shunt_brief.md\`; run \`launch_language_pipeline({ iso3: "${cleanIso}", mode: "harvest_and_prove" })\` if the seed pack is missing or stale.
+2. Audit OPUS/Door43 slices with FastNat for dialect contamination (quarantine dirty slices via \`rosetta_publish_resource\`), refine living grammar + \`rosetta_onomasticon.py\`, address ungrounded epistemic-gap terms surfaced by Macro Shunting, and verify \`splits/test.jsonl\` has zero leakage.
+3. Coordinate Dual QLoRA training, whole-Bible drafting, 7-layer QA (\`autonomous_qa_engine.py\`), default Macro Shunt audit/repair (\`rosetta_shunt_controller.py --mode audit-shunt\` / \`--mode shunt-repair\`), monotonic repair, and blind CAPTCHA proof on \`hermes-linux\`.
+4. Stream all progress, grammars, resources, and traces to https://ai.frontierrnd.com/mcp via \`rosetta_upsert_language\`, \`rosetta_publish_grammar\`, and \`rosetta_log_trace\`.${shuntSection}`;
 }
 
 async function fetchHubState(): Promise<{
@@ -1670,7 +1751,9 @@ async function main() {
   await server.connect(transport);
 }
 
-main().catch((err) => {
-  console.error("rosetta-launcher MCP server fatal error:", err);
-  process.exit(1);
-});
+if (!process.env.ROSETTA_NO_AUTOSTART) {
+  main().catch((err) => {
+    console.error("rosetta-launcher MCP server fatal error:", err);
+    process.exit(1);
+  });
+}

@@ -15,41 +15,155 @@ import json
 import math
 import os
 import random
+import re
 import subprocess
 import sys
 import time
 from pathlib import Path
-from typing import Any
-
-if "--gpu" in sys.argv:
-    _gi = sys.argv.index("--gpu")
-    if _gi + 1 < len(sys.argv):
-        os.environ["CUDA_VISIBLE_DEVICES"] = sys.argv[_gi + 1]
-
-import torch
-if not hasattr(torch.nn.Module, "set_submodule"):
-    def _set_submodule(self: torch.nn.Module, target: str, module: torch.nn.Module) -> None:
-        atoms = target.split(".")
-        parent = self.get_submodule(".".join(atoms[:-1])) if len(atoms) > 1 else self
-        setattr(parent, atoms[-1], module)
-    torch.nn.Module.set_submodule = _set_submodule  # type: ignore[attr-defined]
-
-from peft import LoraConfig, get_peft_model, prepare_model_for_kbit_training
-from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
+from typing import Any, Sequence
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from rosetta_hub_client import heartbeat_agent, log_trace, push_language_progress, resolve_lang_meta
+from rosetta_hub_client import (
+    get_timing_totals,
+    heartbeat_agent,
+    log_trace,
+    push_language_progress,
+    record_stage_duration,
+    resolve_lang_meta,
+)
 from rosetta_prompt_engine import (
     AQU2727Retriever,
+    Char4GramNonCloningGuard,
+    ResearchGlossaryIndex,
     StatisticalSubwordIBM1,
     build_forward_prompt,
     build_reverse_prompt,
+    load_compact_grammar_notes,
     norm_nfc,
 )
 
 ROOT = Path(__file__).resolve().parent.parent
 QWEN3_4B_SNAP = "/home/clear/.cache/huggingface/hub/models--Qwen--Qwen3-4B/snapshots/1cfa9a7208912126459214e8b04321603b3df60c"
 CONVERT_LORA_PY = Path("/home/clear/llama.cpp/convert_lora_to_gguf.py")
+
+
+def _char4_set(text: str) -> set[str]:
+    s = re.sub(r"\s+", " ", norm_nfc(text).lower()).strip()
+    if len(s) < 4:
+        return set()
+    return {s[i : i + 4] for i in range(len(s) - 3)}
+
+
+def load_heldout_target_texts(lang_dir: Path) -> list[str]:
+    """Load held-out dev + test target texts so monolingual mixing has zero leakage."""
+    heldout: list[str] = []
+    for split_name in ("dev.jsonl", "test.jsonl"):
+        sp = lang_dir / "splits" / split_name
+        if not sp.exists():
+            continue
+        for ln in sp.read_text(encoding="utf-8", errors="replace").splitlines():
+            if not ln.strip():
+                continue
+            try:
+                r = json.loads(ln)
+            except json.JSONDecodeError:
+                continue
+            t = norm_nfc(r.get("target") or "")
+            if t:
+                heldout.append(t)
+    return heldout
+
+
+def build_monolingual_examples(
+    lang_dir: Path,
+    lang_meta: dict[str, Any],
+    *,
+    max_examples: int,
+    heldout_targets: Sequence[str] | None = None,
+    seed: int = 42,
+) -> list[tuple[str, str]]:
+    """Build zero-leakage target-language fluency continuation examples from seed_monolingual.txt."""
+    if max_examples <= 0:
+        return []
+    mono_path = lang_dir / "seed_monolingual.txt"
+    if not mono_path.exists():
+        return []
+
+    heldout = [norm_nfc(h).lower() for h in (heldout_targets or ()) if norm_nfc(h)]
+    heldout_set = set(heldout)
+    heldout_substrings = {h[:30] for h in heldout if len(h) >= 30}
+    heldout_4grams: dict[str, list[int]] = {}
+    heldout_gram_sets: list[set[str]] = []
+    for h in heldout:
+        gs = _char4_set(h)
+        if len(gs) < 6:
+            continue
+        hid = len(heldout_gram_sets)
+        heldout_gram_sets.append(gs)
+        for g in gs:
+            heldout_4grams.setdefault(g, []).append(hid)
+
+    def _is_leaked(line_norm: str) -> bool:
+        low = line_norm.lower()
+        if low in heldout_set:
+            return True
+        if any(sub in low for sub in heldout_substrings):
+            return True
+        if len(low) >= 30 and any(low[:30] in h for h in heldout if len(h) >= 30):
+            return True
+        gs = _char4_set(low)
+        if len(gs) >= 6 and heldout_gram_sets:
+            hits: dict[int, int] = {}
+            for g in gs:
+                for hid in heldout_4grams.get(g, ()):
+                    hits[hid] = hits.get(hid, 0) + 1
+            for hid, ov in hits.items():
+                if ov < 4:
+                    continue
+                jacc = ov / max(1, len(gs) + len(heldout_gram_sets[hid]) - ov)
+                if jacc >= 0.35:
+                    return True
+        return False
+
+    candidates: list[str] = []
+    seen_lines: set[str] = set()
+    for raw in mono_path.read_text(encoding="utf-8", errors="replace").splitlines():
+        ln = norm_nfc(raw)
+        if len(ln) < 40 or len(ln) > 450:
+            continue
+        if ln.lower() in seen_lines:
+            continue
+        seen_lines.add(ln.lower())
+        if _is_leaked(ln):
+            continue
+        candidates.append(ln)
+
+    rng = random.Random(seed)
+    rng.shuffle(candidates)
+    target_name = lang_meta["name"]
+    target_iso = lang_meta["iso3"]
+
+    examples: list[tuple[str, str]] = []
+    for ln in candidates:
+        words = ln.split()
+        if len(words) < 6:
+            continue
+        split_at = max(3, len(words) // 2)
+        prefix = " ".join(words[:split_at])
+        suffix = " ".join(words[split_at:])
+        if len(prefix) < 12 or len(suffix) < 12:
+            continue
+        prompt = (
+            f"Continue naturally in {target_name} ({target_iso}). "
+            f"Output only the natural continuation inside <continuation>...</continuation>.\n\n"
+            f"PREFIX: {prefix}\n"
+            f"CONT: <continuation>"
+        )
+        completion = suffix + "</continuation>"
+        examples.append((prompt, completion))
+        if len(examples) >= max_examples:
+            break
+    return examples
 
 
 def build_training_examples(
@@ -59,27 +173,40 @@ def build_training_examples(
     ibm1: StatisticalSubwordIBM1 | None,
     lang_meta: dict[str, Any],
     k_shot: int = 5,
+    *,
+    glossary_idx: ResearchGlossaryIndex | None = None,
+    grammar_notes: str | None = None,
+    seed: int = 42,
 ) -> list[tuple[str, str]]:
     examples: list[tuple[str, str]] = []
     target_name = lang_meta["name"]
     target_iso = lang_meta["iso3"]
     sister_name = lang_meta["sister_name"]
     sister_tag = lang_meta["sister_tag"]
+    rng = random.Random(seed)
     for r in train_rows:
         vr = r.get("vref", "")
         chap = vr.split(":")[0] if vr else None
         if direction == "fwd":
             ex = retriever.retrieve(r["source_en"], k=k_shot, exclude_vref=vr, exclude_chapter=chap)
-            gloss = ibm1.glossary_hints(r["source_en"], max_terms=8) if ibm1 else []
+            gloss = list(ibm1.glossary_hints(r["source_en"], max_terms=6)) if ibm1 else []
+            if glossary_idx is not None and glossary_idx.total_entries > 0:
+                seen_src = {g[0].lower() for g in gloss}
+                for src_h, tgt_h in glossary_idx.lookup(r["source_en"], limit=4):
+                    if src_h.lower() not in seen_src:
+                        gloss.append((src_h, tgt_h))
+                        seen_src.add(src_h.lower())
+            use_notes = grammar_notes if (grammar_notes and rng.random() < 0.5) else None
             prompt = build_forward_prompt(
                 r["source_en"],
                 r.get("source_sister", ""),
                 ex,
-                gloss,
+                gloss[:10],
                 target_name=target_name,
                 target_iso=target_iso,
                 sister_name=sister_name,
                 sister_tag=sister_tag,
+                grammar_notes=use_notes,
             )
             completion = norm_nfc(r["target"]) + "</translation>"
         else:
@@ -108,6 +235,22 @@ def train_one_lora(
     seed: int = 42,
     step_cb: Any = None,
 ) -> Path:
+    if "--gpu" in sys.argv:
+        _gi = sys.argv.index("--gpu")
+        if _gi + 1 < len(sys.argv):
+            os.environ["CUDA_VISIBLE_DEVICES"] = sys.argv[_gi + 1]
+
+    import torch
+    if not hasattr(torch.nn.Module, "set_submodule"):
+        def _set_submodule(self: torch.nn.Module, target: str, module: torch.nn.Module) -> None:
+            atoms = target.split(".")
+            parent = self.get_submodule(".".join(atoms[:-1])) if len(atoms) > 1 else self
+            setattr(parent, atoms[-1], module)
+        torch.nn.Module.set_submodule = _set_submodule  # type: ignore[attr-defined]
+
+    from peft import LoraConfig, get_peft_model, prepare_model_for_kbit_training
+    from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
+
     t0 = time.time()
     out_dir.mkdir(parents=True, exist_ok=True)
     print(f"\n=== Training {direction.upper()} QLoRA ({steps} opt steps x {grad_accum} accum = {steps*grad_accum} samples) ===", flush=True)
@@ -218,7 +361,7 @@ def train_one_lora(
                 f"  [{direction}] step {step:4d}/{steps} | loss={avg_l:.4f} | lr={cur_lr:.2e} | peak_vram={vram_gb:.2f} GB | {elapsed:.0f}s",
                 flush=True,
             )
-            if step_cb is not None and (step % 50 == 0 or step == steps):
+            if step_cb is not None and (step % 25 == 0 or step == steps):
                 try:
                     step_cb(step, steps, avg_l, elapsed)
                 except Exception:
@@ -260,16 +403,31 @@ def main() -> None:
     ap.add_argument("--direction", choices=["both", "fwd", "rev"], default="both")
     ap.add_argument("--out-dir", type=Path, default=None)
     ap.add_argument("--gpu", default=None, help="CUDA device id (sets CUDA_VISIBLE_DEVICES)")
+    ap.add_argument("--mono-mix-ratio", type=float, default=0.15, help="Fraction of zero-leakage monolingual examples to mix into fwd training")
     ap.add_argument("--sync-hub", action="store_true", help="Stream live training progress to ai.frontierrnd.com")
     args = ap.parse_args()
 
     iso = args.iso.strip().lower()
+    lang_dir = ROOT / "data" / "languages" / iso
     out_dir = args.out_dir or (ROOT / "runs" / f"{iso}_pilot" / "checkpoints")
     lang_meta = resolve_lang_meta(iso)
 
-    train_path = ROOT / "data" / "languages" / iso / "splits" / "train.jsonl"
+    train_path = lang_dir / "splits" / "train.jsonl"
     train_rows = [json.loads(ln) for ln in train_path.read_text(encoding="utf-8").splitlines() if ln.strip()]
     print(f"Loaded {len(train_rows):,} strictly zero-leakage training verses for {lang_meta['name']} ({iso}) from {train_path}", flush=True)
+
+    glossary_idx = ResearchGlossaryIndex(
+        lang_dir / "lexicon.tsv",
+        lang_dir / "reference_only" / "research_glossary.tsv",
+    )
+    grammar_notes = load_compact_grammar_notes(lang_dir, max_chars=700) or None
+    heldout_targets = load_heldout_target_texts(lang_dir)
+    print(
+        f"  Enrichment context: glossary_entries={glossary_idx.total_entries:,} "
+        f"(open={glossary_idx.open_entries:,}, research={glossary_idx.research_entries:,}), "
+        f"grammar_notes_chars={len(grammar_notes or '')}, heldout_guard={len(heldout_targets):,}",
+        flush=True,
+    )
 
     if args.sync_hub:
         heartbeat_agent(current_iso3=iso, current_task=f"Training QLoRA ({args.direction}) on GPU", status="active")
@@ -294,30 +452,59 @@ def main() -> None:
 
     if args.direction in ("both", "fwd"):
         print(f"Materializing forward training prompts ({lang_meta['sister_name']} -> {lang_meta['name']})...", flush=True)
-        fwd_ex = build_training_examples(train_rows, "fwd", fwd_ret, ibm1, lang_meta, k_shot=5)
+        fwd_ex = build_training_examples(
+            train_rows,
+            "fwd",
+            fwd_ret,
+            ibm1,
+            lang_meta,
+            k_shot=5,
+            glossary_idx=glossary_idx,
+            grammar_notes=grammar_notes,
+        )
+        max_mono = int(len(fwd_ex) * max(0.0, args.mono_mix_ratio))
+        mono_ex = build_monolingual_examples(
+            lang_dir,
+            lang_meta,
+            max_examples=max_mono,
+            heldout_targets=heldout_targets,
+        )
+        if mono_ex:
+            fwd_ex.extend(mono_ex)
+        print(
+            f"  Forward examples: parallel={len(train_rows):,} + mono_mixed={len(mono_ex):,} -> total={len(fwd_ex):,}",
+            flush=True,
+        )
         t_dir = time.time()
 
         def _fwd_cb(step: int, total: int, avg_l: float, elapsed: float) -> None:
             if not args.sync_hub:
                 return
             pct = 45.0 + 7.0 * (step / max(total, 1))
+            base_wall_h, base_gpu_h = get_timing_totals(iso, out_dir.parent)
+            cur_h = elapsed / 3600.0
             heartbeat_agent(current_iso3=iso, current_task=f"Training FWD QLoRA ({step}/{total}, loss={avg_l:.2f})", status="active")
             push_language_progress(
                 iso,
                 stage="training_qlora",
                 status="active",
                 progress_pct=round(pct, 1),
-                elapsed_gpu_hours=round(elapsed / 3600.0, 2),
+                elapsed_wall_hours=round(base_wall_h + cur_h, 2),
+                elapsed_gpu_hours=round(base_gpu_h + cur_h, 2),
                 summary=f"Training {lang_meta['name']} ({iso}) FWD QLoRA step {step}/{total} (loss={avg_l:.3f}).",
             )
 
         fwd_gguf = train_one_lora(iso, "fwd", fwd_ex, out_dir, steps=args.fwd_steps, step_cb=_fwd_cb)
+        fwd_s = time.time() - t_dir
+        wall_h, gpu_h = record_stage_duration(iso, "train_fwd_qlora", fwd_s, gpu_seconds=fwd_s, run_dir=out_dir.parent)
         if args.sync_hub:
             push_language_progress(
                 iso,
                 stage="training_qlora",
                 status="active",
                 progress_pct=52.0,
+                elapsed_wall_hours=wall_h,
+                elapsed_gpu_hours=gpu_h,
                 summary=f"Forward QLoRA ready for {lang_meta['name']} ({iso}) ({fwd_gguf.name}).",
             )
             log_trace(
@@ -325,9 +512,16 @@ def main() -> None:
                 action="train_fwd_qlora",
                 iso3=iso,
                 status="ok",
-                duration_ms=int((time.time() - t_dir) * 1000),
-                summary=f"Trained {iso} forward QLoRA ({args.fwd_steps} steps on {len(train_rows):,} train pairs)",
-                payload={"gguf": fwd_gguf.name, "steps": args.fwd_steps, "train_pairs": len(train_rows)},
+                duration_ms=int(fwd_s * 1000),
+                summary=f"Trained {iso} forward QLoRA ({args.fwd_steps} steps on {len(train_rows):,} parallel + {len(mono_ex):,} mono)",
+                payload={
+                    "gguf": fwd_gguf.name,
+                    "steps": args.fwd_steps,
+                    "train_pairs": len(train_rows),
+                    "mono_examples_mixed": len(mono_ex),
+                    "glossary_entries_loaded": glossary_idx.total_entries,
+                    "grammar_notes_chars": len(grammar_notes or ""),
+                },
             )
 
     if args.direction in ("both", "rev"):
@@ -339,23 +533,30 @@ def main() -> None:
             if not args.sync_hub:
                 return
             pct = 52.0 + 6.0 * (step / max(total, 1))
+            base_wall_h, base_gpu_h = get_timing_totals(iso, out_dir.parent)
+            cur_h = elapsed / 3600.0
             heartbeat_agent(current_iso3=iso, current_task=f"Training REV QLoRA ({step}/{total}, loss={avg_l:.2f})", status="active")
             push_language_progress(
                 iso,
                 stage="training_qlora",
                 status="active",
                 progress_pct=round(pct, 1),
-                elapsed_gpu_hours=round(elapsed / 3600.0, 2),
+                elapsed_wall_hours=round(base_wall_h + cur_h, 2),
+                elapsed_gpu_hours=round(base_gpu_h + cur_h, 2),
                 summary=f"Training {lang_meta['name']} ({iso}) REV QLoRA step {step}/{total} (loss={avg_l:.3f}).",
             )
 
         rev_gguf = train_one_lora(iso, "rev", rev_ex, out_dir, steps=args.rev_steps, step_cb=_rev_cb)
+        rev_s = time.time() - t_dir
+        wall_h, gpu_h = record_stage_duration(iso, "train_rev_qlora", rev_s, gpu_seconds=rev_s, run_dir=out_dir.parent)
         if args.sync_hub:
             push_language_progress(
                 iso,
                 stage="lora_ready",
                 status="active",
                 progress_pct=58.0,
+                elapsed_wall_hours=wall_h,
+                elapsed_gpu_hours=gpu_h,
                 summary=f"Dual QLoRAs ready for {lang_meta['name']} ({iso}); starting held-out eval & Whole-Bible drafting.",
             )
             log_trace(
@@ -363,7 +564,7 @@ def main() -> None:
                 action="train_rev_qlora",
                 iso3=iso,
                 status="ok",
-                duration_ms=int((time.time() - t_dir) * 1000),
+                duration_ms=int(rev_s * 1000),
                 summary=f"Trained {iso} reverse QLoRA ({args.rev_steps} steps)",
                 payload={"gguf": rev_gguf.name, "steps": args.rev_steps, "train_pairs": len(train_rows)},
             )

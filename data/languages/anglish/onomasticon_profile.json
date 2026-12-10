@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "iso3": "anglish",
+  "status": "calibrated_to_aquilla",
+  "primary_convention": "standard_english_biblical_names_with_germanic_titles",
+  "observed_proper_names_in_aquilla": {
+    "people": [
+      "Jesus",
+      "Mary",
+      "Mary Magdalene",
+      "Joseph",
+      "David",
+      "Isaiah",
+      "John",
+      "Simon",
+      "Thomas",
+      "Pilate",
+      "Caesar Augustus"
+    ],
+    "places_and_groups": [
+      "Israel",
+      "Jerusalem",
+      "Galilee",
+      "Nazareth",
+      "Cyrene",
+      "Golgotha (glossed 'the Skull Place')",
+      "Jews"
+    ],
+    "supernatural_and_titles": {
+      "Satan": "Satan",
+      "devil": "hell-fiend / fiendish one",
+      "angel": "errandgast (heavenly); messenger (human, as in MRK 1:2)",
+      "Christ": "the anointed one (MRK 1:1 validated) / Christ (LUK 2:11) — open decision: do not mix Christ & Heliand in same verse",
+      "Savior": "Heliand / Healer",
+      "God_Almighty": "Allwielder / Almighty Wielder",
+      "Holy_Spirit": "Holy Ghost / Ghost of God"
+    },
+    "untranslatable_realia_allowlist": [
+      "frankincense",
+      "myrrh",
+      "magi",
+      "Hosanna",
+      "nard"
+    ]
+  },
+  "anchors_matched": 57,
+  "updated_at": "2026-12-10T15:03:00+00:00"
+}

@@ -1,0 +1,598 @@
+{
+  "books": {
+    "01a2432a-f7f7-7638-a1ee-28b0ee6faaca": {
+      "name": "3 John",
+      "done": true,
+      "virtual_verses": 14,
+      "committed": 14,
+      "skipped_existing": 0,
+      "unmatched_bsb": 0,
+      "ts": 1796491332
+    },
+    "01a24329-7303-720d-86d0-538fbb5de281": {
+      "name": "Deuteronomy",
+      "done": true,
+      "virtual_verses": 959,
+      "committed": 956,
+      "skipped_existing": 0,
+      "unmatched_bsb": 3,
+      "ts": 1796491498
+    },
+    "01a24329-7304-70d4-8587-ebfed8f06e54": {
+      "name": "Joshua",
+      "done": true,
+      "virtual_verses": 658,
+      "committed": 658,
+      "skipped_existing": 0,
+      "unmatched_bsb": 0,
+      "ts": 1796491591
+    },
+    "01a24329-72fc-77ec-86e9-e78c0b5d1ed9": {
+      "name": "Leviticus",
+      "done": true,
+      "virtual_verses": 859,
+      "committed": 852,
+      "skipped_existing": 0,
+      "unmatched_bsb": 7,
+      "ts": 1796491702
+    },
+    "01a24329-a46f-74be-96a2-0c431c478e50": {
+      "name": "Ruth",
+      "done": true,
+      "virtual_verses": 85,
+      "committed": 85,
+      "skipped_existing": 0,
+      "unmatched_bsb": 0,
+      "ts": 1796491772
+    },
+    "01a24329-9f3f-7172-8f77-274dd3ce57c1": {
+      "name": "Judges",
+      "done": true,
+      "virtual_verses": 618,
+      "committed": 618,
+      "skipped_existing": 0,
+      "unmatched_bsb": 0,
+      "ts": 1796491835
+    },
+    "01a24329-ac74-75b7-825c-9abf3c00ea83": {
+      "name": "1 Samuel",
+      "done": true,
+      "virtual_verses": 810,
+      "committed": 809,
+      "skipped_existing": 0,
+      "unmatched_bsb": 1,
+      "ts": 1796491899
+    },
+    "01a24329-72fa-7607-9044-447a5a7d9120": {
+      "name": "Exodus",
+      "done": true,
+      "virtual_verses": 1213,
+      "committed": 1208,
+      "skipped_existing": 0,
+      "unmatched_bsb": 5,
+      "ts": 1796491912
+    },
+    "01a24329-ad5f-7606-b346-7bec859e1bd5": {
+      "name": "2 Samuel",
+      "done": true,
+      "virtual_verses": 695,
+      "committed": 694,
+      "skipped_existing": 0,
+      "unmatched_bsb": 1,
+      "ts": 1796491933
+    },
+    "01a24329-72f8-76c6-8213-68071fdc9237": {
+      "name": "Genesis",
+      "done": true,
+      "virtual_verses": 1533,
+      "committed": 1532,
+      "skipped_existing": 0,
+      "unmatched_bsb": 1,
+      "ts": 1796491964
+    },
+    "01a24329-af57-7535-b30d-16ee7265bd90": {
+      "name": "1 Kings",
+      "done": true,
+      "virtual_verses": 816,
+      "committed": 802,
+      "skipped_existing": 0,
+      "unmatched_bsb": 14,
+      "ts": 1796492007
+    },
+    "01a24329-b176-76fb-b1b2-1dc383087059": {
+      "name": "2 Kings",
+      "done": true,
+      "virtual_verses": 719,
+      "committed": 718,
+      "skipped_existing": 0,
+      "unmatched_bsb": 1,
+      "ts": 1796492011
+    },
+    "01a24329-c6ec-75b3-a5ee-38adbc4ea520": {
+      "name": "2 Chronicles",
+      "done": true,
+      "virtual_verses": 822,
+      "committed": 820,
+      "skipped_existing": 0,
+      "unmatched_bsb": 2,
+      "ts": 1796492037
+    },
+    "01a24329-d5bf-76b5-b5aa-93664aa5c4de": {
+      "name": "Esther",
+      "done": true,
+      "virtual_verses": 167,
+      "committed": 167,
+      "skipped_existing": 0,
+      "unmatched_bsb": 0,
+      "ts": 1796492038
+    },
+    "01a24329-d233-711e-bca6-084a8e5c8709": {
+      "name": "Ezra",
+      "done": true,
+      "virtual_verses": 280,
+      "committed": 280,
+      "skipped_existing": 0,
+      "unmatched_bsb": 0,
+      "ts": 1796492046
+    },
+    "01a24329-f3e7-7521-a91b-b7dbc2b62556": {
+      "name": "Ecclesiastes",
+      "done": true,
+      "virtual_verses": 222,
+      "committed": 221,
+      "skipped_existing": 0,
+      "unmatched_bsb": 1,
+      "ts": 1796492083
+    },
+    "01a24329-c5dc-7675-91c7-3e8beaab35b9": {
+      "name": "1 Chronicles",
+      "done": true,
+      "virtual_verses": 942,
+      "committed": 927,
+      "skipped_existing": 0,
+      "unmatched_bsb": 15,
+      "ts": 1796492094
+    },
+    "01a24329-d51d-76a2-a6ed-be207de252a6": {
+      "name": "Nehemiah",
+      "done": true,
+      "virtual_verses": 406,
+      "committed": 398,
+      "skipped_existing": 0,
+      "unmatched_bsb": 8,
+      "ts": 1796492100
+    },
+    "01a24329-f95c-7330-bf11-20b9e4e082dd": {
+      "name": "Song of Songs",
+      "done": true,
+      "virtual_verses": 117,
+      "committed": 116,
+      "skipped_existing": 0,
+      "unmatched_bsb": 1,
+      "ts": 1796492110
+    },
+    "01a24329-efe9-7188-a51d-8678aa912031": {
+      "name": "Proverbs",
+      "done": true,
+      "virtual_verses": 915,
+      "committed": 915,
+      "skipped_existing": 0,
+      "unmatched_bsb": 0,
+      "ts": 1796492185
+    },
+    "01a24329-d78f-7254-b574-03d3965ff9d4": {
+      "name": "Job",
+      "done": true,
+      "virtual_verses": 1070,
+      "committed": 1062,
+      "skipped_existing": 0,
+      "unmatched_bsb": 8,
+      "ts": 1796492202
+    },
+    "01a2432a-15dd-7127-9299-8aee1bc9f240": {
+      "name": "Lamentations",
+      "done": true,
+      "virtual_verses": 154,
+      "committed": 154,
+      "skipped_existing": 0,
+      "unmatched_bsb": 0,
+      "ts": 1796492229
+    },
+    "01a2432a-1ca1-7608-b630-25e28ae38f5a": {
+      "name": "Daniel",
+      "done": true,
+      "virtual_verses": 357,
+      "committed": 353,
+      "skipped_existing": 0,
+      "unmatched_bsb": 4,
+      "ts": 1796492273
+    },
+    "01a2432a-255f-76ba-89c6-2e6ade1a97bd": {
+      "name": "Hosea",
+      "done": true,
+      "virtual_verses": 197,
+      "committed": 193,
+      "skipped_existing": 0,
+      "unmatched_bsb": 4,
+      "ts": 1796492303
+    },
+    "01a24329-fb44-7521-ac41-8e0806d3896d": {
+      "name": "Isaiah",
+      "done": true,
+      "virtual_verses": 1292,
+      "committed": 1290,
+      "skipped_existing": 0,
+      "unmatched_bsb": 2,
+      "ts": 1796492307
+    },
+    "01a2432a-2d8b-73a3-a322-cd29578fbc05": {
+      "name": "Joel",
+      "done": true,
+      "virtual_verses": 73,
+      "committed": 52,
+      "skipped_existing": 0,
+      "unmatched_bsb": 21,
+      "ts": 1796492318
+    },
+    "01a2432a-3059-75ed-868a-2fc502e48bdb": {
+      "name": "Amos",
+      "done": true,
+      "virtual_verses": 146,
+      "committed": 146,
+      "skipped_existing": 0,
+      "unmatched_bsb": 0,
+      "ts": 1796492337
+    },
+    "01a2432a-3554-71df-bb1e-366bc2c5ae11": {
+      "name": "Obadiah",
+      "done": true,
+      "virtual_verses": 21,
+      "committed": 21,
+      "skipped_existing": 0,
+      "unmatched_bsb": 0,
+      "ts": 1796492347
+    },
+    "01a2432a-40d6-7185-bbbd-12ad46c7761d": {
+      "name": "Jonah",
+      "done": true,
+      "virtual_verses": 48,
+      "committed": 47,
+      "skipped_existing": 0,
+      "unmatched_bsb": 1,
+      "ts": 1796492357
+    },
+    "01a24329-fc67-7228-b236-75ae382ed129": {
+      "name": "Jeremiah",
+      "done": true,
+      "virtual_verses": 1364,
+      "committed": 1363,
+      "skipped_existing": 0,
+      "unmatched_bsb": 1,
+      "ts": 1796492371
+    },
+    "01a2432a-45c0-74ad-80a1-640d2c0930f1": {
+      "name": "Micah",
+      "done": true,
+      "virtual_verses": 105,
+      "committed": 104,
+      "skipped_existing": 0,
+      "unmatched_bsb": 1,
+      "ts": 1796492374
+    },
+    "01a2432a-479f-71bc-b6a5-1523ba65877f": {
+      "name": "Nahum",
+      "done": true,
+      "virtual_verses": 47,
+      "committed": 46,
+      "skipped_existing": 0,
+      "unmatched_bsb": 1,
+      "ts": 1796492383
+    },
+    "01a2432a-4e62-775d-8234-9dcd7815289e": {
+      "name": "Habakkuk",
+      "done": true,
+      "virtual_verses": 56,
+      "committed": 56,
+      "skipped_existing": 0,
+      "unmatched_bsb": 0,
+      "ts": 1796492387
+    },
+    "01a2432a-5168-725a-9532-cd5164b877c6": {
+      "name": "Zephaniah",
+      "done": true,
+      "virtual_verses": 53,
+      "committed": 53,
+      "skipped_existing": 0,
+      "unmatched_bsb": 0,
+      "ts": 1796492396
+    },
+    "01a2432a-5471-76a2-a660-f81867a9bb6d": {
+      "name": "Haggai",
+      "done": true,
+      "virtual_verses": 38,
+      "committed": 38,
+      "skipped_existing": 0,
+      "unmatched_bsb": 0,
+      "ts": 1796492397
+    },
+    "01a2432a-6390-7645-b641-779bf22eedea": {
+      "name": "Malachi",
+      "done": true,
+      "virtual_verses": 55,
+      "committed": 49,
+      "skipped_existing": 0,
+      "unmatched_bsb": 6,
+      "ts": 1796492408
+    },
+    "01a2432a-5e9b-720c-8ac8-82b6922c72f1": {
+      "name": "Zechariah",
+      "done": true,
+      "virtual_verses": 211,
+      "committed": 207,
+      "skipped_existing": 0,
+      "unmatched_bsb": 4,
+      "ts": 1796492429
+    },
+    "01a2432a-6f3f-71b6-8aff-0a72e7c09bbe": {
+      "name": "Mark",
+      "done": true,
+      "virtual_verses": 673,
+      "committed": 673,
+      "skipped_existing": 0,
+      "unmatched_bsb": 0,
+      "ts": 1796492523
+    },
+    "01a2432a-6473-70e9-b17c-8158bd964914": {
+      "name": "Matthew",
+      "done": true,
+      "virtual_verses": 1068,
+      "committed": 1068,
+      "skipped_existing": 0,
+      "unmatched_bsb": 0,
+      "ts": 1796492541
+    },
+    "01a24329-ed03-75e5-9178-b98ff69332fa": {
+      "name": "Psalms",
+      "done": true,
+      "virtual_verses": 2461,
+      "committed": 2461,
+      "skipped_existing": 0,
+      "unmatched_bsb": 0,
+      "ts": 1796492544
+    },
+    "01a2432a-1bf1-730e-afed-8be1c5b6bb59": {
+      "name": "Ezekiel",
+      "done": true,
+      "virtual_verses": 1273,
+      "committed": 1268,
+      "skipped_existing": 0,
+      "unmatched_bsb": 5,
+      "ts": 1796492580
+    },
+    "01a2432a-7321-777b-88c4-c281d756c253": {
+      "name": "John",
+      "done": true,
+      "virtual_verses": 878,
+      "committed": 878,
+      "skipped_existing": 0,
+      "unmatched_bsb": 0,
+      "ts": 1796492638
+    },
+    "01a2432a-8476-71d6-8169-9d808b15e0f8": {
+      "name": "Romans",
+      "done": true,
+      "virtual_verses": 432,
+      "committed": 432,
+      "skipped_existing": 0,
+      "unmatched_bsb": 0,
+      "ts": 1796492648
+    },
+    "01a2432a-7fad-74cd-b5a8-3bc6a2a6e482": {
+      "name": "Acts",
+      "done": true,
+      "virtual_verses": 1003,
+      "committed": 1002,
+      "skipped_existing": 0,
+      "unmatched_bsb": 1,
+      "ts": 1796492667
+    },
+    "01a2432a-70c4-7158-bdc4-604d78d2723b": {
+      "name": "Luke",
+      "done": true,
+      "virtual_verses": 1149,
+      "committed": 1149,
+      "skipped_existing": 0,
+      "unmatched_bsb": 0,
+      "ts": 1796492683
+    },
+    "01a2432a-a1bb-70c6-95e0-b2265949e1a4": {
+      "name": "Galatians",
+      "done": true,
+      "virtual_verses": 149,
+      "committed": 149,
+      "skipped_existing": 0,
+      "unmatched_bsb": 0,
+      "ts": 1796492693
+    },
+    "01a2432a-99a3-7181-8d13-e8ef6e9c3a70": {
+      "name": "2 Corinthians",
+      "done": true,
+      "virtual_verses": 257,
+      "committed": 256,
+      "skipped_existing": 0,
+      "unmatched_bsb": 1,
+      "ts": 1796492694
+    },
+    "01a2432a-92a5-743a-afca-c60f89ecb8da": {
+      "name": "1 Corinthians",
+      "done": true,
+      "virtual_verses": 437,
+      "committed": 437,
+      "skipped_existing": 0,
+      "unmatched_bsb": 0,
+      "ts": 1796492702
+    },
+    "01a2432a-a25c-77a8-a444-a4800fe77025": {
+      "name": "Ephesians",
+      "done": true,
+      "virtual_verses": 155,
+      "committed": 155,
+      "skipped_existing": 0,
+      "unmatched_bsb": 0,
+      "ts": 1796492703
+    },
+    "01a2432a-ba51-7365-a518-20a77b873fd1": {
+      "name": "2 Thessalonians",
+      "done": true,
+      "virtual_verses": 47,
+      "committed": 47,
+      "skipped_existing": 0,
+      "unmatched_bsb": 0,
+      "ts": 1796492713
+    },
+    "01a2432a-a9f0-72a3-8742-a352f4042424": {
+      "name": "Colossians",
+      "done": true,
+      "virtual_verses": 95,
+      "committed": 95,
+      "skipped_existing": 0,
+      "unmatched_bsb": 0,
+      "ts": 1796492713
+    },
+    "01a2432a-a939-7691-bc23-afc9c542fbfd": {
+      "name": "Philippians",
+      "done": true,
+      "virtual_verses": 104,
+      "committed": 104,
+      "skipped_existing": 0,
+      "unmatched_bsb": 0,
+      "ts": 1796492714
+    },
+    "01a2432a-b644-7384-ac39-b318da3e4118": {
+      "name": "1 Thessalonians",
+      "done": true,
+      "virtual_verses": 89,
+      "committed": 89,
+      "skipped_existing": 0,
+      "unmatched_bsb": 0,
+      "ts": 1796492720
+    },
+    "01a2432a-c934-73e7-8161-d298175263d9": {
+      "name": "Philemon",
+      "done": true,
+      "virtual_verses": 25,
+      "committed": 25,
+      "skipped_existing": 0,
+      "unmatched_bsb": 0,
+      "ts": 1796492723
+    },
+    "01a2432a-c21a-77cd-86e6-5c9282d174b8": {
+      "name": "2 Timothy",
+      "done": true,
+      "virtual_verses": 83,
+      "committed": 83,
+      "skipped_existing": 0,
+      "unmatched_bsb": 0,
+      "ts": 1796492730
+    },
+    "01a2432a-c1f5-710a-8399-c4ba28cb3104": {
+      "name": "1 Timothy",
+      "done": true,
+      "virtual_verses": 113,
+      "committed": 113,
+      "skipped_existing": 0,
+      "unmatched_bsb": 0,
+      "ts": 1796492731
+    },
+    "01a2432a-c82c-7795-b1e6-653dfab8d0aa": {
+      "name": "Titus",
+      "done": true,
+      "virtual_verses": 46,
+      "committed": 46,
+      "skipped_existing": 0,
+      "unmatched_bsb": 0,
+      "ts": 1796492734
+    },
+    "01a2432a-e0c3-7221-be1a-d601d5db5ae6": {
+      "name": "2 Peter",
+      "done": true,
+      "virtual_verses": 61,
+      "committed": 61,
+      "skipped_existing": 0,
+      "unmatched_bsb": 0,
+      "ts": 1796492749
+    },
+    "01a2432a-dabf-763b-9779-e3ee9b4c7bda": {
+      "name": "James",
+      "done": true,
+      "virtual_verses": 108,
+      "committed": 108,
+      "skipped_existing": 0,
+      "unmatched_bsb": 0,
+      "ts": 1796492752
+    },
+    "01a2432a-e080-7051-8408-e7f300c5a343": {
+      "name": "1 Peter",
+      "done": true,
+      "virtual_verses": 105,
+      "committed": 105,
+      "skipped_existing": 0,
+      "unmatched_bsb": 0,
+      "ts": 1796492753
+    },
+    "01a2432a-e96b-7514-b854-14a76d64c0de": {
+      "name": "2 John",
+      "done": true,
+      "virtual_verses": 13,
+      "committed": 13,
+      "skipped_existing": 0,
+      "unmatched_bsb": 0,
+      "ts": 1796492761
+    },
+    "01a2432a-fa25-76d4-a5e6-65ed2611809c": {
+      "name": "Jude",
+      "done": true,
+      "virtual_verses": 25,
+      "committed": 25,
+      "skipped_existing": 0,
+      "unmatched_bsb": 0,
+      "ts": 1796492764
+    },
+    "01a2432a-e7da-7234-a165-a89ae7776e18": {
+      "name": "1 John",
+      "done": true,
+      "virtual_verses": 105,
+      "committed": 105,
+      "skipped_existing": 0,
+      "unmatched_bsb": 0,
+      "ts": 1796492770
+    },
+    "01a2432a-d710-736f-adab-84ccec61735e": {
+      "name": "Hebrews",
+      "done": true,
+      "virtual_verses": 303,
+      "committed": 303,
+      "skipped_existing": 0,
+      "unmatched_bsb": 0,
+      "ts": 1796492772
+    },
+    "01a2432b-0028-74d8-b6e6-4dcd47f67a18": {
+      "name": "Revelation",
+      "done": true,
+      "virtual_verses": 404,
+      "committed": 404,
+      "skipped_existing": 0,
+      "unmatched_bsb": 0,
+      "ts": 1796492807
+    },
+    "01a24329-7300-7017-b872-7072a51e623e": {
+      "name": "Numbers",
+      "done": true,
+      "virtual_verses": 1288,
+      "committed": 772,
+      "skipped_existing": 500,
+      "unmatched_bsb": 16,
+      "ts": 1796492860
+    }
+  }
+}

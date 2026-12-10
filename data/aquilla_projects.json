@@ -4,6 +4,13 @@
     "mgh": {
       "project_id": "6fca31a3-eca7-477a-8726-5ad8948698e1",
       "name": "Makhuwa-Meetto (mgh) — Project Rosetta"
+    },
+    "anglish": {
+      "project_id": "3c4a6438-b27e-44a4-b2dc-07299554950c",
+      "name": "Anglish Bible",
+      "org_id": 8,
+      "source_lane_id": "ad7f316b",
+      "target_lane_id": "86c4e1d7"
     }
   }
 }
