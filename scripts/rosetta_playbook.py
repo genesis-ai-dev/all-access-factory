@@ -210,6 +210,7 @@ def compute_seed_pack_hash(iso: str, *, base_model: str | None = None) -> dict[s
     components: dict[str, str] = {"base_model": model_id}
     tracked_files = [
         ("train_jsonl", lang_dir / "splits" / "train.jsonl"),
+        ("aquilla_human_train_jsonl", lang_dir / "aquilla_human_train.jsonl"),
         ("lexicon_tsv", lang_dir / "lexicon.tsv"),
         ("research_glossary_tsv", lang_dir / "reference_only" / "research_glossary.tsv"),
         ("grammar_dossier_md", lang_dir / "grammar_dossier.md"),

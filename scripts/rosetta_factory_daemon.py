@@ -390,10 +390,25 @@ def _maybe_run_qa_and_captcha(
 
 
 def maybe_sync_to_aquilla(iso: str, args: argparse.Namespace) -> None:
-    """Push completed drafts into Aquilla if an Aquilla token + project exist (human-edit-safe)."""
+    """Reconcile drafts with R2 and run bidirectional Aquilla <-> Rosetta sync (human-edit-safe)."""
+    sync_script = SCRIPTS_DIR / "aquilla_rosetta_sync.py"
     cred_dir = Path.home() / ".config" / "project-rosetta"
     has_org = (cred_dir / "aquilla_org_token.json").exists()
     has_tok = has_org or (cred_dir / "aquilla_token.json").exists()
+
+    if sync_script.exists():
+        cmd = [args.python_bin, str(sync_script), "--once", "--iso", iso]
+        if has_org:
+            cmd.append("--ensure-projects")
+        if not has_tok:
+            # Still mirror freshly drafted verses to R2 even without an Aquilla token.
+            cmd.extend(["--no-pull", "--no-push"])
+        try:
+            run_step(cmd, f"aquilla-r2-sync-{iso}")
+        except Exception as exc:
+            print(f"[aquilla-warn] bidirectional sync({iso}): {exc}", flush=True)
+        return
+
     if not has_tok:
         return
     reg_path = ROOT / "data" / "aquilla_projects.json"

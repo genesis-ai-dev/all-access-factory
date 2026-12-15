@@ -31,6 +31,17 @@ ROOT = SCRIPTS_DIR.parent
 sys.path.insert(0, str(SCRIPTS_DIR))
 
 from rosetta_hub_client import push_language_progress, resolve_lang_meta
+from rosetta_r2_sync import (
+    list_hub_languages,
+    load_human_revisions_with_r2,
+    load_merged_registry,
+    load_sync_state,
+    save_registry_with_r2,
+    save_sync_state,
+    sync_draft_with_r2,
+    utc_now,
+    verse_text_hash,
+)
 
 IDENTITY_BASE = "https://api.aquilla.app/identity"
 MCP_URL = "https://api.aquilla.app/sync/api/v1/external/mcp"
@@ -257,24 +268,21 @@ class AquillaMCPClient:
         return res
 
 
-def load_registry() -> dict[str, Any]:
-    if REGISTRY_PATH.exists():
-        return json.loads(REGISTRY_PATH.read_text(encoding="utf-8"))
-    return {"org_id": 124883, "projects": {}}
+def load_registry(*, r2_enabled: bool = True) -> dict[str, Any]:
+    return load_merged_registry(registry_path=REGISTRY_PATH, r2_enabled=r2_enabled)
 
 
-def save_registry(reg: dict[str, Any]) -> None:
-    REGISTRY_PATH.parent.mkdir(parents=True, exist_ok=True)
-    REGISTRY_PATH.write_text(json.dumps(reg, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+def save_registry(reg: dict[str, Any], *, r2_enabled: bool = True) -> None:
+    save_registry_with_r2(reg, registry_path=REGISTRY_PATH, r2_enabled=r2_enabled)
 
 
-def register_project(iso: str, project_id: str, name: str) -> None:
-    reg = load_registry()
+def register_project(iso: str, project_id: str, name: str, *, r2_enabled: bool = True) -> None:
+    reg = load_registry(r2_enabled=r2_enabled)
     reg.setdefault("projects", {})[iso.strip().lower()] = {
         "project_id": project_id,
         "name": name,
     }
-    save_registry(reg)
+    save_registry(reg, r2_enabled=r2_enabled)
 
 
 def _list_project_files(mcp: AquillaMCPClient, project_id: str, lane_id: str) -> list[dict[str, Any]]:
@@ -321,34 +329,19 @@ def _bsb_file_map() -> dict[str, Path]:
     return mapping
 
 
-def load_best_verses(iso: str) -> tuple[dict[str, tuple[str, bool]], Path]:
-    """Load best available verses for iso as {vref: (text, is_ai)} and source path."""
-    iso = iso.strip().lower()
-    run_dir = ROOT / "runs" / f"{iso}_pilot"
-    candidates = [
-        run_dir / "qa_audit_v2.jsonl",
-        run_dir / "whole_bible_v1_bt.jsonl",
-        run_dir / "whole_bible_v1.jsonl",
-        run_dir / "mtob_draft_ckpt.jsonl",
-        run_dir / "draft_ot_ckpt.jsonl",
-    ]
-    chosen = next((p for p in candidates if p.exists() and p.stat().st_size > 0), None)
-    if chosen is None:
-        raise FileNotFoundError(f"No drafted verse output found in {run_dir}")
-
-    verses: dict[str, tuple[str, bool]] = {}
-    for ln in chosen.read_text(encoding="utf-8").splitlines():
-        if not ln.strip():
-            continue
-        r = json.loads(ln)
-        vr = str(r.get("vref") or "").strip().upper()
-        val = str(r.get("target") or r.get(iso) or r.get("mgh") or "").strip()
-        if not vr or not val:
-            continue
-        prov = str(r.get("provenance") or "")
-        is_ai = not prov.startswith("human")
-        verses[vr] = (val, is_ai)
-    return verses, chosen
+def load_best_verses(
+    iso: str,
+    *,
+    r2_enabled: bool = True,
+    upload_newer_local: bool = True,
+) -> tuple[dict[str, tuple[str, bool]], Path]:
+    """Load best available verses for iso (R2-first + local merge) as {vref: (text, is_ai)}."""
+    resolved = sync_draft_with_r2(
+        iso,
+        upload_newer_local=upload_newer_local,
+        r2_enabled=r2_enabled,
+    )
+    return resolved.verses, resolved.path
 
 
 def seed_bsb_books(
@@ -386,6 +379,7 @@ def seed_bsb_books(
     missing = [c for c in wanted_codes if c not in existing_codes]
     print(f"[seed-bsb] Project {project_id}: {len(existing_codes)} books exist, {len(missing)} missing of {len(wanted_codes)} needed.")
     imported = 0
+    virtual_supported = True
     for code in missing:
         usfm_path = bsb_map[code]
         raw_txt = usfm_path.read_text(encoding="utf-8")
@@ -400,7 +394,7 @@ def seed_bsb_books(
         artifact_id = up.get("artifactId") or up.get("id")
         if not artifact_id:
             raise RuntimeError(f"upload_artifact failed for {usfm_path.name}: {up}")
-        prep = mcp.call_tool("prepare_import", {
+        prep_args: dict[str, Any] = {
             "projectId": project_id,
             "artifactId": artifact_id,
             "fileType": "usfm",
@@ -408,7 +402,19 @@ def seed_bsb_books(
             "sourceLanguage": "eng",
             "targetLanguage": iso,
             "excludeFrontMatter": True,
-        })
+        }
+        if virtual_supported:
+            prep_args["virtual"] = True
+        try:
+            prep = mcp.call_tool("prepare_import", prep_args)
+        except Exception as exc:
+            if virtual_supported and ("virtual" in str(exc) or "additional" in str(exc).lower()):
+                print("  [info] Server does not accept `virtual: true` on prepare_import yet; falling back.", flush=True)
+                virtual_supported = False
+                prep_args.pop("virtual", None)
+                prep = mcp.call_tool("prepare_import", prep_args)
+            else:
+                raise
         if prep.get("mode") == "ask":
             raise RuntimeError(f"[ASK MODE] Approve BSB import of {code} at: {prep.get('approvalUrl')}")
         cs_id = prep.get("changesetId")
@@ -538,7 +544,7 @@ def finish_project(iso: str) -> str:
 def push_translations(
     project_id: str,
     iso: str,
-    batch_size: int = 250,
+    batch_size: int = 1000,
     limit_books: int = 66,
     only_books: list[str] | None = None,
     overwrite: bool = False,
@@ -546,7 +552,8 @@ def push_translations(
     workers: int = 4,
     mark_ai_draft: bool = True,
     auto_seed_bsb: bool = True,
-) -> None:
+    r2_enabled: bool = True,
+) -> dict[str, Any]:
     iso = iso.strip().lower()
     tok = load_aquilla_token(require_org=False)
     mcp = AquillaMCPClient(tok)
@@ -566,8 +573,15 @@ def push_translations(
     lane_id = target_lane["id"]
     print(f"Using target lane: id={lane_id} language={target_lane.get('language')}")
 
-    verses_by_vref, src_path = load_best_verses(iso)
+    verses_by_vref, src_path = load_best_verses(iso, r2_enabled=r2_enabled)
     print(f"Loaded {len(verses_by_vref):,} {iso} verses from {src_path.name} (workers={workers}, batch_size={batch_size})", flush=True)
+
+    # Load R2-synced human revisions + pushed verse hash ledger so we never overwrite
+    # known human edits/validations and skip already-pushed identical books cleanly.
+    human_revs = load_human_revisions_with_r2(iso, r2_enabled=r2_enabled)
+    sync_state = load_sync_state(iso, r2_enabled=r2_enabled)
+    sync_state["project_id"] = project_id
+    pushed_hashes: dict[str, str] = sync_state.setdefault("pushed_verse_hashes", {})
 
     if auto_seed_bsb:
         seed_bsb_books(mcp, project_id, iso, only_books=only_books, only_drafted_books=len(verses_by_vref) < 20000)
@@ -583,6 +597,13 @@ def push_translations(
             if (_book_code_of_file(f) or "").upper() in wanted or (f.get("name") or "").strip().upper() in wanted
         ]
         print(f"Filtered to {len(files)} requested book(s): {[f.get('name') for f in files]}")
+
+    # Pre-index desired verses per book code so unchanged books skip read_content completely.
+    verses_by_book: dict[str, list[tuple[str, str, bool]]] = {}
+    for vr, (val, is_ai) in verses_by_vref.items():
+        bcode = vr.split()[0].upper() if " " in vr else ""
+        if bcode:
+            verses_by_book.setdefault(bcode, []).append((vr, val, is_ai))
 
     ckpt_path = ROOT / "runs" / f"{iso}_pilot" / "mcp_push_ckpt.json"
     ckpt_path.parent.mkdir(parents=True, exist_ok=True)
@@ -614,10 +635,28 @@ def push_translations(
         nonlocal ext_ai_supported
         fid = fobj.get("fileId") or fobj.get("id")
         fname = fobj.get("name", fid)
+        bcode = _book_code_of_file(fobj)
+        book_desired = verses_by_book.get(bcode or "", [])
+
+        # Fast path: if every desired non-human verse in this book already matches our
+        # R2-synced pushed_verse_hashes ledger, skip reading the book entirely!
+        if book_desired and not overwrite:
+            with lock:
+                all_hashed_match = all(
+                    (vr in human_revs) or (pushed_hashes.get(vr) == verse_text_hash(val, is_ai))
+                    for vr, val, is_ai in book_desired
+                )
+            if all_hashed_match:
+                with lock:
+                    stats["done_books"] += 1
+                    stats["skipped_existing"] += len(book_desired)
+                    print(f"  [{stats['done_books']:2d}/{total_target_books}] {fname:20s} | SKIP (hash-matched: {len(book_desired)})", flush=True)
+                return
+
         with lock:
             already = not (overwrite or overwrite_ai_only) and fid in ckpt.get("books", {}) and ckpt["books"][fid].get("done")
             prev = ckpt.get("books", {}).get(fid, {}) if already else None
-        if already and prev is not None:
+        if already and prev is not None and not overwrite_ai_only:
             with lock:
                 stats["done_books"] += 1
                 print(f"  [{stats['done_books']:2d}/{total_target_books}] {fname:20s} | SKIP (checkpointed: {prev.get('committed', 0)})", flush=True)
@@ -645,6 +684,7 @@ def push_translations(
                     existing_targets[cid] = c
 
         trans_items: list[dict[str, Any]] = []
+        planned_vref_hashes: list[tuple[str, str]] = []
         book_verses = 0
         book_unmatched = 0
         book_skipped = 0
@@ -666,6 +706,13 @@ def push_translations(
                 book_unmatched += 1
                 continue
             val, is_ai = entry
+            vhash = verse_text_hash(val, is_ai)
+
+            # Never overwrite a verse already recorded as human-owned in Rosetta's Aquilla feedback layer.
+            if is_ai and cref in human_revs and not overwrite:
+                book_protected += 1
+                continue
+
             ex = existing_targets.get(cid)
             if ex is not None:
                 is_human = bool(ex.get("validated")) or int(ex.get("endorsementCount") or 0) > 0 or not bool(ex.get("aiDrafted"))
@@ -674,9 +721,12 @@ def push_translations(
                     continue
                 if not overwrite_ai_only and not overwrite:
                     book_skipped += 1
+                    if (ex.get("value") or "").strip() == val:
+                        planned_vref_hashes.append((cref, vhash))
                     continue
                 if (ex.get("value") or "").strip() == val:
                     book_skipped += 1
+                    planned_vref_hashes.append((cref, vhash))
                     continue
             item: dict[str, Any] = {
                 "fileId": fid,
@@ -690,6 +740,7 @@ def push_translations(
                     "provider": "project-rosetta",
                 }
             trans_items.append(item)
+            planned_vref_hashes.append((cref, vhash))
 
         book_committed = 0
         for start in range(0, len(trans_items), batch_size):
@@ -727,6 +778,8 @@ def push_translations(
             book_committed += planned_writes
 
         with lock:
+            for vr, vh in planned_vref_hashes:
+                pushed_hashes[vr] = vh
             stats["done_books"] += 1
             stats["committed"] += book_committed
             stats["skipped_existing"] += book_skipped
@@ -778,7 +831,9 @@ def push_translations(
         flush=True,
     )
 
-    register_project(iso, project_id, str(proj.get("name") or f"{iso} Rosetta"))
+    sync_state["last_push_at"] = utc_now()
+    save_sync_state(iso, sync_state, r2_enabled=r2_enabled)
+    register_project(iso, project_id, str(proj.get("name") or f"{iso} Rosetta"), r2_enabled=r2_enabled)
     push_language_progress(iso, aquilla_url=f"https://aquilla.app/projects/{project_id}")
 
     qual = mcp.call_tool("read_quality", {"projectId": project_id, "lane": lane_id})
@@ -787,21 +842,71 @@ def push_translations(
     print(json.dumps(summary_q, indent=2))
     if errors:
         raise SystemExit(f"{len(errors)} book(s) failed; rerun script to resume cleanly from checkpoint.")
+    return stats
 
 
-def sync_all() -> None:
-    reg = load_registry()
+def ensure_all_projects(*, org_id: int = 124883, r2_enabled: bool = True) -> dict[str, Any]:
+    """Batch-discover or stage CreateProject for all Rosetta Hub languages under org_id."""
+    hub_langs = list_hub_languages()
+    ready: dict[str, str] = {}
+    pending_urls: list[tuple[str, str]] = []
+    for lang in hub_langs:
+        iso = str(lang.get("iso3") or "").strip().lower()
+        if not iso:
+            continue
+        pid = ensure_project(iso, org_id=org_id)
+        if pid:
+            ready[iso] = pid
+        else:
+            pfile = ROOT / "runs" / f"{iso}_pilot" / "aquilla_create_pending.json"
+            if pfile.exists():
+                pdata = json.loads(pfile.read_text(encoding="utf-8"))
+                if pdata.get("approvalUrl"):
+                    pending_urls.append((iso, str(pdata["approvalUrl"])))
+
+    if pending_urls:
+        print("\n=== PENDING CREATE-PROJECT APPROVALS (CLICK EACH ONCE, THEN RUN --finish-all-projects) ===")
+        for iso, url in pending_urls:
+            print(f"  - {iso}: {url}")
+    return {"ready": ready, "pending": pending_urls}
+
+
+def finish_all_projects() -> list[tuple[str, str]]:
+    """Confirm all approved `runs/*_pilot/aquilla_create_pending.json` changesets."""
+    confirmed: list[tuple[str, str]] = []
+    runs_dir = ROOT / "runs"
+    if not runs_dir.exists():
+        return confirmed
+    for pfile in sorted(runs_dir.glob("*_pilot/aquilla_create_pending.json")):
+        try:
+            pdata = json.loads(pfile.read_text(encoding="utf-8"))
+            iso = str(pdata.get("iso3") or pfile.parent.name.replace("_pilot", "")).strip().lower()
+            pid = finish_project(iso)
+            confirmed.append((iso, pid))
+        except Exception as exc:
+            print(f"  [pending-skip] {pfile.parent.name}: {exc}", flush=True)
+    return confirmed
+
+
+def sync_all(*, overwrite_ai_only: bool = True, batch_size: int = 1000, r2_enabled: bool = True) -> None:
+    reg = load_registry(r2_enabled=r2_enabled)
     for iso, info in reg.get("projects", {}).items():
         pid = info.get("project_id")
         if not pid:
             continue
         try:
-            load_best_verses(iso)
+            load_best_verses(iso, r2_enabled=r2_enabled)
         except FileNotFoundError:
-            print(f"[sync-all] Skipping `{iso}` (no local verse file yet).")
+            print(f"[sync-all] Skipping `{iso}` (no local or R2 verse file yet).")
             continue
         print(f"\n=== Syncing `{iso}` -> Aquilla project `{pid}` ===")
-        push_translations(pid, iso)
+        push_translations(
+            pid,
+            iso,
+            batch_size=batch_size,
+            overwrite_ai_only=overwrite_ai_only,
+            r2_enabled=r2_enabled,
+        )
 
 
 def main() -> None:
@@ -811,14 +916,16 @@ def main() -> None:
     ap.add_argument("--org-auth-start", action="store_true", help="Start org-wide RFC 8628 device flow for org 124883")
     ap.add_argument("--org-auth-redeem", action="store_true", help="Redeem org-wide Aquilla token")
     ap.add_argument("--ensure-project", action="store_true", help="Find or stage CreateProject for --iso under --org-id")
+    ap.add_argument("--ensure-all-projects", action="store_true", help="Find or stage CreateProject for ALL Rosetta Hub languages")
     ap.add_argument("--finish-project", action="store_true", help="Confirm approved CreateProject changeset for --iso")
+    ap.add_argument("--finish-all-projects", action="store_true", help="Confirm ALL approved CreateProject changesets")
     ap.add_argument("--seed-bsb-books", action="store_true", help="Import missing BSB USFM books into --project-id")
     ap.add_argument("--push-translations", action="store_true")
-    ap.add_argument("--sync-all", action="store_true", help="Sync all registered projects in data/aquilla_projects.json")
+    ap.add_argument("--sync-all", action="store_true", help="Sync all registered projects in data/aquilla_projects.json (+ R2)")
     ap.add_argument("--org-id", type=int, default=124883)
     ap.add_argument("--project-id", default=None)
     ap.add_argument("--iso", default="mgh")
-    ap.add_argument("--batch-size", type=int, default=250)
+    ap.add_argument("--batch-size", type=int, default=1000)
     ap.add_argument("--limit-books", type=int, default=66)
     ap.add_argument("--books", nargs="*", default=None)
     ap.add_argument("--only-drafted-books", action="store_true")
@@ -826,8 +933,10 @@ def main() -> None:
     ap.add_argument("--overwrite-ai-only", action="store_true")
     ap.add_argument("--no-mark-ai-draft", action="store_true")
     ap.add_argument("--no-auto-seed-bsb", action="store_true")
+    ap.add_argument("--no-r2", action="store_true", help="Disable R2 source-of-truth sync (local files only)")
     ap.add_argument("--workers", type=int, default=4)
     args = ap.parse_args()
+    r2_enabled = not args.no_r2
 
     if args.org_auth_start:
         auth_start(None, scope="act", org_wide=True)
@@ -839,17 +948,21 @@ def main() -> None:
         auth_redeem(org_wide=False)
     elif args.ensure_project:
         ensure_project(args.iso, org_id=args.org_id, project_id_arg=args.project_id)
+    elif args.ensure_all_projects:
+        ensure_all_projects(org_id=args.org_id, r2_enabled=r2_enabled)
     elif args.finish_project:
         finish_project(args.iso)
+    elif args.finish_all_projects:
+        finish_all_projects()
     elif args.seed_bsb_books:
         if not args.project_id:
             raise SystemExit("--project-id is required for --seed-bsb-books")
         mcp = AquillaMCPClient(load_aquilla_token(require_org=False))
         seed_bsb_books(mcp, args.project_id, args.iso, only_books=args.books, only_drafted_books=args.only_drafted_books)
     elif args.sync_all:
-        sync_all()
+        sync_all(overwrite_ai_only=args.overwrite_ai_only or True, batch_size=args.batch_size, r2_enabled=r2_enabled)
     elif args.push_translations:
-        pid = args.project_id or load_registry().get("projects", {}).get(args.iso.strip().lower(), {}).get("project_id")
+        pid = args.project_id or load_registry(r2_enabled=r2_enabled).get("projects", {}).get(args.iso.strip().lower(), {}).get("project_id")
         if not pid:
             raise SystemExit(f"--project-id is required (and `{args.iso}` is not in {REGISTRY_PATH}).")
         push_translations(
@@ -863,6 +976,7 @@ def main() -> None:
             workers=args.workers,
             mark_ai_draft=not args.no_mark_ai_draft,
             auto_seed_bsb=not args.no_auto_seed_bsb,
+            r2_enabled=r2_enabled,
         )
     else:
         ap.print_help()
