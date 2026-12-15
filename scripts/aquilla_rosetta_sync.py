@@ -202,7 +202,7 @@ def run_sync_cycle(
                     f"| seq={pull_res['last_server_seq']}",
                     flush=True,
                 )
-            except Exception as exc:
+            except (Exception, SystemExit) as exc:
                 lang_res["pull_error"] = str(exc)
                 print(f"  [pull-error] {exc}", flush=True)
 
@@ -220,7 +220,7 @@ def run_sync_cycle(
                 lang_res["push"] = push_stats
             except FileNotFoundError:
                 pass
-            except Exception as exc:
+            except (Exception, SystemExit) as exc:
                 lang_res["push_error"] = str(exc)
                 print(f"  [push-error] {exc}", flush=True)
 
