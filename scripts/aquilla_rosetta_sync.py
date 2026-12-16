@@ -117,10 +117,26 @@ def run_sync_cycle(
 
     if finish_pending:
         finish_all_projects()
-    if ensure_projects:
+
+    rest_client: AquillaExternalRestClient | None = None
+    token_can_create_projects = False
+    if do_pull or do_push or ensure_projects:
+        try:
+            rest_client = AquillaExternalRestClient(load_aquilla_token())
+            me = rest_client.get_json("me")
+            token_can_create_projects = bool(me.get("canCreateProjects"))
+        except (Exception, SystemExit) as exc:
+            if do_pull:
+                print(f"[sync-warn] Aquilla pull disabled (no token): {exc}", flush=True)
+                do_pull = False
+
+    # When the org token has the OWNER-granted `canCreateProjects` capability,
+    # automatically create missing Aquilla projects for every Rosetta language on
+    # every tick (zero human clicks, present and future languages).
+    if ensure_projects or (token_can_create_projects and do_push):
         if only_isos:
             for iso in only_isos:
-                ensure_project(iso, org_id=org_id)
+                ensure_project(iso, org_id=org_id, r2_enabled=r2_enabled)
         else:
             ensure_all_projects(org_id=org_id, r2_enabled=r2_enabled)
 
@@ -141,13 +157,6 @@ def run_sync_cycle(
         save_registry_with_r2(reg, r2_enabled=r2_enabled)
 
     target_isos = discover_target_isos(only_isos=only_isos, reg=reg, hub_by_iso=hub_by_iso)
-    rest_client: AquillaExternalRestClient | None = None
-    if do_pull:
-        try:
-            rest_client = AquillaExternalRestClient(load_aquilla_token())
-        except SystemExit as exc:
-            print(f"[sync-warn] Aquilla pull disabled (no token): {exc}", flush=True)
-            do_pull = False
 
     results: dict[str, Any] = {
         "started_at": utc_now(),
