@@ -177,6 +177,11 @@ def auth_redeem(org_wide: bool = False) -> None:
     )
 
 
+def _seconds_until_next_15m_window(min_wait: float = 15.0) -> float:
+    rem = 900 - (int(time.time()) % 900)
+    return float(max(min_wait, min(rem + 5, 905)))
+
+
 class AquillaMCPClient:
     def __init__(self, token: str):
         self.token = token
@@ -262,8 +267,8 @@ class AquillaMCPClient:
                 joined = "\n".join(texts).strip()
                 if res.get("isError"):
                     if "rate_limited" in joined and attempt < retries - 1:
-                        wait_s = min(65.0, 10.0 * (2**attempt))
-                        print(f"    [mcp-429 retry {attempt+1}/{retries}] {name} rate_limited; sleeping {wait_s:.0f}s", flush=True)
+                        wait_s = _seconds_until_next_15m_window()
+                        print(f"    [mcp-429 retry {attempt+1}/{retries}] {name} rate_limited; waiting {wait_s:.0f}s for next 15m window", flush=True)
                         time.sleep(wait_s)
                         continue
                     raise RuntimeError(f"MCP tool `{name}` error: {joined[:600]}")
@@ -506,7 +511,7 @@ def ensure_project(
         push_language_progress(iso, aquilla_url=f"https://aquilla.app/projects/{pid}")
         return pid
 
-    # Search existing org projects via list_projects
+    # Search existing org projects via list_projects (single read; avoid O(N) get_project calls)
     resp = mcp.call_tool("list_projects", {"orgId": str(org_id), "limit": 200})
     projects = resp.get("projects", []) if isinstance(resp, dict) else []
     for p in projects:
@@ -517,15 +522,6 @@ def ensure_project(
             push_language_progress(iso, aquilla_url=f"https://aquilla.app/projects/{pid}")
             print(f"[ensure-project] Matched existing org {org_id} project `{pname}` -> {pid}")
             return pid
-        try:
-            full = mcp.call_tool("get_project", {"projectId": pid})
-            if any((l.get("language") or "").lower() == iso and l.get("role") != "source" for l in full.get("lanes", [])):
-                register_project(iso, pid, pname, r2_enabled=r2_enabled)
-                push_language_progress(iso, aquilla_url=f"https://aquilla.app/projects/{pid}")
-                print(f"[ensure-project] Matched project `{pname}` by target lane `{iso}` -> {pid}")
-                return pid
-        except Exception:
-            continue
 
     # Stage CreateProject (auto-commits immediately when token has `canCreateProjects` act grant)
     pname = f"{meta['name']} ({iso}) — Project Rosetta AI Starter"

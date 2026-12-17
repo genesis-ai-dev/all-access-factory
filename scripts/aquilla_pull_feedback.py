@@ -109,7 +109,11 @@ class AquillaExternalRestClient:
             except urllib.error.HTTPError as exc:
                 err_txt = exc.read().decode("utf-8", "replace")[:400]
                 if exc.code in (429, 500, 502, 503, 504) and attempt < retries - 1:
-                    wait_s = min(65.0, 10.0 * (2**attempt)) if exc.code == 429 else min(30.0, (2**attempt) * 1.5)
+                    if exc.code == 429:
+                        rem = 900 - (int(time.time()) % 900)
+                        wait_s = float(max(15.0, min(rem + 5, 905)))
+                    else:
+                        wait_s = min(30.0, (2**attempt) * 1.5)
                     retry_after = exc.headers.get("Retry-After")
                     if retry_after:
                         try:
