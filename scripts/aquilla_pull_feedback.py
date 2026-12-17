@@ -89,7 +89,7 @@ class AquillaExternalRestClient:
         self.token = token
         self.base_url = base_url.rstrip("/")
 
-    def get_json(self, path: str, params: dict[str, Any] | None = None, *, retries: int = 4) -> dict[str, Any]:
+    def get_json(self, path: str, params: dict[str, Any] | None = None, *, retries: int = 5) -> dict[str, Any]:
         url = f"{self.base_url}/{path.lstrip('/')}"
         if params:
             qs = urllib.parse.urlencode({k: v for k, v in params.items() if v is not None and v != ""})
@@ -109,7 +109,7 @@ class AquillaExternalRestClient:
             except urllib.error.HTTPError as exc:
                 err_txt = exc.read().decode("utf-8", "replace")[:400]
                 if exc.code in (429, 500, 502, 503, 504) and attempt < retries - 1:
-                    wait_s = min(30.0, (2**attempt) * 1.5)
+                    wait_s = min(65.0, 10.0 * (2**attempt)) if exc.code == 429 else min(30.0, (2**attempt) * 1.5)
                     retry_after = exc.headers.get("Retry-After")
                     if retry_after:
                         try:
@@ -480,6 +480,8 @@ def pull_project_feedback(
     for fid, only_cids in files_to_scan:
         if not fid:
             continue
+        if need_full:
+            time.sleep(0.25)
         cells = rest.read_file_cells(project_id, fid, lane_id)
         extracted, cleared = extract_human_records_from_file_cells(
             iso=iso_l,

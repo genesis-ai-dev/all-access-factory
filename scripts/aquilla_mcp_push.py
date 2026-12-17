@@ -254,18 +254,25 @@ class AquillaMCPClient:
             "clientInfo": {"name": "project-rosetta", "version": "0.2.0"},
         })
 
-    def call_tool(self, name: str, arguments: dict[str, Any]) -> Any:
-        res = self._rpc("tools/call", {"name": name, "arguments": arguments})
-        if isinstance(res, dict) and "content" in res:
-            texts = [c.get("text", "") for c in res["content"] if c.get("type") == "text"]
-            joined = "\n".join(texts).strip()
-            if res.get("isError"):
-                raise RuntimeError(f"MCP tool `{name}` error: {joined[:600]}")
-            try:
-                return json.loads(joined)
-            except Exception:
-                return joined
-        return res
+    def call_tool(self, name: str, arguments: dict[str, Any], *, retries: int = 5) -> Any:
+        for attempt in range(retries):
+            res = self._rpc("tools/call", {"name": name, "arguments": arguments})
+            if isinstance(res, dict) and "content" in res:
+                texts = [c.get("text", "") for c in res["content"] if c.get("type") == "text"]
+                joined = "\n".join(texts).strip()
+                if res.get("isError"):
+                    if "rate_limited" in joined and attempt < retries - 1:
+                        wait_s = min(65.0, 10.0 * (2**attempt))
+                        print(f"    [mcp-429 retry {attempt+1}/{retries}] {name} rate_limited; sleeping {wait_s:.0f}s", flush=True)
+                        time.sleep(wait_s)
+                        continue
+                    raise RuntimeError(f"MCP tool `{name}` error: {joined[:600]}")
+                try:
+                    return json.loads(joined)
+                except Exception:
+                    return joined
+            return res
+        raise RuntimeError(f"MCP tool `{name}` exhausted retries")
 
 
 def load_registry(*, r2_enabled: bool = True) -> dict[str, Any]:
@@ -447,6 +454,13 @@ def _commit_created_project(
         "digest": digest,
     })
     register_project(iso, pid, pname, r2_enabled=r2_enabled)
+    # A freshly created project has zero human edits yet — mark full_scan_completed
+    # immediately so pull_project_feedback uses 1-request incremental polling instead
+    # of burning ~150 read calls scanning 66 empty books.
+    init_state = load_sync_state(iso, r2_enabled=r2_enabled)
+    init_state["project_id"] = pid
+    init_state["full_scan_completed"] = True
+    save_sync_state(iso, init_state, r2_enabled=r2_enabled)
     print(f"[OK] Created project `{pname}` -> https://aquilla.app/projects/{pid}", flush=True)
 
     # Best-effort SetBrief with transparent AI starter framing (Guardrail #1)
@@ -586,7 +600,7 @@ def push_translations(
     only_books: list[str] | None = None,
     overwrite: bool = False,
     overwrite_ai_only: bool = False,
-    workers: int = 4,
+    workers: int = 2,
     mark_ai_draft: bool = True,
     auto_seed_bsb: bool = True,
     r2_enabled: bool = True,
@@ -834,6 +848,13 @@ def push_translations(
                 "ts": int(time.time()),
             }
             ckpt_path.write_text(json.dumps(ckpt, indent=2), encoding="utf-8")
+            # Persist pushed_verse_hashes incrementally so interrupted runs never re-read completed books
+            sync_state["last_push_at"] = utc_now()
+            save_sync_state(
+                iso,
+                sync_state,
+                r2_enabled=(r2_enabled and (stats["done_books"] % 10 == 0 or stats["done_books"] == total_target_books)),
+            )
             elapsed = time.time() - t0
             rate = stats["committed"] / max(elapsed, 0.1)
             print(
@@ -971,7 +992,7 @@ def main() -> None:
     ap.add_argument("--no-mark-ai-draft", action="store_true")
     ap.add_argument("--no-auto-seed-bsb", action="store_true")
     ap.add_argument("--no-r2", action="store_true", help="Disable R2 source-of-truth sync (local files only)")
-    ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--workers", type=int, default=2)
     args = ap.parse_args()
     r2_enabled = not args.no_r2
 

@@ -101,7 +101,7 @@ def run_sync_cycle(
     finish_pending: bool = False,
     full_scan_pull: bool = False,
     batch_size: int = 1000,
-    workers: int = 4,
+    workers: int = 2,
     r2_enabled: bool = True,
     log_hub_trace: bool = True,
 ) -> dict[str, Any]:
@@ -255,7 +255,7 @@ def main() -> None:
     ap.add_argument("--no-r2", action="store_true", help="Disable R2 sync (local files only)")
     ap.add_argument("--no-hub-trace", action="store_true", help="Skip logging rosetta_log_trace to ai.frontierrnd.com")
     ap.add_argument("--batch-size", type=int, default=1000)
-    ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--workers", type=int, default=2)
     args = ap.parse_args()
 
     if not args.once and not args.daemon:
