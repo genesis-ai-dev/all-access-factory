@@ -5,6 +5,8 @@ Compute missions on https://ai.frontierrnd.com.
 
 Safety guardrails:
   - Only languages with opsec_tier == "OPEN" are published.
+  - A sources inventory marked SENSITIVE or RESTRICTED is also withheld,
+    even when the language row itself is OPEN.
   - NEVER reads splits/test.jsonl, reference_only/, or copyrighted texts.
   - All drafted outputs must be framed as Open AI First-Draft Starter Kits (CC0 1.0).
 """
@@ -105,6 +107,17 @@ def load_vref_and_pivots() -> tuple[dict[str, int], dict[str, str], dict[str, li
         pivots[pid] = p.read_text(encoding="utf-8").splitlines()
 
     return vref_to_idx, bsb_map, pivots
+
+
+BLOCKED_SOURCE_TIERS = {"RESTRICTED", "SENSITIVE"}
+
+
+def sources_inventory_blocks_public(sources_inv: object) -> bool:
+    """True when a published sources inventory is not cleared for public compute."""
+    if not isinstance(sources_inv, dict):
+        return False
+    tier = str(sources_inv.get("opsec_tier") or "").strip().upper()
+    return tier in BLOCKED_SOURCE_TIERS
 
 
 def safe_read_json(path: Path) -> object | None:
@@ -228,11 +241,17 @@ def main() -> None:
     print(f"Found {len(open_langs)} OPEN languages on {args.api}")
 
     uploaded_count = 0
+    withheld_isos: set[str] = set()
     for lang in open_langs:
         iso3 = str(lang["iso3"]).lower()
         name = str(lang.get("name") or iso3.upper())
         lang_dir = ROOT / "data" / "languages" / iso3
         panel_entry = panel_by_iso.get(iso3, {})
+        sources_inv = safe_read_json(lang_dir / "sources_inventory.json")
+        if sources_inventory_blocks_public(sources_inv):
+            withheld_isos.add(iso3)
+            print(f"  [skip] {iso3} ({name}): sources inventory is not OPEN")
+            continue
 
         sister_pivots: list[str] = []
         if isinstance(lang.get("sister_pivots_json"), str) and lang["sister_pivots_json"]:
@@ -248,7 +267,6 @@ def main() -> None:
         manifest = safe_read_json(lang_dir / "seed_manifest.json")
         ortho = safe_read_json(lang_dir / "orthography_profile.json")
         ono = safe_read_json(lang_dir / "onomasticon_profile.json")
-        sources_inv = safe_read_json(lang_dir / "sources_inventory.json")
         lexicon_sample = read_lexicon_sample(lang_dir / "lexicon.tsv", limit=80)
         train_samples = read_train_samples(lang_dir, limit=12)
 
@@ -566,8 +584,13 @@ def main() -> None:
         },
     ]
 
+    missions = [m for m in missions if str(m.get("iso3") or "").lower() not in withheld_isos]
+
     if args.dry_run:
-        print(f"[dry-run] Would upload packs for {len(open_langs)} languages and seed {len(missions)} missions.")
+        print(
+            f"[dry-run] Would upload packs for {len(open_langs) - len(withheld_isos)} languages "
+            f"and seed {len(missions)} missions. Withheld {len(withheld_isos)} languages."
+        )
         return
 
     res = post_json(args.api, token, "/api/rosetta/admin/missions/seed", {"missions": missions})
